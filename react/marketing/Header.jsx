@@ -38,6 +38,8 @@ const Lead = ({ lead }) => (
  * nav: [
  *   { label: 'Services',
  *     groups: [{ label?, items: [{ title, href, icon?, desc?, tag? }], note?, all?: { label, href } }],
+ *              — or, in place of items, sections: [{ label, items }]: the group's
+ *                label over sub-headed lists (Software: inventory, transport)
  *     aside?:  { label?, links?: { label?, items: [{ title, desc?, href }] },
  *                card?: { title, body?, href, image?, cta? }, list?: { label?, items: [{ title, href }] } },
  *     lead?:   { label, href }   — the footer strip's link: a waving hand, a sentence, an arrow
@@ -159,14 +161,19 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
                     {item.groups.map((g, gi) => (
                       <div className="ed-mk-menu__group" key={gi}>
                         {g.label && <p className="ed-mk-menu__label">{g.label}</p>}
-                        {g.items.map((it, ii) => (
-                          <a className="ed-mk-menu__item" href={it.href} key={ii}>
-                            {it.icon && <span className="ed-mk-menu__icon" aria-hidden="true">{it.icon}</span>}
-                            <span className="ed-mk-menu__text">
-                              <b>{it.title}{it.tag && <span className="ed-badge ed-badge--brand ed-badge--sm">{it.tag}</span>}</b>
-                              {it.desc && <span>{it.desc}</span>}
-                            </span>
-                          </a>
+                        {(g.sections || [{ items: g.items }]).map((sec, si) => (
+                          <div className={g.sections ? 'ed-mk-menu__sec' : undefined} key={si} style={g.sections ? undefined : { display: 'contents' }}>
+                            {sec.label && <p className="ed-mk-menu__sublabel">{sec.label}</p>}
+                            {sec.items.map((it, ii) => (
+                              <a className="ed-mk-menu__item" href={it.href} key={ii}>
+                                {it.icon && <span className="ed-mk-menu__icon" aria-hidden="true">{it.icon}</span>}
+                                <span className="ed-mk-menu__text">
+                                  <b>{it.title}{it.tag && <span className="ed-badge ed-badge--brand ed-badge--sm">{it.tag}</span>}</b>
+                                  {it.desc && <span>{it.desc}</span>}
+                                </span>
+                              </a>
+                            ))}
+                          </div>
                         ))}
                         {g.note && <p className="ed-mk-menu__note">{g.note}</p>}
                         {g.all && <a className="ed-mk-more ed-mk-menu__all" href={g.all.href}>{g.all.label}</a>}
@@ -273,19 +280,24 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
                 {item.groups.map((g, gi) => (
                   <div className="ed-mk-drawer__grp" key={gi}>
                     {g.label && <p className="ed-mk-drawer__label">{g.label}</p>}
-                    <ul className={cx('ed-mk-drawer__list', !g.items.some((it) => it.icon || it.desc) && 'ed-mk-drawer__list--plain')}>
-                      {g.items.map((it, ii) => (
-                        <li key={ii}>
-                          <a className="ed-mk-drawer__item" href={it.href}>
-                            {it.icon && <span className="ed-mk-drawer__icon" aria-hidden="true">{it.icon}</span>}
-                            <span className="ed-mk-drawer__text">
-                              <b>{it.title}{it.tag && <span className="ed-badge ed-badge--brand ed-badge--sm">{it.tag}</span>}</b>
-                              {it.desc && <span>{it.desc}</span>}
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+                    {(g.sections || [{ items: g.items }]).map((sec, si) => (
+                      <div key={si} style={{ display: 'contents' }}>
+                        {sec.label && <p className="ed-mk-drawer__sublabel">{sec.label}</p>}
+                        <ul className={cx('ed-mk-drawer__list', !sec.items.some((it) => it.icon || it.desc) && 'ed-mk-drawer__list--plain')}>
+                          {sec.items.map((it, ii) => (
+                            <li key={ii}>
+                              <a className="ed-mk-drawer__item" href={it.href}>
+                                {it.icon && <span className="ed-mk-drawer__icon" aria-hidden="true">{it.icon}</span>}
+                                <span className="ed-mk-drawer__text">
+                                  <b>{it.title}{it.tag && <span className="ed-badge ed-badge--brand ed-badge--sm">{it.tag}</span>}</b>
+                                  {it.desc && <span>{it.desc}</span>}
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                     {g.all && <a className="ed-mk-more ed-mk-drawer__more" href={g.all.href}>{g.all.label}</a>}
                   </div>
                 ))}
