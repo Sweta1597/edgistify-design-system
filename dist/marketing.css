@@ -3161,8 +3161,10 @@
   color: var(--ed-text); font: var(--ed-weight-medium) var(--ed-text-md)/1.4 var(--ed-font-ui);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.ed-mk-fieldbar select.ed-mk-select:has(> option[value='']:checked) { color: var(--ed-text-muted); }
-.ed-mk-fieldbar .ed-mk-dd__placeholder { color: var(--ed-text-muted); font-weight: var(--ed-weight-medium); }
+/* An empty field reads as one to fill: its placeholder dimmer than the label
+   above it and regular weight, so it doesn't pass for a chosen value. */
+.ed-mk-fieldbar select.ed-mk-select:has(> option[value='']:checked) { color: color-mix(in srgb, var(--ed-text-muted) 62%, transparent); font-weight: var(--ed-weight-regular); }
+.ed-mk-fieldbar .ed-mk-dd__placeholder { color: color-mix(in srgb, var(--ed-text-muted) 62%, transparent); font-weight: var(--ed-weight-regular); }
 .ed-mk-fieldbar .ed-mk-select:hover { color: var(--ed-text); }
 /* No ring round a control here: keyboard focus shows as its label turning teal. */
 .ed-mk-fieldbar .ed-mk-select:focus,
