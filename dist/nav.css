@@ -632,3 +632,11 @@
   background: var(--ed-nav-soft-accent);
 }
 @media (prefers-reduced-motion: reduce) { .ed-nav-flyout__item { transition: none; } }
+
+/* A row may carry its own icon instead of the dot: the outline drawing at
+   16px, muted until the row is hovered or current. Thin on purpose — the
+   rail's 24px icons are the section; these are pages inside it. */
+.ed-nav-flyout__icon { flex: none; color: var(--ed-nav-soft-text-muted); }
+.ed-nav-flyout__item:has(.ed-nav-flyout__icon)::before { display: none; }
+.ed-nav-flyout__item:hover .ed-nav-flyout__icon { color: var(--ed-nav-soft-text); }
+.ed-nav-flyout__item[aria-current] .ed-nav-flyout__icon { color: var(--ed-nav-soft-accent); }
