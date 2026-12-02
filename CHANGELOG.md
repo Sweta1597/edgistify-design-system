@@ -10,6 +10,11 @@ versions follow [semver](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Tile rail** (`.ed-nav--tiles`, with `ed-nav ed-nav--soft ed-nav--collapsed`): the labelled rail as a 72px
+  column of tiles, icon over a small sentence-case word; hover and the current page are a white tile, the
+  current one lifted by a soft shadow; groups are a short centred rule. **`.ed-nav-panel`** floats the nav as
+  an inset rounded card, and **`.ed-nav-flyout`** (`__title`, `__item`) is the light sub-menu card that opens
+  beside a collapsed item, a dot on each row and a filled one on the current page.
 - Six kraft card icons for the industries, each a product on a paper base: `food-beverages`,
   `beauty-personal-care`, `health-pharma`, `home-living`, `fashion-lifestyle`, `electronics-telecom`.
   A small `cyl()` helper draws their jars, bottles and caps.
