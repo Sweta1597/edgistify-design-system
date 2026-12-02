@@ -1,6 +1,6 @@
 {
   "name": "@edgistify/design-system",
-  "version": "0.10.0",
+  "version": "0.12.0",
   "description": "Edgistify design system — one visual language for the seller dashboard, warehouse apps and support docs.",
   "type": "module",
   "exports": {
@@ -84,7 +84,103 @@
     "./react/marketing/Header": {
       "types": "./react/marketing/Header.d.ts",
       "default": "./react/marketing/Header.jsx"
-    }
+    },
+    "./logo.css": {
+      "default": "./dist/logo.css"
+    },
+    "./react/Logo": {
+      "types": "./react/Logo.d.ts",
+      "default": "./react/Logo.jsx"
+    },
+    "./brand/*": "./brand/*",
+    "./react/marketing/Announcement": {
+      "types": "./react/marketing/Announcement.d.ts",
+      "default": "./react/marketing/Announcement.jsx"
+    },
+    "./react/marketing/Prompt": {
+      "types": "./react/marketing/Prompt.d.ts",
+      "default": "./react/marketing/Prompt.jsx"
+    },
+    "./react/marketing/Expand": {
+      "types": "./react/marketing/Expand.d.ts",
+      "default": "./react/marketing/Expand.jsx"
+    },
+    "./react/marketing/ShowcaseTabs": {
+      "types": "./react/marketing/ShowcaseTabs.d.ts",
+      "default": "./react/marketing/ShowcaseTabs.jsx"
+    },
+    "./react/marketing/ScrollCards": {
+      "types": "./react/marketing/ScrollCards.d.ts",
+      "default": "./react/marketing/ScrollCards.jsx"
+    },
+    "./react/marketing/StepFlow": {
+      "types": "./react/marketing/StepFlow.d.ts",
+      "default": "./react/marketing/StepFlow.jsx"
+    },
+    "./react/marketing/DotMap": {
+      "types": "./react/marketing/DotMap.d.ts",
+      "default": "./react/marketing/DotMap.jsx"
+    },
+    "./react/marketing/Journey": {
+      "types": "./react/marketing/Journey.d.ts",
+      "default": "./react/marketing/Journey.jsx"
+    },
+    "./react/marketing/HighlightMark": {
+      "types": "./react/marketing/HighlightMark.d.ts",
+      "default": "./react/marketing/HighlightMark.jsx"
+    },
+    "./react/marketing/IsoIcon": {
+      "types": "./react/marketing/IsoIcon.d.ts",
+      "default": "./react/marketing/IsoIcon.jsx"
+    },
+    "./react/marketing/LoopHalo": {
+      "types": "./react/marketing/LoopHalo.d.ts",
+      "default": "./react/marketing/LoopHalo.jsx"
+    },
+    "./react/marketing/Spotlight": {
+      "types": "./react/marketing/Spotlight.d.ts",
+      "default": "./react/marketing/Spotlight.jsx"
+    },
+    "./react/marketing/Dropdown": {
+      "types": "./react/marketing/Dropdown.d.ts",
+      "default": "./react/marketing/Dropdown.jsx"
+    },
+    "./react/marketing/SubTabs": {
+      "types": "./react/marketing/SubTabs.d.ts",
+      "default": "./react/marketing/SubTabs.jsx"
+    },
+    "./react/marketing/Carousel": {
+      "types": "./react/marketing/Carousel.d.ts",
+      "default": "./react/marketing/Carousel.jsx"
+    },
+    "./react/marketing/InstrumentBoard": {
+      "types": "./react/marketing/InstrumentBoard.d.ts",
+      "default": "./react/marketing/InstrumentBoard.jsx"
+    },
+    "./react/marketing/Report": {
+      "types": "./react/marketing/Report.d.ts",
+      "default": "./react/marketing/Report.jsx"
+    },
+    "./motion.css": "./dist/motion.css",
+    "./kraft.css": "./dist/kraft.css",
+    "./react/marketing/KraftArt": {
+      "types": "./react/marketing/KraftArt.d.ts",
+      "default": "./react/marketing/KraftArt.jsx"
+    },
+    "./react/marketing/AiChatIcon": {
+      "types": "./react/marketing/AiChatIcon.d.ts",
+      "default": "./react/marketing/AiChatIcon.jsx"
+    },
+    "./illustrations/kraft": {
+      "types": "./illustrations/kraft/index.d.ts",
+      "default": "./illustrations/kraft/index.js"
+    },
+    "./illustrations/kraft/scenes": {
+      "types": "./illustrations/kraft/scenes.d.ts",
+      "default": "./illustrations/kraft/scenes.js"
+    },
+    "./illustrations/kraft/manifest": "./illustrations/kraft/manifest.json",
+    "./illustrations/kraft/svg/*": "./illustrations/kraft/svg/*"
   },
   "files": [
     "dist",
@@ -92,8 +188,11 @@
     "build",
     "react",
     "icons",
+    "illustrations",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "brand",
+    "docs"
   ],
   "scripts": {
     "test": "npm run check:contrast && npm run lint:grid && npm run lint:scale && npm run lint:tokens && npm run lint:tokens-fresh && npm run lint:icons",
@@ -107,7 +206,8 @@
     "lint:tokens-fresh": "node build/lint-tokens-fresh.mjs",
     "lint:icons": "node build/icons-lint.mjs",
     "icons:seed": "node build/icons-seed.mjs",
-    "icons:build": "node build/icons-build.mjs"
+    "icons:build": "node build/icons-build.mjs",
+    "kraft:build": "node build/kraft.mjs && node build/kraft-scenes.mjs"
   },
   "peerDependencies": {
     "react": ">=18"

@@ -1,6 +1,7 @@
 import '@/styles/marketing.css';
 import Link from 'next/link';
 import { MarketingDemo } from '@/components/demos/MarketingDemo';
+import { Logo } from '@edgistify/design-system/react/Logo';
 
 export const metadata = {
   title: 'Brand',
@@ -28,11 +29,19 @@ export default function BrandPage() {
       </p>
 
       <h2>Wordmark</h2>
+      <div className="note">
+        <span className="k">CORRECTED</span>
+        <p>This page used to describe the wordmark as lowercase <em>edgistify</em> set in Inter
+        Bold with a teal full stop appended in CSS. That was a stand-in written before the brand
+        files were available, and it was wrong on all three counts. The real wordmark is drawn
+        letterforms, capitalised <em>Edgistify</em>, and carries no dot — the dot belongs to the
+        <em> E.</em> monogram, which is a separate asset. <code className="mono">Wordmark</code> now
+        renders the real artwork. See <a href="/foundations/logo">Logo</a>.</p>
+      </div>
       <p>
-        Lowercase <em>edgistify</em> in the interface face, bold, tight, with a teal full stop.
-        The dot is the mark: it is the one place the brand colour appears at rest on a light
-        page. Never letter-space it, never colour the word, never set it in the mono face.
-        It is text, so it is crisp at every size and costs no request.
+        The drawn wordmark, in <code className="mono">currentColor</code>. Never letter-space it,
+        never redraw it in a font, never add the dot back. It ships as one SVG rather than one
+        file per colour, so it takes the colour of whatever it sits in.
       </p>
       <MarketingDemo code={`
 <div style={{ display: 'flex', gap: 40, alignItems: 'baseline', padding: 32, flexWrap: 'wrap' }}>
@@ -40,7 +49,7 @@ export default function BrandPage() {
   <Wordmark />
   <Wordmark size="sm" />
 </div>
-`} caption="Three sizes. The dot is always --ed-brand." />
+`} caption="Three sizes. font-size drives it, because .ed-logo is height: 1em." />
 
       <h2>Where teal goes</h2>
       <p>
@@ -51,7 +60,7 @@ export default function BrandPage() {
         a display heading), used at most once on a page.
       </p>
       <div className="mk-three">
-        <div><span className="k">01 · The dot</span><div className="ed-mk"><span className="ed-mk-wordmark">edgistify</span></div><p>On the wordmark, in the header and the footer. Always.</p></div>
+        <div><span className="k">01 · The monogram</span><div className="ed-mk"><span className="ed-mk-wordmark" style={{ color: 'var(--ed-brand)' }}><Logo /></span></div><p>The E. mark, in the header and the footer. The wordmark beside it stays ink.</p></div>
         <div><span className="k">02 · One brand button</span><div className="ed-mk"><button className="ed-btn ed-btn--brand">Design My Supply Chain</button></div><p>The hero action. Every other CTA is ink. Rule 04.</p></div>
         <div><span className="k">03 · The band accent</span><div className="ed-mk ed-mk-band" style={{ padding: 16, borderRadius: 8 }}><span className="ed-mk-eyebrow">EdgeAPEX · AI</span></div><p>Eyebrows, links and the EdgeAPEX strip on the dark band, at 10.3:1.</p></div>
       </div>
@@ -87,12 +96,16 @@ export default function BrandPage() {
     <Button variant="secondary" size="lg">WhatsApp us</Button>
   </Actions>
   <Actions>
+    <Button className="ed-btn--pill">Contact Sales<Icon icon={ArrowRight} size="sm" /></Button>
+    <Button variant="secondary" className="ed-btn--pill">Talk to us</Button>
+  </Actions>
+  <Actions>
     <Button>Book my diagnostic</Button>
     <Button variant="secondary">Copy summary</Button>
     <Button variant="link">Walk a live warehouse →</Button>
   </Actions>
 </div>
-`} caption="Row one is the hero. Row two is every other section." />
+`} caption="Row one is the hero. Row two is every other section. Row three is the pill, a marketing-only option (ed-btn--pill) used for the header's Contact Sales." />
 
       <h2>Voice</h2>
       <table>
@@ -136,6 +149,65 @@ export default function BrandPage() {
         <li><strong>Product screens are proof.</strong> An EdgeOS screenshot, at reading size, beats an illustration of one.</li>
         <li><strong>WebP or AVIF, sized, lazy below the fold, width and height set</strong> — so nothing shifts.</li>
       </ul>
+
+      <h2>Accents: saffron and indigo</h2>
+      <p>
+        Teal is the brand; two accents sit beside it on marketing pages, and only there.
+        <strong> Saffron</strong> is the one highlight on a screen: a key figure, a featured card,
+        a warm band. <strong>Indigo</strong> marks Edgistify&rsquo;s software: EdgeOS, EdgeWMS,
+        EdgeLMS, EdgeFMS. Neither is a status (green, amber, red and blue keep those meanings),
+        buttons stay teal, and accents stay near a tenth of the page. A component takes one
+        through a tone class, <code>ed-tone-accent</code> or <code>ed-tone-tech</code>, and reads
+        the <code>--ed-tone-*</code> values, which re-map on the band like every other role.
+      </p>
+      <MarketingDemo code={`
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+  <span className="ed-tone-accent" style={{ padding: '4px 12px', borderRadius: 999, fontSize: 13, fontWeight: 600, background: 'var(--ed-tone-solid)', color: 'var(--ed-on-tone-solid)' }}>Most brands</span>
+  <span className="ed-tone-accent" style={{ padding: '4px 12px', borderRadius: 999, fontSize: 13, fontWeight: 600, background: 'var(--ed-tone-subtle)', color: 'var(--ed-tone-text)', border: '1px solid var(--ed-tone-border)' }}>New</span>
+  <span className="ed-tone-tech" style={{ padding: '4px 12px', borderRadius: 999, fontSize: 13, fontWeight: 600, background: 'var(--ed-tone-solid)', color: 'var(--ed-on-tone-solid)' }}>EdgeLMS</span>
+  <span className="ed-tone-tech" style={{ padding: '4px 12px', borderRadius: 999, fontSize: 13, fontWeight: 600, background: 'var(--ed-tone-subtle)', color: 'var(--ed-tone-text)', border: '1px solid var(--ed-tone-border)' }}>Built in-house</span>
+  <b className="ed-tone-accent" style={{ color: 'var(--ed-tone-text)', fontSize: 32 }}>1 lakh+</b>
+</div>
+`} caption="On the page: a solid and a tinted badge in each accent, and a highlighted figure." />
+      <MarketingDemo code={`
+<Section tone="band" tight>
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+    <span className="ed-tone-accent" style={{ padding: '4px 12px', borderRadius: 999, fontSize: 13, fontWeight: 600, background: 'var(--ed-tone-solid)', color: 'var(--ed-on-tone-solid)' }}>Most brands</span>
+    <span className="ed-tone-accent" style={{ padding: '4px 12px', borderRadius: 999, fontSize: 13, fontWeight: 600, background: 'var(--ed-tone-subtle)', color: 'var(--ed-tone-text)', border: '1px solid var(--ed-tone-border)' }}>New</span>
+    <span className="ed-tone-tech" style={{ padding: '4px 12px', borderRadius: 999, fontSize: 13, fontWeight: 600, background: 'var(--ed-tone-solid)', color: 'var(--ed-on-tone-solid)' }}>EdgeLMS</span>
+    <span className="ed-tone-tech" style={{ padding: '4px 12px', borderRadius: 999, fontSize: 13, fontWeight: 600, background: 'var(--ed-tone-subtle)', color: 'var(--ed-tone-text)', border: '1px solid var(--ed-tone-border)' }}>Built in-house</span>
+    <b className="ed-tone-accent" style={{ color: 'var(--ed-tone-text)', fontSize: 32 }}>1 lakh+</b>
+  </div>
+</Section>
+`} caption="The same on the dark band: the same classes, lit for the dark." />
+
+      <h2>Brand A colours: stone, tan, orange and ink</h2>
+      <p>
+        The palette of brand direction A, the shipping label, as it runs on the Shipping page.
+        <strong> Stone</strong> is the warm grey: 50 is the page ground, 25 the cards, 100 and 200
+        the wells, 400 to 700 the muted text (600 is 4.4:1 on white, so text on a light ground is
+        700 or darker). <strong>Tan</strong> 400 is the carton brown, for quiet fills.
+        <strong> Orange</strong> 400 is the sticker, one small one per surface, with 950 as its
+        text; 600 and 700 are the warm error. <strong>Ink</strong> 600 to 950 are the near-blacks
+        around <code>--ed-ink</code>, for panels in ink and what is raised on them, and
+        <code> --ed-teal-975</code> is a teal-tinted well inside one. Lines are ink or stone at an
+        opacity, through <code>color-mix()</code>, not tokens of their own.
+      </p>
+      <MarketingDemo code={`
+<div style={{ display: 'grid', gap: 8 }}>
+  {[
+    ['stone', [25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]],
+    ['tan', [25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]],
+    ['orange', [25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]],
+    ['ink', [600, 700, 800, 900, 950]],
+  ].map(([name, steps]) => (
+    <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+      <code style={{ width: 64, fontSize: 12 }}>{name}</code>
+      {steps.map((s) => <span key={s} title={'--ed-' + name + '-' + s} style={{ flex: 1, maxWidth: 56, height: 32, borderRadius: 6, background: 'var(--ed-' + name + '-' + s + ')', boxShadow: 'inset 0 0 0 1px rgb(15 20 23 / .08)' }} />)}
+    </div>
+  ))}
+</div>
+`} caption="The four ramps. Hover a swatch for its token." />
 
       <h2>The dark band</h2>
       <p>

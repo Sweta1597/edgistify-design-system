@@ -7,6 +7,40 @@ or behaves belongs here, so an upgrade is a decision rather than a surprise.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [semver](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Tile rail** (`.ed-nav--tiles`, with `ed-nav ed-nav--soft ed-nav--collapsed`): the labelled rail as a 72px
+  column of tiles, icon over a small sentence-case word; hover and the current page are a white tile, the
+  current one lifted by a soft shadow; groups are a short centred rule. **`.ed-nav-panel`** floats the nav as
+  an inset rounded card, and **`.ed-nav-flyout`** (`__title`, `__item`) is the light sub-menu card that opens
+  beside a collapsed item: each row a thin 16px outline icon (`__icon`, accent on the current page) or, without one, a dot.
+- Six kraft card icons for the industries, each a product on a paper base: `food-beverages`,
+  `beauty-personal-care`, `health-pharma`, `home-living`, `fashion-lifestyle`, `electronics-telecom`.
+  A small `cyl()` helper draws their jars, bottles and caps.
+- **Kraft scenes** (`illustrations/kraft/scenes`, `KraftScene` in `react/marketing/KraftArt`): each service's
+  card picture set in a small place, in two sizes. `light` (the object larger on a ground tile, with a road or
+  yard, trees and cartons) is for the landing page's services card; `full` (a small diorama: depot, skyline,
+  houses, yard) is for bigger places. Drawn in `illustrations/kraft/src/scenes.mjs` by
+  `build/kraft-scenes.mjs`, which also writes `svg/scenes/light|full/<name>.svg`.
+
+### Fixed
+- `AiChatIcon`: the thinking trace showed nothing (a non-scaling stroke ignores `pathLength`); only the
+  outline keeps a non-scaling stroke now, the trace is longer and the replying dots hop higher.
+
+### Added
+- **Kraft cut-paper illustrations** (`illustrations/kraft`, `react/marketing/KraftArt`,
+  `kraft.css`): ten card icons (one per service page, plus software, returns and
+  Design my supply chain) and eight page spots (about, careers, partner, blog,
+  not-found, thank-you, empty, form-sent). Drawn in code from
+  `illustrations/kraft/src/drawings.mjs` by `build/kraft.mjs`, which also writes a
+  stand-alone `.svg` of each for decks, social and email. Rules in
+  `docs/illustration-brief.md`.
+- **`AiChatIcon`** (`react/marketing/AiChatIcon`): the route-bubble icon for the AI
+  chat, with `idle`, `thinking` and `replying` states.
+- **Motion tokens** (`motion.css`): `--ed-dur-*`, `--ed-ease-*`, `--ed-lift`. Rules in
+  `docs/motion-brief.md`.
+
 ## [0.10.0] — 2026-09-29
 
 ### Added
@@ -33,7 +67,18 @@ versions follow [semver](https://semver.org/).
     `LoopDiagram`, `Definition`, `ResultCard`, `VideoPlaceholder`, `Network`,
     `Steps`, `PricingCard`/`PricingRule`, `Faq` (native `<details>`, no JS),
     `CtaBand`, `Doors`, `Footer`, and `SiteHeader` (disclosure mega-menus and
-    a drawer; the only client component).
+    a drawer; the only client component). `SiteHeader` takes `tone="ink"` for
+    the dark header: bar and panels are ink, the wordmark stays teal. Hovering a
+    top-level item dims its siblings rather than painting a pill behind it;
+    hovering a menu item turns its name teal and its description white. Menus open on hover with a mouse and on click with anything else. The
+    panel is full width: three quarters sub-menu (one column per group, an
+    icon and a name per item), one quarter related content (`aside`: a card
+    and a list), and a footer strip carrying the `lead` link (a waving hand, a
+    sentence, an arrow that grows its tail on hover) and optionally `footer`
+    links. The sub-menu sets the panel's height; the aside fits inside it,
+    its card fixed and its list scrolling. The aside's label sits on the
+    same line as the group labels. Its `links` show a small white title
+    over a grey line; on hover the title turns teal and the line white.
   - **RULE 05 — no placeholder facts.** `<Pending>` renders a dashed slot
     where a number, logo or city is not yet verified. `StatStrip`,
     `ResultCard`, `Network` and `Press` all route unverified values through
@@ -43,9 +88,343 @@ versions follow [semver](https://semver.org/).
   - **One brand button per viewport.** `variant="brand"` on the hero action
     only; `primary` (ink) everywhere else. RULE 04, restated for a page that
     scrolls.
+  - **Announcement bar** (`react/marketing/Announcement`): the one-line strip
+    above the header — newsletter, report, event, offer. Three formats in
+    one component (whole-line link, text + link, text + button), three tones
+    (ink, brand, tint), a close button on every bar remembered per `id`,
+    and an `end` slot at the right edge for a small text button (Login).
+  - **Prompt** (`react/marketing/Prompt`): the requirement composer — a
+    large text field, a website-URL field bottom left, attach and voice
+    buttons bottom right, one submit (or `submit={false}` for Enter only) —
+    with `.ed-mk-glow` for the dark, lit backdrop and `WaveMesh`, a teal
+    wireframe wave surface drawn as deterministic inline SVG, for the dark,
+    lit backdrop behind it. The "describe it in your own words" first touch.
+  - **Explorer** (`Explorer`, `ExplorerNav`, `ExplorerPanel`, `FeatureCard`):
+    a side list and panels — one quarter areas, three quarters content as
+    feature cards, either one chosen panel or all of them stacked in a
+    stream with the list highlighting as you scroll. The Services page is
+    built on it.
+  - **ShowcaseCard**: image on top, title and a line below; as a link it
+    lifts on hover, an arrow appears beside the title and a teal light on
+    its edge follows the cursor (`spotlight` pointer handler). `ExplorerPanel` takes `eyebrow` and `cols={3}`.
+  - `Footer` takes `tone="ink"` for pages that are dark to the bottom.
+  - **Hero `variant="bento"`**: copy on the left, a `Bento` on the right.
+    Headline, lede and call to action sit as one group at the vertical
+    middle of the bento's height. Spacing steps 1n, 2n, 3n: headline to
+    lede, lede to call to action, call to action to the logo marquee.
+    The headline is capped at 3rem in this hero, and on narrow desktops the
+    bento grows with the copy so they share a height.
+    The bento meets the header and bleeds to the window's right edge
+    (full width on phones); its blocks have square corners.
+  - **Bento** (`Bento`, `BentoTile`, `BentoHub`, `BentoOrbit`): three
+    blocks stacked vertically, 1 : 2 : 1, the middle one the hub with the
+    mark. One set of rings centred on the hub runs behind all three, so
+    they read as connected; arcs travel round the rings and a pulse
+    ripples out. One block is open at a time, at twice the height, the
+    rings sliding with the hub (Shopify's unified-commerce strip, turned
+    vertical). The open block cycles every two seconds (`cycle`, via the
+    client `BentoMotion`); the block under the mouse stays open. On the
+    dark tone the blocks take the page's ink, so the rings, broken by the
+    gaps, are what mark them out. No glow behind the hub or around the
+    mark. The drawing fades out toward the bento's outer edges
+    (`--ed-mk-bento-fade-x`, `--ed-mk-bento-fade-y`) so it melts into the page. `orbit` puts channel tiles on a ring that
+    circles through the bottom block. `tone="dark"` (default) or `"light"`.
+    Motion stops under reduced motion; the hover needs a mouse.
+  - **ExpandOnScroll** (`react/marketing/Expand`, client): a panel that
+    widens from inset sides to full width as it scrolls in, its content
+    rising into place (Freshworks' platform panel). `tone="light"` puts
+    the light roles back inside it for a dark page.
+  - **ShowcaseTabs** (`react/marketing/ShowcaseTabs`, client): tabs over
+    copy · product screen · one figure; the parts enter from the left,
+    below and right on each switch. Arrow keys move between tabs. Each
+    tab can carry an icon in the label's colour; the row centres when it
+    fits and scrolls from the first tab when it does not. The panel's
+    heading stays on one line on wide screens.
+  - **Screen**: a product-screen frame; without `image`, a dashed slot.
+  - **ScrollCards** (`react/marketing/ScrollCards`, client): a pinned
+    stage under the header; the page's scroll moves the cards sideways,
+    first to last, with the front card's copy on the left, then the page
+    scrolls on. Passed cards fade out, the next waits dimmed. A swipe row
+    on phones. `lead` adds space above in multiples of the stage's own
+    top space (lead={1} doubles the gap from the section before).
+  - **SystemCard**: a system drawn as a small product card — icon, name,
+    line, and three capabilities as a tree.
+  - **LoopHalo** (`react/marketing/LoopHalo`, client): Attio's halo — a
+    half circle exactly as wide as the page under a small line and a large
+    title; the section ends at its equator, so the rim meets both page
+    edges and the black runs straight on into the next section. The rim
+    is lit by a conic band of teals at three blurs; scrolling sweeps the
+    glow from the left edge over the crown to the right, completing the
+    halo. `nodes` sit on the rim and light as the glow reaches them;
+    `inner` sits inside the dome. Hairlines and drifting streaks behind.
+  - **RuledColumns**: columns under a small label, each with a hairline on
+    top — title, a line or two, optional link.
+  - **LoopCompare**: open loop against closed loop — muted dashed steps
+    ending at a wall, then teal steps with a drawn return path.
+  - **ShowcaseCard `media`**: any node in place of the image — an
+    illustration or a live figure — on a dark ink ground.
+  - **Footer `art`**: a visual under the brand description; a compact
+    bento (`ed-mk-bento--footer`) fits the brand column, fading on every
+    side. A Hero with no `aside` sets one column of copy, as tall as the
+    first screen below the site chrome (`--ed-mk-chrome-h`), with the
+    headline group at its vertical middle.
+  - **Hero `align="center"`** centres the copy (one-line headline with an
+    optional smaller `.ed-mk-display__sub` line) and `ledeAs` sets the
+    lede's element (e.g. `h2`). The one-column hero spans the container
+    with a one-line headline; the space above the headline equals the space
+    between the actions and the logo strip, and the rest falls below.
+    Its lede is a step quieter than a section lede (16→17px, not 17→20).
+  - **Compact buttons** (`.ed-btn--compact`, `.ed-btn--line`): 40px tall,
+    rounded rather than pill; `--line` is ink with a white edge.
+  - **LogoMarquee `variant="strip"`**: Stripe's logo band — equal cells
+    between hairlines, no edge fade, no label.
+  - **Setup builder** (`Builder`, `Ticks`/`Tick`, `SetupBoard`): the
+    configurator as a section. The questions sit in a left column a quarter
+    of the row (never under 20rem, so three option boxes a row keep their
+    labels whole); the board fills the rest. `Tick` is a real checkbox in a
+    box with an icon. `SetupBoard` lists every service from the start —
+    `on` lights one, `on: false` dims it — with the system under them all as
+    a full-width last row, so changing an answer changes the board rather
+    than swapping a card. On the band it sits just off the ink, not on grey,
+    and the native select keeps a dark list.
+  - **A question in two halves** (`.ed-mk-builder__halves`): the options on
+    the left as row ticks (`<Tick row>`, no icon), and on the right what each
+    ticked option opens up (`.ed-mk-picks` groups of `<Tick row size="sm">`).
+    **`Mark`** is a platform's logo, or its initial on its brand colour until
+    the logo file arrives. `SetupBoard` takes `chips` — what was picked, shown
+    under the title. The builder's left column is now at least 22rem.
+  - **Stacked builder** (`<Builder stack>`): the questions in a row on top
+    (`BuilderField` each — a select, a `Dropdown`, a `TextField`), the board
+    the full width below. **`Dropdown`** (`react/marketing/Dropdown`) is a
+    select-looking button over the system's `Popover`, holding anything —
+    here a nested list (`.ed-mk-nest`, children on a guide line under a ticked
+    parent). **`SubTabs`** (`react/marketing/SubTabs`) are left-aligned tabs
+    with counts whose panels stay in the page. `SetupBoard` takes `aside`
+    (actions right of the title) and `children` (`BoardBlock`s in ruled parts)
+    in place of its built-in blocks; **`BoardCards`** are service cards that
+    light, dim or stay neutral, marked *Recommended*; **`BoardBrands`** puts
+    brand names in equal cells. The board prints light, every tab's cards
+    under its tab's name.
+  - **`InstrumentBoard`** (`react/marketing/InstrumentBoard`): six live
+    tiles on a framed board (corner screws, hatched tiles, a mono label and
+    a status dot each) beside a readout of the chosen one — title, a serif
+    line, the lede, a flat screen, "Instrument n / 6", a link and a pager.
+    Hovering a tile chooses it while its figure answers the same pointer;
+    a click, the arrow keys (across and down the grid, Home/End) and the
+    pager choose too, and the readout fades out, swaps and fades back in.
+    Light on purpose, on the system's neutrals and teal-600.
+  - **`Prompt`** takes `lead` (anything at the left of the tool bar; with
+    `url={false}`, in the URL field's place), `thin` (less padding, smaller
+    tool buttons) and `rows`. A `Dropdown` in a narrow field drops the
+    secondary count (`.ed-mk-dd__more`) and keeps the logos.
+  - **Hero with a search**: a one-column hero whose copy ends in
+    `.ed-mk-hero__search` (under the logo strip) spaces itself with one
+    measure, `--ed-mk-hero-n` (clamp(56px, 11.4svh, 120px), about 98px on a
+    laptop): above the headline, from the actions to the strip, from the
+    strip to the search and after it. It clips sideways for the wave behind
+    the box.
+  - **`Prompt`** takes `tools` (in the bar before the buttons; a scope select
+    is styled as `.ed-mk-prompt__scope`) and `submitStyle="icon"`: a round
+    send button with a teal edge (`.ed-mk-prompt__send`), named by
+    `submitLabel`.
+  - **Hero with a search** now reads headline · lede · search ·
+    `.ed-mk-textlinks` (text links in a centred row, a hairline between
+    each; stacked on a phone) · logo strip, n above the headline, from the
+    links to the strip and after it. `.ed-mk-searchadd--first` puts the
+    search's fields above its box.
+  - **`ReportDialog`** and **`ReportSection`** (`react/marketing/Report`):
+    a white report in the system's `Modal`, whatever the page behind it —
+    a header (title; a tag, an edit button and close), ruled sections in a
+    body that scrolls, and a thin footer (`helpful` left, `actions` right).
+    Classes for its content: facts and chips, challenge items, service
+    cards, brand cells and an inline email gate. It prints alone and open.
+    `Prompt` takes `allowEmpty` (send with an empty box when fields outside
+    carry the answer) and `inputId`.
+  - **`StepFlow`** and **`StepScreen`** (`react/marketing/StepFlow`,
+    client): steps side by side, joined by a line of light. On a wide
+    screen the section holds still while the page scrolls; the line runs
+    left to right and each step comes live as it is reached — its screen's
+    numbers count up (`data-to`), bars fill and checks tick (`data-at`),
+    paths draw (`data-draw`), and its status turns from working to done.
+    Stacked on a narrow screen; all there under reduced motion.
+  - **`StepCard`** (`react/marketing/StepFlow`) and
+    **`.ed-mk-stepflow--cards`**: each step as a tall dark card — title and
+    a line at the top, and its panel filling the rest over a teal glow, a
+    line of light along its foot. As the step plays the glow swells and the
+    panel rises, and the panel runs from before to after at its `data-at`s
+    (bars re-sort, a floor plan rearranges, a move completes, a graph
+    climbs). Panel classes: `__cost`, `__rows`, `__floor`, `__ntitle`,
+    `__tasks`, `__sales`, `__graph` (the floor plan and graph grow to fill),
+    and `.ed-mk-swap` (the second child replaces the first). `data-draw`
+    takes `--d0` (start drawing partway through the step); `StepScreen`
+    takes `className` and `icon` (in place of the window dots); a step's
+    own `title` is optional; `StepScreen` with no `title` or `status` has
+    no bar. The cards share rows (subgrid), so their panels start level
+    and are one height; stacked, a common minimum keeps them one size.
+    StepFlow now holds still on every wide screen
+    (961px and up) from the moment the whole section is on screen; where the
+    screen is too short for it, its content is scaled down to fit
+    (`.ed-mk-stepflow__fit`, `--fit`), so the line always runs 1 → N with
+    all of it in view.
+  - **`DotMap`** (`react/marketing/DotMap`, client): a country drawn as a
+    field of dots (rings of [lon, lat] in, a hex grid out, in one path),
+    places on it, and a row of filters under it — hovering, focusing or
+    tapping one lights the places tagged with it and names them; the rest
+    dim. `layout="side"` puts the map left and the filters right as a
+    list of text with hairlines between, the two centred on one line;
+    `listSide="left"` puts the list on the left (stacked on a narrow screen; in
+    the map halo, sized to stay inside the arc). **`LoopHalo`** takes `head` (a heading of your own, at the other
+    sections' size) and `.ed-mk-halo--map` (the dome grows under the arc to
+    hold a DotMap; the page's black covers the planet's lower half, so
+    only the arc shows).
+  - **`.ed-mk-textlinks--buttons`**: the hero's ways to start as pills,
+    an icon before each label (teal), hovering to a teal edge; stacked full
+    width on a phone. Icon library: **`phone`** (seed, Material `call`).
+  - **`FieldBar`** and **`FieldBarItem`**: a few questions in one rounded
+    strip, a hairline between each and a slow teal light round its edge;
+    each a small mono label over a bare control (a `Select`, or a
+    `Dropdown` with `matchWidth={false}`). Stacks on a phone; light inside
+    the report. `Dropdown` takes `onOpenChange` and `matchWidth`.
+  - **`SiteHeader`** takes `compactAfter` (a selector) and `compactAction`:
+    once that element has scrolled up under the header, the wordmark
+    cross-fades to the E. monogram while its slot narrows (the menus slide
+    left), and `compactAction` slides in left of the CTA; scrolling back
+    up undoes it, all eased. The header's brand is now
+    `.ed-mk-header__brand` (wordmark and mark in one slot).
+  - **`Carousel`** (`react/marketing/Carousel`, client): cards (media on
+    a hatched plate, a title, up to three lines, all one height) with the
+    current one centred and its neighbours peeking; it moves on by itself
+    every `interval` ms (default 1000) and wraps round without jumping
+    back, with round arrow buttons over the media. Still while hovered,
+    focused, off screen, or under reduced motion. `CarouselHost` (a
+    context: `active`, `held`, `onRound`) lets a host hold a hidden one
+    still (deferring its cards' media), hold the shown one, or take over
+    after its last card.
+  - **`InstrumentBoard`'s readout** keeps one height: every tile's readout
+    is stacked in one place (so all are in the page) and shares one set of
+    rows (subgrid), so the title, lede, strip and media each start at the
+    same height whichever is shown; the chosen one fades in. The title
+    links to the item's `href` (with a small arrow); the foot link is off
+    unless `linkLabel` is given. The pager is a row of dots under the
+    readout, not a column inside it. Items take `stats` (a strip of bold figures under the lede,
+    `.ed-mk-instr__stats`) and `media` now suits a `Carousel`, which runs
+    only while its readout is shown; once it has shown its last card the
+    board moves to the next tile, touring every service, and all of it
+    holds while the pointer is on the board or the readout. The tiles sit
+    centred in their frame, against the readout's height. The eyebrow
+    (`readout`, `live`) and the count are off by default; `linkLabel`
+    takes text as well as a function.
+  - **`Flyout`** (`react/marketing/Dropdown`): a hierarchical dropdown's
+    next level — a panel beside a row of a Dropdown's panel, against its
+    right edge (its left when there's no room), level with the row. Classes:
+    `.ed-mk-nest__row` and `.ed-mk-nest__more` (a parent row and its
+    chevron), `.ed-mk-dd__panel--menu` (a compact 280px panel, so the
+    flyout fits beside it). Dropdown panels no longer show a focus outline
+    on the panel itself.
+  - **Report as a sheet**: `ReportDialog` takes `sheet` (a module the
+    width of the window, from a small gap under its top to the bottom edge,
+    top corners rounded, rising from below), `strip` (under the header),
+    `aside` (splits the body: the aside in the left quarter, the report in
+    the right three, each scrolling on its own; stacked on a narrow screen)
+    and `footStart` (the footer's left; `helpful` still works). Classes for
+    it: `.ed-mk-report__textbtn` (a text button), `.ed-mk-report__gate--start`,
+    `.ed-mk-report__sent`, and a textarea in `.ed-mk-report__ask`. The
+    answer as tables: `.ed-mk-report__table` (`--solution`), with
+    `.ed-mk-report__dot`, `__src`, `__kind` (a small type icon) and
+    `__tags` (key highlights as pills); section labels coloured by
+    `.ed-mk-report__sec--challenges` (orange) and `--solution` (teal);
+    rows stack as labelled cards on a phone. The sheet's frame clips
+    rather than hides, so focus can't scroll it.
+  - **Calmer motion** (from the site review: one or two moving things per
+    view). `ScrollCards` takes `pinned={false}` — the swipeable row at
+    every width, with arrow buttons on a wide screen (`.ed-mk-hscroll--free`,
+    `.ed-mk-hscroll__nav`) — so the page needn't hold. `Carousel` moves
+    every 3.5s by default (was 1s) and has a pause button
+    (`.ed-mk-carousel__pause`; it also stops a host's tour). The FieldBar's
+    edge light sweeps once as it appears, then stays still. LoopHalo's
+    streaks are four, slower, and run only while the section is on screen.
+  - **`Popover`** keeps to the screen: it opens below when it fits, else
+    on the roomier side, and is never taller than that side's room (its
+    contents scroll), so a long list no longer runs off the top or bottom.
+  - **Report header and bar, tidied**: `ReportDialog` takes `titleAside`
+    (beside the title, after a hairline — a small "Trusted by" line there
+    rather than a strip of its own). The `bar` runs the sheet's full width
+    with its note under it as a quiet tag. `Dropdown`'s children may be a
+    function of `{ close }`, and `.ed-mk-dd__options` / `.ed-mk-dd__option`
+    give it a single-choice list (a tick on the chosen row), so a select
+    can wear the same panel as the multi-choice dropdowns.
+  - **Report, carried on**: `ReportDialog` (`sheet`) takes `bar` — a row
+    under the strip, before the split, for the questions asked again (a
+    FieldBar, then `.ed-mk-report__barnote`). With `origin` the sheet
+    fades in where it stands and the bar's FieldBar starts over the search
+    the visitor just used, gliding into place and widening as it goes.
+    The aside can be a chat: `.ed-mk-chat__head`, `.ed-mk-chat` (a thread
+    of `.ed-mk-chat__msg`, `--you` on the right in deep teal, ours on the
+    left beside `.ed-mk-chat__avatar`), `.ed-mk-chat__bubble`,
+    `.ed-mk-chat__chips`/`__chip` and `.ed-mk-chat__typing`, over a faint
+    dot grid, with `.ed-mk-report__ask` as its composer. The thread hides
+    on a narrow screen (the bar asks there).
+  - **One palette for the report sheet**: deep teal (teal-950) only for
+    what the visitor controls — the bar and the footer's primary action
+    (the secondary outlined to match); the visitor's chat messages in a
+    light teal tint, ours white; orange only for the challenges. Each
+    table carries its section's colour down its left edge with a tinted
+    header row; labels take a count (`.ed-mk-report__count`) and sources
+    show as tags (`.ed-mk-report__srctag`, `--said` for the visitor's own
+    words). The "Trusted by" names are quieter.
+  - **Report, linked and next-stepped**: tables marked
+    `.ed-mk-report__table--linked` light a row (`is-lit`) and dim the rest
+    (`is-dim`), so a challenge shows the services that meet it and back;
+    `.ed-mk-report__hint` beside a label says so (hidden on touch).
+    One-tap replies over the chat's composer (`.ed-mk-chat__suggest`). A
+    deep-teal card for the next step (`.ed-mk-report__cta` on a band, with
+    `__cta-copy`, `__cta-form`, `__cta-done`).
+  - **The answer as pairs** (`.ed-mk-report__sec--pairs`,
+    `.ed-mk-report__table--pairs`): one table, a row per challenge (title,
+    then what's in the way) beside the services that solve it
+    (`.ed-mk-report__fixes`, each named, then why), and the rest of the
+    setup on a line (`.ed-mk-report__rest`). Next steps side by side
+    (`.ed-mk-report__next`): the deep-teal website card and a "keep a
+    copy" card (`.ed-mk-report__keep`, `__keep-copy`, `__keep-actions`,
+    `__keep-form`) for Share and Download, so the sheet needs no footer.
+  - **Report, asked in place**: `ReportDialog` takes `origin` (a ref to
+    what opened it) and rises out of it. Classes for a first section that
+    asks again: the FieldBar, a one-line ask with a send button
+    (`.ed-mk-report__ask`, `.ed-mk-report__send`) and a thin "Trusted by"
+    strip (`.ed-mk-report__trust`).
+  - **`JourneyLoop`** (`react/marketing/Journey`, client) and `Hero`'s
+    **`backdrop`**: the getting-started journey as a background that plays
+    on its own — a hairline world (grey structure, teal light) seen through
+    a camera that walks up to a dock door as it rolls up, goes down a rack
+    aisle, out on the highway behind a truck and up over the network
+    running as one loop, then fades and starts again (about 30 seconds).
+    Colours come from the tokens; it draws only while on screen, and is a
+    still of the dock door under reduced motion. The backdrop is the
+    hero's width and the first screen's height at most, fading out toward
+    its foot.
+  - **Glow button** (`.ed-btn--glow` + `Spotlight`, client): teal label on
+    white; on hover the button goes black with a light-teal label, and a
+    light-teal edge light covers about half the border, centred on the
+    cursor.
+  - **LogoMarquee**: monochrome logos drifting left with faded edges;
+    pauses on hover, still under reduced motion. A logo without `src`
+    shows its name in plain type until the file arrives.
+  - **`.ed-mk-serif`** and `--ed-mk-font-serif`: a serif italic phrase
+    inside an Inter headline (Lora Variable, loaded by the app).
+  - **`ed-btn--pill`** inside `.ed-mk`: a pill-shaped button, for marketing
+    calls to action only. It replaces the
+    utility bar as the first thing on the page; Partners, Careers and Client
+    login move to the footer and the three doors.
   - Docs: a **Marketing** group on the site — overview and rules, brand
     (wordmark, colour, type, voice, claims), the component gallery, and the
     landing-page recipe.
+
+### Fixed
+
+  - **`ScrollCards`** on a short window: the stage no longer centres up
+    over the section before it. It scales down to fit (`--fit`), keeping a
+    gap above and below, and its lead never goes negative. On a phone it
+    keeps a section measure above its heading.
 
 ## [0.8.0] — 2026-09-28
 

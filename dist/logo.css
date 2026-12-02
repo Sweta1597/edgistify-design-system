@@ -1,0 +1,120 @@
+/* Edgistify Design System — logo
+   ------------------------------------------------------------------
+   The mark is #00a699, which is --ed-teal-500 exactly. The colour ramp
+   was built outward from the logo, so there is no separate "brand
+   colour" token to keep in step — the logo IS teal-500 and the palette
+   already knows it.
+
+   Everything here sizes and spaces. Colour comes from the surrounding
+   `color`, because the artwork is drawn in currentColor.
+   ------------------------------------------------------------------ */
+
+.ed-logo {
+  /* Height-driven, like text. A logo beside a word should track that
+     word's size, and only height can do that — the mark and the wordmark
+     have very different aspect ratios (1.03 and 4.01), so a width-driven
+     rule would make them wildly different heights side by side. */
+  height: 1em;
+  /* `width: auto` on an <img> that carries width/height attributes still
+     resolves to the ATTRIBUTE, not the ratio — the wordmark would come out
+     2800px wide. `!important`-free fix: state the ratio and let width
+     follow it. Harmless on the <svg>, load-bearing on the <img>. */
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+  /* Nothing in the artwork is stroked, but a consumer dropping it inside
+     an icon context would otherwise inherit a stroke-width meant for
+     20px line icons. */
+  stroke: none;
+}
+
+/* The wordmark is an <img>. Its intrinsic box is 2800x698, and the width
+   attribute is there so the browser reserves space before it loads — but
+   that same attribute is what `width: auto` resolves against, so the
+   ratio has to be stated or the logo renders at its full 2800px. */
+.ed-logo--word {
+  aspect-ratio: 2800 / 698;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ---- sizes ---------------------------------------------------------- */
+/* Named steps rather than a free height, so two teams do not arrive at
+   17px and 18px. These are the sizes the product actually uses. */
+.ed-logo--sm { height: 20px; }   /* dense headers, table cells */
+.ed-logo--md { height: 28px; }   /* app header, the default       */
+.ed-logo--lg { height: 40px; }   /* auth screens, empty states    */
+.ed-logo--xl { height: 64px; }   /* splash, marketing hero        */
+
+/* ---- minimum sizes -------------------------------------------------- */
+/* MARK — measured. Rasterised at 1600px and read back as an ink-run
+   histogram in viewBox units.
+
+   Stroke rendering is not the limit, which is worth saying because it is
+   the usual reason a logo has a floor: the median stem is 10.75 of 48.58,
+   or 22% of the height. The only feature that can close is the gap between
+   the E and its dot, 7.33 units — 15%, so 2.4px at 16px tall and still
+   plainly a gap. The E has no enclosed counters at all, which is why it
+   survives being small better than most monograms.
+
+   WORDMARK — the shape is 4.01:1, so 24px tall is 96px wide across nine
+   characters, about 10.7px each. That is where it stops being a word and
+   starts being a texture.
+
+   The wordmark floor is a judgement about reading, not a measurement:
+   the numbers above were taken on the 2020 drawing, and the 2024 one that
+   replaced it is a raster, so the same histogram cannot be run on it
+   without conflating the artwork with its export resolution. */
+.ed-logo--mark-min { min-height: 16px; }
+.ed-logo--word-min { min-height: 24px; }
+
+/* ---- clear space ---------------------------------------------------- */
+/* Half the logo's height on every side.
+
+   Driven by --ed-logo-h rather than `em`, and that is the whole trick.
+   `padding: 0.5em` on the wrapper looks like it says "half the logo" but
+   does not: em resolves against the WRAPPER's font-size, which is whatever
+   the page inherited. It measured 6.3px around a 40px logo — a ratio of
+   0.16, not 0.5 — and it silently got worse the larger the logo.
+
+   One variable sets both the artwork's height and the padding, so they
+   cannot drift.
+
+   Padding on a wrapper, not margin on the logo: margin collapses against
+   neighbours and vanishes entirely in a flex row, which is exactly where a
+   header logo lives. */
+.ed-logo-lockup {
+  --ed-logo-h: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: calc(var(--ed-logo-h) * 0.5);
+}
+/* Inside a lockup the height comes from the variable, so DON'T also add an
+   .ed-logo--* size class — that would set a height the padding knows
+   nothing about and put the ratio back where it started. Use the lockup's
+   own steps instead. */
+.ed-logo-lockup > .ed-logo { height: var(--ed-logo-h); }
+.ed-logo-lockup--sm { --ed-logo-h: 20px; }
+.ed-logo-lockup--md { --ed-logo-h: 28px; }
+.ed-logo-lockup--lg { --ed-logo-h: 40px; }
+.ed-logo-lockup--xl { --ed-logo-h: 64px; }
+
+/* ---- on a photograph or a busy ground ------------------------------- */
+/* The brand ships no outlined or knockout variant, so the answer to a
+   busy background is a plate behind the logo rather than an outline
+   around it. --ed-white and --ed-neutral-950 rather than literal white
+   and black, so it follows the theme. */
+.ed-logo-plate {
+  --ed-logo-h: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: calc(var(--ed-logo-h) * 0.5);
+  border-radius: var(--ed-radius-control);
+  background: var(--ed-white);
+  color: var(--ed-teal-500);
+}
+.ed-logo-plate > .ed-logo { height: var(--ed-logo-h); }
+[data-theme="dark"] .ed-logo-plate {
+  background: var(--ed-neutral-950);
+  color: var(--ed-teal-400);
+}
