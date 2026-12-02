@@ -1040,13 +1040,16 @@ export function ExplorerNav({ label, groups = [], current, onSelect, hrefFor }) 
       {groups.map((g, gi) => (
         <div className="ed-mk-explorer__group" key={gi}>
           {g.label && <p className="ed-mk-explorer__label">{g.label}</p>}
-          {g.items.map((it) => {
+          {g.items.map((it, ii) => {
             const sel = it.id === current;
-            return hrefFor
+            const sub = it.sub && it.sub !== g.items[ii - 1]?.sub
+              ? <p key={`sub-${it.id}`} className="ed-mk-explorer__sub">{it.sub}</p> : null;
+            const item = hrefFor
               ? <a key={it.id} className="ed-mk-explorer__item" href={hrefFor(it)} aria-current={sel ? 'true' : undefined}
                    onClick={onSelect ? (e) => { e.preventDefault(); onSelect(it.id); } : undefined}>{it.title}</a>
               : <button key={it.id} type="button" className="ed-mk-explorer__item" aria-current={sel ? 'true' : undefined}
                         onClick={() => onSelect?.(it.id)}>{it.title}</button>;
+            return sub ? [sub, item] : item;
           })}
         </div>
       ))}

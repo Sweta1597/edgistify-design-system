@@ -181,7 +181,8 @@ export declare function WaveMesh(props: React.SVGAttributes<SVGSVGElement> & { l
 export declare function Explorer(props: Div): JSX.Element;
 export declare function ExplorerNav(props: {
   label?: string;
-  groups: { label?: string; items: { id: string; title: string }[] }[];
+  /** An item's `sub` is a sub-heading drawn over the first item that has it (the Software group's lists). */
+  groups: { label?: string; items: { id: string; title: string; sub?: string }[] }[];
   current?: string;
   onSelect?: (id: string) => void;
   /** Render items as links (crawlable); onSelect still intercepts the click. */

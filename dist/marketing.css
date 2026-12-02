@@ -1253,6 +1253,8 @@ button.ed-mk-menu__card { width: 100%; padding: 0; font: inherit; text-align: le
   transition: color var(--ed-mk-dur) var(--ed-mk-ease), border-color var(--ed-mk-dur) var(--ed-mk-ease);
 }
 .ed-mk-explorer__item:hover { color: var(--ed-text); }
+.ed-mk-explorer__sub { margin: var(--ed-space-3) 0 var(--ed-space-1); padding-left: 14px; font-size: var(--ed-text-xs); font-weight: var(--ed-weight-semibold); color: var(--ed-text-muted); }
+.ed-mk-explorer__label + .ed-mk-explorer__sub { margin-top: 0; }
 .ed-mk-explorer__item[aria-current="true"] { color: var(--ed-text-link); border-left-color: var(--ed-text-link); }
 /* Several panels stacked, one per area, scrolled through with the list
    fixed beside them. Each panel is an anchor; the header is sticky, so

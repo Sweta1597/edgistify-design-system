@@ -7,6 +7,35 @@ or behaves belongs here, so an upgrade is a decision rather than a surprise.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [semver](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Six kraft card icons for the industries, each a product on a paper base: `food-beverages`,
+  `beauty-personal-care`, `health-pharma`, `home-living`, `fashion-lifestyle`, `electronics-telecom`.
+  A small `cyl()` helper draws their jars, bottles and caps.
+- **Kraft scenes** (`illustrations/kraft/scenes`, `KraftScene` in `react/marketing/KraftArt`): each service's
+  card picture set in a small place, in two sizes. `light` (the object larger on a ground tile, with a road or
+  yard, trees and cartons) is for the landing page's services card; `full` (a small diorama: depot, skyline,
+  houses, yard) is for bigger places. Drawn in `illustrations/kraft/src/scenes.mjs` by
+  `build/kraft-scenes.mjs`, which also writes `svg/scenes/light|full/<name>.svg`.
+
+### Fixed
+- `AiChatIcon`: the thinking trace showed nothing (a non-scaling stroke ignores `pathLength`); only the
+  outline keeps a non-scaling stroke now, the trace is longer and the replying dots hop higher.
+
+### Added
+- **Kraft cut-paper illustrations** (`illustrations/kraft`, `react/marketing/KraftArt`,
+  `kraft.css`): ten card icons (one per service page, plus software, returns and
+  Design my supply chain) and eight page spots (about, careers, partner, blog,
+  not-found, thank-you, empty, form-sent). Drawn in code from
+  `illustrations/kraft/src/drawings.mjs` by `build/kraft.mjs`, which also writes a
+  stand-alone `.svg` of each for decks, social and email. Rules in
+  `docs/illustration-brief.md`.
+- **`AiChatIcon`** (`react/marketing/AiChatIcon`): the route-bubble icon for the AI
+  chat, with `idle`, `thinking` and `replying` states.
+- **Motion tokens** (`motion.css`): `--ed-dur-*`, `--ed-ease-*`, `--ed-lift`. Rules in
+  `docs/motion-brief.md`.
+
 ## [0.10.0] — 2026-09-29
 
 ### Added

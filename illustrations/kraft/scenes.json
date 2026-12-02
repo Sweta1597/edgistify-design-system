@@ -1,0 +1,108 @@
+{
+  "style": "kraft cut-paper isometric, scenes",
+  "brief": "docs/illustration-brief.md",
+  "light": [
+    {
+      "name": "warehousing-fulfilment",
+      "label": "The warehouse, its yard and the trucks at its dock",
+      "bytes": 6816
+    },
+    {
+      "name": "shipping",
+      "label": "A parcel and the route out to the houses it goes to",
+      "bytes": 6857
+    },
+    {
+      "name": "transportation",
+      "label": "A truck on the road out of the depot, the city behind",
+      "bytes": 5495
+    },
+    {
+      "name": "infrastructure-setup",
+      "label": "Racks going up, a forklift and the beams still to fit",
+      "bytes": 11950
+    },
+    {
+      "name": "appointment-delivery",
+      "label": "A parcel at the door on the day that was booked",
+      "bytes": 6511
+    },
+    {
+      "name": "inplant-operations",
+      "label": "The line inside the plant, cartons through the scanner",
+      "bytes": 12629
+    },
+    {
+      "name": "consultancy",
+      "label": "A plan on the board, the table around it",
+      "bytes": 10984
+    },
+    {
+      "name": "software",
+      "label": "The screen that runs the warehouse, the van and the house",
+      "bytes": 6852
+    },
+    {
+      "name": "returns",
+      "label": "A carton on its way back, from the house to the depot",
+      "bytes": 5535
+    },
+    {
+      "name": "design-supply-chain",
+      "label": "A network laid out: plant, hub, stores and routes",
+      "bytes": 7333
+    }
+  ],
+  "full": [
+    {
+      "name": "warehousing-fulfilment",
+      "label": "The warehouse, its yard and the trucks at its dock",
+      "bytes": 16071
+    },
+    {
+      "name": "shipping",
+      "label": "A parcel and the route out to the houses it goes to",
+      "bytes": 15502
+    },
+    {
+      "name": "transportation",
+      "label": "A truck on the road out of the depot, the city behind",
+      "bytes": 18878
+    },
+    {
+      "name": "infrastructure-setup",
+      "label": "Racks going up, a forklift and the beams still to fit",
+      "bytes": 20292
+    },
+    {
+      "name": "appointment-delivery",
+      "label": "A parcel at the door on the day that was booked",
+      "bytes": 18012
+    },
+    {
+      "name": "inplant-operations",
+      "label": "The line inside the plant, cartons through the scanner",
+      "bytes": 23035
+    },
+    {
+      "name": "consultancy",
+      "label": "A plan on the board, the table around it",
+      "bytes": 23085
+    },
+    {
+      "name": "software",
+      "label": "The screen that runs the warehouse, the van and the house",
+      "bytes": 12656
+    },
+    {
+      "name": "returns",
+      "label": "A carton on its way back, from the house to the depot",
+      "bytes": 15526
+    },
+    {
+      "name": "design-supply-chain",
+      "label": "A network laid out: plant, hub, stores and routes",
+      "bytes": 15345
+    }
+  ]
+}

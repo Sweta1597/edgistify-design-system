@@ -123,6 +123,8 @@ function MenuCard({ card, active }) {
  *                and a click opens it large in a dialog, from the start; `href`
  *                is then not used.
  *     lead?:   { label, href }   — the footer strip's link: a waving hand, a sentence, an arrow
+ *     panel?:  a node drawn in place of the columns and the aside on a wide screen (a site's own panel,
+ *              such as Resources); the columns still make the phone drawer
  *     footer?: { cta?: { label, href }, links?: [{ title, desc?, href }] } },
  *   { label: 'About', href: '/about' },
  * ]
@@ -234,7 +236,8 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
                 {item.label}<Caret />
               </button>
               <div id={`ed-mk-menu-${i}`} data-open={open === i}
-                   className={cx('ed-mk-menu', item.aside && 'ed-mk-menu--aside')}>
+                   className={cx('ed-mk-menu', item.aside && 'ed-mk-menu--aside', item.panel && 'ed-mk-menu--panel')}>
+                {item.panel ? <Container className="ed-mk-menu__in ed-mk-menu__in--panel">{item.panel}</Container> : (
                 <Container className="ed-mk-menu__in">
                   <div>
                   <div className="ed-mk-menu__main" style={{ '--cols': item.groups.length }}>
@@ -284,9 +287,11 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
                           </ul>
                         </div>
                       )}
+                      {item.aside.node}
                     </aside>
                   )}
                 </Container>
+                )}
                 {(item.footer || item.lead) && (
                   <div className="ed-mk-menu__foot">
                     <Container className="ed-mk-menu__foot-in" style={{ '--links': (item.footer?.links || []).length }}>
