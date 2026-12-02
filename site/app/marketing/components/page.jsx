@@ -511,7 +511,8 @@ export default function MarketingComponentsPage() {
           ] },
         ],
         aside: {
-          card: { title: 'Watch one order move through EdgeOS', href: '#' },
+          card: { title: 'Watch one order move through EdgeOS', body: 'A quick commerce order, a marketplace order and a retail PO, served from one pool.', cta: 'Watch now',
+            video: '/video/edgeos-film.mp4', poster: '/video/edgeos-film-poster.jpg' },
           list: { label: 'Latest', items: [{ title: 'Open Floor day, Thane', href: '#' }, { title: 'Fulfilment Index', href: '#' }, { title: 'Case studies', href: '#' }] },
         },
         lead: { label: "Let's design the fulfilment setup your brand needs", href: '#' } },

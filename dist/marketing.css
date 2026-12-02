@@ -712,7 +712,16 @@
   border: 1px solid var(--ed-border); border-radius: var(--ed-radius-card); background: var(--ed-surface); overflow: hidden; }
 .ed-mk-menu__card-art { display: block; width: 100%; height: 96px; flex: none; border-radius: 0; background:
   radial-gradient(circle at 70% 30%, var(--ed-brand-muted), transparent 45%), var(--ed-mk-band-surface); }
-.ed-mk-menu__card img { width: 100%; height: 96px; flex: none; object-fit: cover; display: block; }
+.ed-mk-menu__card img, .ed-mk-menu__card video { width: 100%; height: 96px; flex: none; object-fit: cover; display: block; }
+/* A card that plays a film is a button: no button look, the card's own. */
+button.ed-mk-menu__card { width: 100%; padding: 0; font: inherit; text-align: left; cursor: pointer; }
+/* Its film, large: the dialog a film card opens. */
+.ed-mk-film { width: min(1120px, 92vw); max-width: none; padding: 0; border: 0; border-radius: var(--ed-radius-panel); overflow: hidden; background: var(--ed-ink); }
+.ed-mk-film::backdrop { background: color-mix(in srgb, var(--ed-ink) 72%, transparent); }
+.ed-mk-film video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.ed-mk-film__x { position: absolute; top: var(--ed-space-3); right: var(--ed-space-3); display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0;
+  border-radius: var(--ed-radius-pill); background: color-mix(in srgb, var(--ed-ink) 80%, transparent); color: var(--ed-on-brand); cursor: pointer; }
+.ed-mk-film__x svg { width: 18px; height: 18px; }
 .ed-mk-menu__card-body { display: flex; flex-direction: column; gap: var(--ed-space-1); padding: var(--ed-space-3) var(--ed-space-4) var(--ed-space-4); }
 .ed-mk-menu__card b, .ed-mk-menu__card-body > span:not(.ed-mk-menu__card-cta) { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .ed-mk-menu__card b { font-weight: var(--ed-weight-semibold); font-size: var(--ed-text-sm); line-height: 1.3; color: var(--ed-text); -webkit-line-clamp: 2; }

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const HOVER_CLOSE_MS = 160;
 import { Container, Wordmark } from './index.jsx';
@@ -31,6 +32,81 @@ const Lead = ({ lead }) => (
   </a>
 );
 
+const CardBody = ({ card }) => (
+  <span className="ed-mk-menu__card-body">
+    <b>{card.title}</b>
+    {card.body && <span>{card.body}</span>}
+    {card.cta && (
+      <span className="ed-mk-menu__card-cta">{card.cta}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+      </span>
+    )}
+  </span>
+);
+
+/* The aside's card. With `video` it is a film: a muted loop in the art slot
+   while its menu is open (so a closed menu downloads nothing but the
+   poster), and a click opens the film large in a dialog, from the start.
+   However the dialog closes (Esc, the backdrop, ✕), the film stops. The
+   dialog lives on <body>, not in the menu panel: the menu closes when the
+   pointer leaves it or clicks outside it, and a dialog inside it would go
+   invisible and keep playing. */
+function MenuCard({ card, active }) {
+  const dialog = useRef(null);
+  const full = useRef(null);
+  const [still, setStill] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    setMounted(true);
+  }, []);
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return undefined;
+    const stop = () => full.current?.pause();
+    d.addEventListener('cancel', stop);
+    d.addEventListener('close', stop);
+    return () => { d.removeEventListener('cancel', stop); d.removeEventListener('close', stop); };
+  }, [mounted]);
+
+  if (!card.video) {
+    return (
+      <a className="ed-mk-menu__card" href={card.href}>
+        {card.image
+          ? <img src={card.image} alt="" loading="lazy" />
+          : <span className="ed-mk-menu__card-art" aria-hidden="true" />}
+        <CardBody card={card} />
+      </a>
+    );
+  }
+
+  const play = () => {
+    dialog.current.showModal();
+    full.current.currentTime = 0;
+    full.current.play().catch(() => {});
+  };
+  const close = () => { full.current.pause(); dialog.current.close(); };
+
+  return (
+    <>
+      <button type="button" className="ed-mk-menu__card" onClick={play}>
+        {active && !still
+          ? <video src={card.video} poster={card.poster} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} />
+          : card.poster ? <img src={card.poster} alt="" loading="lazy" /> : <span className="ed-mk-menu__card-art" aria-hidden="true" />}
+        <CardBody card={card} />
+      </button>
+      {mounted && createPortal(
+      <dialog ref={dialog} className="ed-mk-film" aria-label={card.title}
+        onClick={(e) => { if (e.target === dialog.current) close(); }}>
+        <video ref={full} src={card.video} poster={card.poster} controls muted playsInline preload="none" />
+        <button type="button" className="ed-mk-film__x" onClick={close} aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </dialog>, document.body)}
+    </>
+  );
+}
+
 /**
  * The marketing site header: wordmark, top-level nav with disclosure
  * mega-menus, the one CTA, and a full-screen drawer below 1024px.
@@ -41,7 +117,11 @@ const Lead = ({ lead }) => (
  *              — or, in place of items, sections: [{ label, items }]: the group's
  *                label over sub-headed lists (Software: inventory, transport)
  *     aside?:  { label?, links?: { label?, items: [{ title, desc?, href }] },
- *                card?: { title, body?, href, image?, cta? }, list?: { label?, items: [{ title, href }] } },
+ *                card?: { title, body?, href, image?, cta?, video?, poster? }, list?: { label?, items: [{ title, href }] } },
+ *              — a card with `video` plays it: a muted loop in the art slot while
+ *                the menu is open (the poster otherwise, and under reduced motion),
+ *                and a click opens it large in a dialog, from the start; `href`
+ *                is then not used.
  *     lead?:   { label, href }   — the footer strip's link: a waving hand, a sentence, an arrow
  *     footer?: { cta?: { label, href }, links?: [{ title, desc?, href }] } },
  *   { label: 'About', href: '/about' },
@@ -195,22 +275,7 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
                           ))}
                         </div>
                       )}
-                      {item.aside.card && (
-                        <a className="ed-mk-menu__card" href={item.aside.card.href}>
-                          {item.aside.card.image
-                            ? <img src={item.aside.card.image} alt="" loading="lazy" />
-                            : <span className="ed-mk-menu__card-art" aria-hidden="true" />}
-                          <span className="ed-mk-menu__card-body">
-                            <b>{item.aside.card.title}</b>
-                            {item.aside.card.body && <span>{item.aside.card.body}</span>}
-                            {item.aside.card.cta && (
-                              <span className="ed-mk-menu__card-cta">{item.aside.card.cta}
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
-                              </span>
-                            )}
-                          </span>
-                        </a>
-                      )}
+                      {item.aside.card && <MenuCard card={item.aside.card} active={open === i} />}
                       {item.aside.list && (
                         <div className="ed-mk-menu__latest">
                           {item.aside.list.label && <p className="ed-mk-menu__label" style={{ marginBottom: 'var(--ed-space-3)' }}>{item.aside.list.label}</p>}
