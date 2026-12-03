@@ -31,8 +31,8 @@ function decls(body) {
   return out;
 }
 
-const prim = readFileSync(new URL('../dist/primitives.css', import.meta.url), 'utf8');
-const sem  = readFileSync(new URL('../dist/semantic.css',  import.meta.url), 'utf8');
+const prim = readFileSync(new URL('../core/css/primitives.css', import.meta.url), 'utf8');
+const sem  = readFileSync(new URL('../core/css/semantic.css',  import.meta.url), 'utf8');
 
 const primitives = decls(block(prim, ':root'));
 const semantic = {};
@@ -41,9 +41,9 @@ for (const [name, sel] of Object.entries(MODES)) {
   if (Object.keys(d).length) semantic[name] = d;
 }
 
-writeFileSync(new URL('../tokens/primitives.json', import.meta.url),
+writeFileSync(new URL('../core/tokens/primitives.json', import.meta.url),
   JSON.stringify(primitives, null, 2) + '\n');
-writeFileSync(new URL('../tokens/semantic.json', import.meta.url),
+writeFileSync(new URL('../core/tokens/semantic.json', import.meta.url),
   JSON.stringify(semantic, null, 2) + '\n');
 
 console.log(`primitives: ${Object.keys(primitives).length}`);

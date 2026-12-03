@@ -1,0 +1,6 @@
+/* Edgistify Design System — WEB layer (the website only).
+   Import AFTER core.css; this file does not pull core in for you, so the
+   website controls the order and nothing is loaded twice.
+   The apps never import this. */
+@import "./css/marketing.css";
+@import "./css/kraft.css";

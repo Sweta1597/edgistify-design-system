@@ -1,7 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Logo } from '@edgistify/design-system/react/Logo';
+import { Logo } from '@edgistify/design-system/core/react/Logo';
 
 const SIZES = [
   ['sm', 20, 'Dense headers, table cells'],

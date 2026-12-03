@@ -1,8 +1,8 @@
 'use client';
 
-import { useColumns } from '@edgistify/design-system/react/useColumns';
-import { Table, THead, TBody, Tr, Th, Td, TableWrap } from '@edgistify/design-system/react/Table';
-import { Badge } from '@edgistify/design-system/react/Badge';
+import { useColumns } from '@edgistify/design-system/core/react/useColumns';
+import { Table, THead, TBody, Tr, Th, Td, TableWrap } from '@edgistify/design-system/core/react/Table';
+import { Badge } from '@edgistify/design-system/core/react/Badge';
 
 const COLS = [
   { id: 'order', label: 'Order', pinned: true },

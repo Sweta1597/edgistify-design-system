@@ -1,20 +1,20 @@
 /* The design system first — the docs site is its own first consumer.
    If a token is awkward to use here, it will be awkward in the products. */
-@import '@edgistify/design-system/primitives.css';
-@import '@edgistify/design-system/semantic.css';
-@import '@edgistify/design-system/type.css';
-@import '@edgistify/design-system/space.css';
-@import '@edgistify/design-system/button.css';
-@import '@edgistify/design-system/card.css';
-@import '@edgistify/design-system/table.css';
-@import '@edgistify/design-system/input.css';
-@import '@edgistify/design-system/modal.css';
-@import '@edgistify/design-system/menu.css';
-@import '@edgistify/design-system/badge.css';
-@import '@edgistify/design-system/tooltip.css';
-@import '@edgistify/design-system/nav.css';
-@import '@edgistify/design-system/logo.css';
-@import '@edgistify/design-system/marketing.css';
+@import '@edgistify/design-system/core/primitives.css';
+@import '@edgistify/design-system/core/semantic.css';
+@import '@edgistify/design-system/core/type.css';
+@import '@edgistify/design-system/core/space.css';
+@import '@edgistify/design-system/core/button.css';
+@import '@edgistify/design-system/core/card.css';
+@import '@edgistify/design-system/core/table.css';
+@import '@edgistify/design-system/core/input.css';
+@import '@edgistify/design-system/core/modal.css';
+@import '@edgistify/design-system/core/menu.css';
+@import '@edgistify/design-system/core/badge.css';
+@import '@edgistify/design-system/core/tooltip.css';
+@import '@edgistify/design-system/app/nav.css';
+@import '@edgistify/design-system/core/logo.css';
+@import '@edgistify/design-system/web/marketing.css';
 
 /* ── site chrome ──────────────────────────────────────────────────────
    Written entirely in design-system tokens. There are no raw colours in

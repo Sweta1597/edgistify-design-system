@@ -6,11 +6,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ICONS, SPOTS, render } from '../illustrations/kraft/src/drawings.mjs';
+import { ICONS, SPOTS, render } from '../web/illustrations/kraft/src/drawings.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'illustrations', 'kraft');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'illustrations', 'kraft');
 const out = { icons: {}, spots: {} };
-const manifest = { style: 'kraft cut-paper isometric', brief: 'docs/illustration-brief.md', icons: [], spots: [] };
+const manifest = { style: 'kraft cut-paper isometric', brief: 'web/docs/illustration-brief.md', icons: [], spots: [] };
 
 for (const [kind, set, pad] of [['icons', ICONS, 4], ['spots', SPOTS, 10]]) {
   mkdirSync(join(root, 'svg', kind), { recursive: true });

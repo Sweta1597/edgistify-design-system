@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Icon } from '@edgistify/design-system/react/Icon';
+import { Icon } from '@edgistify/design-system/core/react/Icon';
 
 const SIZES = [
   ['xs', 'table cells, dense meta', '14 / 16'],

@@ -1,4 +1,4 @@
-/* Nav icons drawn to docs/icon-brief.md: 960 grid, y −960..0, 800 live area.
+/* Nav icons drawn to core/docs/icon-brief.md: 960 grid, y −960..0, 800 live area.
    Body = currentColor, accent = --ed-icon-accent on its own path.
    In every one the accent forms part of the OUTER silhouette — a roof, an
    awning, a lid, a cargo box — so its edges read against the surface rather

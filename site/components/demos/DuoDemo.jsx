@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Icon } from '@edgistify/design-system/react/Icon';
-import { Home, Package, ScanLine, CheckCircle } from '@edgistify/design-system/icons';
+import { Icon } from '@edgistify/design-system/core/react/Icon';
+import { Home, Package, ScanLine, CheckCircle } from '@edgistify/design-system/core/icons';
 
 /* Body inherits the text colour; the accent takes the role token, which the
    surrounding surface redefines. Exactly the structure the brief specifies,

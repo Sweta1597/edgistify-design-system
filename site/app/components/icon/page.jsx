@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const API = [
-  ['icon', 'IconDef', 'An export of @edgistify/design-system/icons — Package, ChevronDown, Truck. Required.'],
+  ['icon', 'IconDef', 'An export of @edgistify/design-system/core/icons — Package, ChevronDown, Truck. Required.'],
   ['filled', 'boolean', 'The selected state. Same silhouette, counter filled, accent in teal. Default outline, which is monochrome.'],
   ['size', "number | 'xs'…'xl'", 'A space token (14 · 16 · 20 · 24 · 32, scaled by warehouse mode) or a pixel number. Default sm. The optical drawing — 20, 24 or 48 — is chosen from the size.'],
   ['label', 'string', 'Accessible name, for an icon that is the only thing naming a control. Without it the icon is aria-hidden.'],
@@ -49,8 +49,8 @@ export default function IconPage() {
           you do not use. <code className="mono">filled</code> is the selected state — a nav item, a pinned
           star, the current tab. Sizes are the space foundation’s five tokens, so warehouse mode scales them
           without the component knowing.</p></div>
-          <pre className="code"><code>{`import { Icon } from '@edgistify/design-system/react/Icon';
-import { Package, ChevronDown } from '@edgistify/design-system/icons';
+          <pre className="code"><code>{`import { Icon } from '@edgistify/design-system/core/react/Icon';
+import { Package, ChevronDown } from '@edgistify/design-system/core/icons';
 
 <Icon icon={Package} />                       // outline, 16px
 <Icon icon={Package} filled size="lg" />      // selected: filled, teal accent, 24px

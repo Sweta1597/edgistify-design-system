@@ -1,18 +1,18 @@
 'use client';
-import * as M from '@edgistify/design-system/react/marketing';
-import { SiteHeader } from '@edgistify/design-system/react/marketing/Header';
-import { Announcement } from '@edgistify/design-system/react/marketing/Announcement';
-import { Prompt } from '@edgistify/design-system/react/marketing/Prompt';
-import { ExpandOnScroll } from '@edgistify/design-system/react/marketing/Expand';
-import { ShowcaseTabs } from '@edgistify/design-system/react/marketing/ShowcaseTabs';
-import { ScrollCards } from '@edgistify/design-system/react/marketing/ScrollCards';
-import { LoopHalo } from '@edgistify/design-system/react/marketing/LoopHalo';
-import { HighlightMark } from '@edgistify/design-system/react/marketing/HighlightMark';
-import { IsoIcon, ISO_ICONS } from '@edgistify/design-system/react/marketing/IsoIcon';
-import { Button } from '@edgistify/design-system/react/Button';
-import { Badge } from '@edgistify/design-system/react/Badge';
-import { Icon } from '@edgistify/design-system/react/Icon';
-import { Package, Warehouse, Truck, CalendarClock, Building, Layers, Sparkles, ArrowRight, Navigation, ShoppingCart, Boxes, ArrowLeftRight, MapPin, User } from '@edgistify/design-system/icons';
+import * as M from '@edgistify/design-system/web/react';
+import { SiteHeader } from '@edgistify/design-system/web/react/Header';
+import { Announcement } from '@edgistify/design-system/web/react/Announcement';
+import { Prompt } from '@edgistify/design-system/web/react/Prompt';
+import { ExpandOnScroll } from '@edgistify/design-system/web/react/Expand';
+import { ShowcaseTabs } from '@edgistify/design-system/web/react/ShowcaseTabs';
+import { ScrollCards } from '@edgistify/design-system/web/react/ScrollCards';
+import { LoopHalo } from '@edgistify/design-system/web/react/LoopHalo';
+import { HighlightMark } from '@edgistify/design-system/web/react/HighlightMark';
+import { IsoIcon, ISO_ICONS } from '@edgistify/design-system/web/react/IsoIcon';
+import { Button } from '@edgistify/design-system/core/react/Button';
+import { Badge } from '@edgistify/design-system/core/react/Badge';
+import { Icon } from '@edgistify/design-system/core/react/Icon';
+import { Package, Warehouse, Truck, CalendarClock, Building, Layers, Sparkles, ArrowRight, Navigation, ShoppingCart, Boxes, ArrowLeftRight, MapPin, User } from '@edgistify/design-system/core/icons';
 import { Example } from '@/components/Example';
 
 /* Every marketing example renders inside the `.ed-mk` scope, exactly as a

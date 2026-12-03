@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Checks every file in icons/svg against docs/icon-brief.md, and the
+/* Checks every file in icons/svg against core/docs/icon-brief.md, and the
    manifest against itself.
 
    Severity follows the icon's status. A `seed` is Material artwork we did

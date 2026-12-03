@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@edgistify/design-system/react/Button';
+import { Button } from '@edgistify/design-system/core/react/Button';
 import { Icon } from '@/components/demos/ArtifactIcon';
 
 /* The specimen's States row, live: clicking a loading button runs it for a

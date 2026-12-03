@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu, Select, MultiSelect, CascadeSelect, TreeSelect } from '@edgistify/design-system/react/Menu';
-import { Button } from '@edgistify/design-system/react/Button';
+import { Menu, Select, MultiSelect, CascadeSelect, TreeSelect } from '@edgistify/design-system/core/react/Menu';
+import { Button } from '@edgistify/design-system/core/react/Button';
 
 const SUPPLIERS = [
   ['vasanth', 'Vasanth & Co', 'Bengaluru · 12 SKUs'], ['deccan', 'Deccan Supply', 'Hyderabad · 48 SKUs'],

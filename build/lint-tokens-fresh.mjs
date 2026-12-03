@@ -1,5 +1,5 @@
 /* Fails when the generated token layer no longer matches the authored CSS.
-   The CSS is the source; dist/tokens.js and tokens/resolved.json are
+   The CSS is the source; core/tokens/tokens.js and core/tokens/resolved.json are
    outputs. Without this check they would drift silently the first time
    somebody edits a colour, and a mobile app would ship last month's
    palette while the web shipped this month's. */
@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const files = ['dist/tokens.js', 'dist/tokens.d.ts', 'tokens/resolved.json'];
+const files = ['core/tokens/tokens.js', 'core/tokens/tokens.d.ts', 'core/tokens/resolved.json'];
 const before = files.map((f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 
 execFileSync(process.execPath, [new URL('gen-tokens.mjs', import.meta.url).pathname], { stdio: 'pipe' });

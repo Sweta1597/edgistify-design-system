@@ -1,201 +1,377 @@
 {
   "name": "@edgistify/design-system",
-  "version": "0.12.0",
-  "description": "Edgistify design system — one visual language for the seller dashboard, warehouse apps and support docs.",
+  "version": "0.13.0",
+  "description": "Edgistify design system — core, web and app layers in one repo: the website takes core + web, the apps take core + app.",
   "type": "module",
   "exports": {
-    "./primitives.css": "./dist/primitives.css",
-    "./semantic.css": "./dist/semantic.css",
-    "./type.css": "./dist/type.css",
-    "./space.css": "./dist/space.css",
-    "./tokens/color": "./tokens/color.json",
-    "./tokens/type": "./tokens/type.json",
-    "./button.css": "./dist/button.css",
+    "./core.css": "./core/index.css",
+    "./web.css": "./web/index.css",
+    "./app.css": "./app/index.css",
+    "./core/badge.css": "./core/css/badge.css",
+    "./core/button.css": "./core/css/button.css",
+    "./core/card.css": "./core/css/card.css",
+    "./core/dark-auto.css": "./core/css/dark-auto.css",
+    "./core/icon.css": "./core/css/icon.css",
+    "./core/input.css": "./core/css/input.css",
+    "./core/logo.css": "./core/css/logo.css",
+    "./core/menu.css": "./core/css/menu.css",
+    "./core/modal.css": "./core/css/modal.css",
+    "./core/motion.css": "./core/css/motion.css",
+    "./core/primitives.css": "./core/css/primitives.css",
+    "./core/semantic.css": "./core/css/semantic.css",
+    "./core/space.css": "./core/css/space.css",
+    "./core/table.css": "./core/css/table.css",
+    "./core/tooltip.css": "./core/css/tooltip.css",
+    "./core/type.css": "./core/css/type.css",
+    "./core/react/Badge": {
+      "types": "./core/react/Badge.d.ts",
+      "default": "./core/react/Badge.jsx"
+    },
+    "./core/react/Button": {
+      "types": "./core/react/Button.d.ts",
+      "default": "./core/react/Button.jsx"
+    },
+    "./core/react/Card": {
+      "types": "./core/react/Card.d.ts",
+      "default": "./core/react/Card.jsx"
+    },
+    "./core/react/Icon": {
+      "types": "./core/react/Icon.d.ts",
+      "default": "./core/react/Icon.jsx"
+    },
+    "./core/react/Input": {
+      "types": "./core/react/Input.d.ts",
+      "default": "./core/react/Input.jsx"
+    },
+    "./core/react/Logo": {
+      "types": "./core/react/Logo.d.ts",
+      "default": "./core/react/Logo.jsx"
+    },
+    "./core/react/Menu": {
+      "types": "./core/react/Menu.d.ts",
+      "default": "./core/react/Menu.jsx"
+    },
+    "./core/react/Modal": {
+      "types": "./core/react/Modal.d.ts",
+      "default": "./core/react/Modal.jsx"
+    },
+    "./core/react/Popover": {
+      "types": "./core/react/Popover.d.ts",
+      "default": "./core/react/Popover.jsx"
+    },
+    "./core/react/Table": {
+      "types": "./core/react/Table.d.ts",
+      "default": "./core/react/Table.jsx"
+    },
+    "./core/react/Tooltip": {
+      "types": "./core/react/Tooltip.d.ts",
+      "default": "./core/react/Tooltip.jsx"
+    },
+    "./core/react/useColumns": {
+      "default": "./core/react/useColumns.jsx"
+    },
+    "./core/tokens": {
+      "types": "./core/tokens/tokens.d.ts",
+      "default": "./core/tokens/tokens.js"
+    },
+    "./core/tokens/color": "./core/tokens/color.json",
+    "./core/tokens/type": "./core/tokens/type.json",
+    "./core/tokens/resolved": "./core/tokens/resolved.json",
+    "./core/icons": {
+      "types": "./core/icons/index.d.ts",
+      "default": "./core/icons/index.js"
+    },
+    "./core/icons/manifest": "./core/icons/manifest.json",
+    "./core/icons/svg/*": "./core/icons/svg/*",
+    "./core/brand/*": "./core/brand/*",
+    "./web/kraft.css": "./web/css/kraft.css",
+    "./web/marketing.css": "./web/css/marketing.css",
+    "./web/react": {
+      "types": "./web/react/index.d.ts",
+      "default": "./web/react/index.jsx"
+    },
+    "./web/react/AiChatIcon": {
+      "types": "./web/react/AiChatIcon.d.ts",
+      "default": "./web/react/AiChatIcon.jsx"
+    },
+    "./web/react/Announcement": {
+      "types": "./web/react/Announcement.d.ts",
+      "default": "./web/react/Announcement.jsx"
+    },
+    "./web/react/BentoMotion": {
+      "default": "./web/react/BentoMotion.jsx"
+    },
+    "./web/react/Carousel": {
+      "types": "./web/react/Carousel.d.ts",
+      "default": "./web/react/Carousel.jsx"
+    },
+    "./web/react/DotMap": {
+      "types": "./web/react/DotMap.d.ts",
+      "default": "./web/react/DotMap.jsx"
+    },
+    "./web/react/Dropdown": {
+      "types": "./web/react/Dropdown.d.ts",
+      "default": "./web/react/Dropdown.jsx"
+    },
+    "./web/react/Expand": {
+      "types": "./web/react/Expand.d.ts",
+      "default": "./web/react/Expand.jsx"
+    },
+    "./web/react/Header": {
+      "types": "./web/react/Header.d.ts",
+      "default": "./web/react/Header.jsx"
+    },
+    "./web/react/HighlightMark": {
+      "types": "./web/react/HighlightMark.d.ts",
+      "default": "./web/react/HighlightMark.jsx"
+    },
+    "./web/react/InstrumentBoard": {
+      "types": "./web/react/InstrumentBoard.d.ts",
+      "default": "./web/react/InstrumentBoard.jsx"
+    },
+    "./web/react/IsoIcon": {
+      "types": "./web/react/IsoIcon.d.ts",
+      "default": "./web/react/IsoIcon.jsx"
+    },
+    "./web/react/Journey": {
+      "types": "./web/react/Journey.d.ts",
+      "default": "./web/react/Journey.jsx"
+    },
+    "./web/react/KraftArt": {
+      "types": "./web/react/KraftArt.d.ts",
+      "default": "./web/react/KraftArt.jsx"
+    },
+    "./web/react/LoopHalo": {
+      "types": "./web/react/LoopHalo.d.ts",
+      "default": "./web/react/LoopHalo.jsx"
+    },
+    "./web/react/Prompt": {
+      "types": "./web/react/Prompt.d.ts",
+      "default": "./web/react/Prompt.jsx"
+    },
+    "./web/react/Report": {
+      "types": "./web/react/Report.d.ts",
+      "default": "./web/react/Report.jsx"
+    },
+    "./web/react/ScrollCards": {
+      "types": "./web/react/ScrollCards.d.ts",
+      "default": "./web/react/ScrollCards.jsx"
+    },
+    "./web/react/ShowcaseTabs": {
+      "types": "./web/react/ShowcaseTabs.d.ts",
+      "default": "./web/react/ShowcaseTabs.jsx"
+    },
+    "./web/react/Spotlight": {
+      "types": "./web/react/Spotlight.d.ts",
+      "default": "./web/react/Spotlight.jsx"
+    },
+    "./web/react/StepFlow": {
+      "types": "./web/react/StepFlow.d.ts",
+      "default": "./web/react/StepFlow.jsx"
+    },
+    "./web/react/SubTabs": {
+      "types": "./web/react/SubTabs.d.ts",
+      "default": "./web/react/SubTabs.jsx"
+    },
+    "./web/illustrations/kraft": {
+      "types": "./web/illustrations/kraft/index.d.ts",
+      "default": "./web/illustrations/kraft/index.js"
+    },
+    "./web/illustrations/kraft/scenes": {
+      "types": "./web/illustrations/kraft/scenes.d.ts",
+      "default": "./web/illustrations/kraft/scenes.js"
+    },
+    "./web/illustrations/kraft/manifest": "./web/illustrations/kraft/manifest.json",
+    "./web/illustrations/kraft/svg/*": "./web/illustrations/kraft/svg/*",
+    "./app/nav.css": "./app/css/nav.css",
+    "./build/contrast-check": "./build/contrast-check.mjs",
+    "./primitives.css": "./core/css/primitives.css",
+    "./semantic.css": "./core/css/semantic.css",
+    "./type.css": "./core/css/type.css",
+    "./space.css": "./core/css/space.css",
+    "./tokens/color": "./core/tokens/color.json",
+    "./tokens/type": "./core/tokens/type.json",
+    "./button.css": "./core/css/button.css",
     "./react/Button": {
-      "types": "./react/Button.d.ts",
-      "default": "./react/Button.jsx"
+      "types": "./core/react/Button.d.ts",
+      "default": "./core/react/Button.jsx"
     },
-    "./card.css": "./dist/card.css",
+    "./card.css": "./core/css/card.css",
     "./react/Card": {
-      "types": "./react/Card.d.ts",
-      "default": "./react/Card.jsx"
+      "types": "./core/react/Card.d.ts",
+      "default": "./core/react/Card.jsx"
     },
-    "./dark-auto.css": "./dist/dark-auto.css",
-    "./table.css": "./dist/table.css",
+    "./dark-auto.css": "./core/css/dark-auto.css",
+    "./table.css": "./core/css/table.css",
     "./react/Table": {
-      "types": "./react/Table.d.ts",
-      "default": "./react/Table.jsx"
+      "types": "./core/react/Table.d.ts",
+      "default": "./core/react/Table.jsx"
     },
-    "./input.css": "./dist/input.css",
+    "./input.css": "./core/css/input.css",
     "./react/Input": {
-      "types": "./react/Input.d.ts",
-      "default": "./react/Input.jsx"
+      "types": "./core/react/Input.d.ts",
+      "default": "./core/react/Input.jsx"
     },
-    "./modal.css": "./dist/modal.css",
+    "./modal.css": "./core/css/modal.css",
     "./react/Modal": {
-      "types": "./react/Modal.d.ts",
-      "default": "./react/Modal.jsx"
+      "types": "./core/react/Modal.d.ts",
+      "default": "./core/react/Modal.jsx"
     },
-    "./menu.css": "./dist/menu.css",
+    "./menu.css": "./core/css/menu.css",
     "./react/Menu": {
-      "types": "./react/Menu.d.ts",
-      "default": "./react/Menu.jsx"
+      "types": "./core/react/Menu.d.ts",
+      "default": "./core/react/Menu.jsx"
     },
     "./react/Popover": {
-      "types": "./react/Popover.d.ts",
-      "default": "./react/Popover.jsx"
+      "types": "./core/react/Popover.d.ts",
+      "default": "./core/react/Popover.jsx"
     },
-    "./build/contrast-check": "./build/contrast-check.mjs",
-    "./badge.css": "./dist/badge.css",
+    "./badge.css": "./core/css/badge.css",
     "./react/Badge": {
-      "types": "./react/Badge.d.ts",
-      "default": "./react/Badge.jsx"
+      "types": "./core/react/Badge.d.ts",
+      "default": "./core/react/Badge.jsx"
     },
-    "./tooltip.css": "./dist/tooltip.css",
+    "./tooltip.css": "./core/css/tooltip.css",
     "./react/Tooltip": {
-      "types": "./react/Tooltip.d.ts",
-      "default": "./react/Tooltip.jsx"
+      "types": "./core/react/Tooltip.d.ts",
+      "default": "./core/react/Tooltip.jsx"
     },
-    "./nav.css": "./dist/nav.css",
+    "./nav.css": "./app/css/nav.css",
     "./tokens": {
-      "types": "./dist/tokens.d.ts",
-      "default": "./dist/tokens.js"
+      "types": "./core/tokens/tokens.d.ts",
+      "default": "./core/tokens/tokens.js"
     },
-    "./tokens/resolved": "./tokens/resolved.json",
+    "./tokens/resolved": "./core/tokens/resolved.json",
     "./react/Icon": {
-      "types": "./react/Icon.d.ts",
-      "default": "./react/Icon.jsx"
+      "types": "./core/react/Icon.d.ts",
+      "default": "./core/react/Icon.jsx"
     },
     "./icons": {
-      "types": "./icons/index.d.ts",
-      "default": "./icons/index.js"
+      "types": "./core/icons/index.d.ts",
+      "default": "./core/icons/index.js"
     },
-    "./icons/manifest": "./icons/manifest.json",
-    "./icons/svg/*": "./icons/svg/*",
-    "./icon.css": "./dist/icon.css",
+    "./icons/manifest": "./core/icons/manifest.json",
+    "./icons/svg/*": "./core/icons/svg/*",
+    "./icon.css": "./core/css/icon.css",
     "./react/useColumns": {
-      "default": "./react/useColumns.jsx"
+      "default": "./core/react/useColumns.jsx"
     },
-    "./marketing.css": "./dist/marketing.css",
+    "./marketing.css": "./web/css/marketing.css",
     "./react/marketing": {
-      "types": "./react/marketing/index.d.ts",
-      "default": "./react/marketing/index.jsx"
+      "types": "./web/react/index.d.ts",
+      "default": "./web/react/index.jsx"
     },
     "./react/marketing/Header": {
-      "types": "./react/marketing/Header.d.ts",
-      "default": "./react/marketing/Header.jsx"
+      "types": "./web/react/Header.d.ts",
+      "default": "./web/react/Header.jsx"
     },
     "./logo.css": {
-      "default": "./dist/logo.css"
+      "default": "./core/css/logo.css"
     },
     "./react/Logo": {
-      "types": "./react/Logo.d.ts",
-      "default": "./react/Logo.jsx"
+      "types": "./core/react/Logo.d.ts",
+      "default": "./core/react/Logo.jsx"
     },
-    "./brand/*": "./brand/*",
+    "./brand/*": "./core/brand/*",
     "./react/marketing/Announcement": {
-      "types": "./react/marketing/Announcement.d.ts",
-      "default": "./react/marketing/Announcement.jsx"
+      "types": "./web/react/Announcement.d.ts",
+      "default": "./web/react/Announcement.jsx"
     },
     "./react/marketing/Prompt": {
-      "types": "./react/marketing/Prompt.d.ts",
-      "default": "./react/marketing/Prompt.jsx"
+      "types": "./web/react/Prompt.d.ts",
+      "default": "./web/react/Prompt.jsx"
     },
     "./react/marketing/Expand": {
-      "types": "./react/marketing/Expand.d.ts",
-      "default": "./react/marketing/Expand.jsx"
+      "types": "./web/react/Expand.d.ts",
+      "default": "./web/react/Expand.jsx"
     },
     "./react/marketing/ShowcaseTabs": {
-      "types": "./react/marketing/ShowcaseTabs.d.ts",
-      "default": "./react/marketing/ShowcaseTabs.jsx"
+      "types": "./web/react/ShowcaseTabs.d.ts",
+      "default": "./web/react/ShowcaseTabs.jsx"
     },
     "./react/marketing/ScrollCards": {
-      "types": "./react/marketing/ScrollCards.d.ts",
-      "default": "./react/marketing/ScrollCards.jsx"
+      "types": "./web/react/ScrollCards.d.ts",
+      "default": "./web/react/ScrollCards.jsx"
     },
     "./react/marketing/StepFlow": {
-      "types": "./react/marketing/StepFlow.d.ts",
-      "default": "./react/marketing/StepFlow.jsx"
+      "types": "./web/react/StepFlow.d.ts",
+      "default": "./web/react/StepFlow.jsx"
     },
     "./react/marketing/DotMap": {
-      "types": "./react/marketing/DotMap.d.ts",
-      "default": "./react/marketing/DotMap.jsx"
+      "types": "./web/react/DotMap.d.ts",
+      "default": "./web/react/DotMap.jsx"
     },
     "./react/marketing/Journey": {
-      "types": "./react/marketing/Journey.d.ts",
-      "default": "./react/marketing/Journey.jsx"
+      "types": "./web/react/Journey.d.ts",
+      "default": "./web/react/Journey.jsx"
     },
     "./react/marketing/HighlightMark": {
-      "types": "./react/marketing/HighlightMark.d.ts",
-      "default": "./react/marketing/HighlightMark.jsx"
+      "types": "./web/react/HighlightMark.d.ts",
+      "default": "./web/react/HighlightMark.jsx"
     },
     "./react/marketing/IsoIcon": {
-      "types": "./react/marketing/IsoIcon.d.ts",
-      "default": "./react/marketing/IsoIcon.jsx"
+      "types": "./web/react/IsoIcon.d.ts",
+      "default": "./web/react/IsoIcon.jsx"
     },
     "./react/marketing/LoopHalo": {
-      "types": "./react/marketing/LoopHalo.d.ts",
-      "default": "./react/marketing/LoopHalo.jsx"
+      "types": "./web/react/LoopHalo.d.ts",
+      "default": "./web/react/LoopHalo.jsx"
     },
     "./react/marketing/Spotlight": {
-      "types": "./react/marketing/Spotlight.d.ts",
-      "default": "./react/marketing/Spotlight.jsx"
+      "types": "./web/react/Spotlight.d.ts",
+      "default": "./web/react/Spotlight.jsx"
     },
     "./react/marketing/Dropdown": {
-      "types": "./react/marketing/Dropdown.d.ts",
-      "default": "./react/marketing/Dropdown.jsx"
+      "types": "./web/react/Dropdown.d.ts",
+      "default": "./web/react/Dropdown.jsx"
     },
     "./react/marketing/SubTabs": {
-      "types": "./react/marketing/SubTabs.d.ts",
-      "default": "./react/marketing/SubTabs.jsx"
+      "types": "./web/react/SubTabs.d.ts",
+      "default": "./web/react/SubTabs.jsx"
     },
     "./react/marketing/Carousel": {
-      "types": "./react/marketing/Carousel.d.ts",
-      "default": "./react/marketing/Carousel.jsx"
+      "types": "./web/react/Carousel.d.ts",
+      "default": "./web/react/Carousel.jsx"
     },
     "./react/marketing/InstrumentBoard": {
-      "types": "./react/marketing/InstrumentBoard.d.ts",
-      "default": "./react/marketing/InstrumentBoard.jsx"
+      "types": "./web/react/InstrumentBoard.d.ts",
+      "default": "./web/react/InstrumentBoard.jsx"
     },
     "./react/marketing/Report": {
-      "types": "./react/marketing/Report.d.ts",
-      "default": "./react/marketing/Report.jsx"
+      "types": "./web/react/Report.d.ts",
+      "default": "./web/react/Report.jsx"
     },
-    "./motion.css": "./dist/motion.css",
-    "./kraft.css": "./dist/kraft.css",
+    "./motion.css": "./core/css/motion.css",
+    "./kraft.css": "./web/css/kraft.css",
     "./react/marketing/KraftArt": {
-      "types": "./react/marketing/KraftArt.d.ts",
-      "default": "./react/marketing/KraftArt.jsx"
+      "types": "./web/react/KraftArt.d.ts",
+      "default": "./web/react/KraftArt.jsx"
     },
     "./react/marketing/AiChatIcon": {
-      "types": "./react/marketing/AiChatIcon.d.ts",
-      "default": "./react/marketing/AiChatIcon.jsx"
+      "types": "./web/react/AiChatIcon.d.ts",
+      "default": "./web/react/AiChatIcon.jsx"
     },
     "./illustrations/kraft": {
-      "types": "./illustrations/kraft/index.d.ts",
-      "default": "./illustrations/kraft/index.js"
+      "types": "./web/illustrations/kraft/index.d.ts",
+      "default": "./web/illustrations/kraft/index.js"
     },
     "./illustrations/kraft/scenes": {
-      "types": "./illustrations/kraft/scenes.d.ts",
-      "default": "./illustrations/kraft/scenes.js"
+      "types": "./web/illustrations/kraft/scenes.d.ts",
+      "default": "./web/illustrations/kraft/scenes.js"
     },
-    "./illustrations/kraft/manifest": "./illustrations/kraft/manifest.json",
-    "./illustrations/kraft/svg/*": "./illustrations/kraft/svg/*"
+    "./illustrations/kraft/manifest": "./web/illustrations/kraft/manifest.json",
+    "./illustrations/kraft/svg/*": "./web/illustrations/kraft/svg/*"
   },
   "files": [
-    "dist",
-    "tokens",
+    "core",
+    "web",
+    "app",
     "build",
-    "react",
-    "icons",
-    "illustrations",
     "README.md",
-    "CHANGELOG.md",
-    "brand",
-    "docs"
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "npm run check:contrast && npm run lint:grid && npm run lint:scale && npm run lint:tokens && npm run lint:tokens-fresh && npm run lint:icons",
+    "test": "npm run check:contrast && npm run lint:grid && npm run lint:scale && npm run lint:tokens && npm run lint:tokens-fresh && npm run lint:icons && npm run lint:layers",
     "check:contrast": "node build/contrast-check.mjs",
     "lint:grid": "node build/grid-lint.mjs",
     "lint:scale": "node build/scale-lint.mjs",
@@ -207,7 +383,8 @@
     "lint:icons": "node build/icons-lint.mjs",
     "icons:seed": "node build/icons-seed.mjs",
     "icons:build": "node build/icons-build.mjs",
-    "kraft:build": "node build/kraft.mjs && node build/kraft-scenes.mjs"
+    "kraft:build": "node build/kraft.mjs && node build/kraft-scenes.mjs",
+    "lint:layers": "node build/layer-lint.mjs"
   },
   "peerDependencies": {
     "react": ">=18"

@@ -1,7 +1,28 @@
 # Edgistify Design System
 
-One visual language across four apps: seller dashboard (5180), picker app (5181),
-support docs (5173), support admin (5175).
+One visual language for Edgistify, in **one repo split into three layers**:
+
+| Layer | Folder | What is in it | Who imports it |
+|---|---|---|---|
+| **core** | `core/` | Tokens (colour, type, space, motion), the shared icon library, brand marks, and the components both sides use: Button, Card, Table, Input, Modal, Menu/Select, Popover, Badge, Tooltip, Icon, Logo | Everyone |
+| **web** | `web/` | Website-only pieces: the marketing kit (`.ed-mk`, SiteHeader, Section, Tile, hero and showcase components such as BentoMotion and LoopHalo), the kraft cut-paper art (`KraftArt`, `illustrations/kraft`) and the AI chat icon (`AiChatIcon`) | The website only |
+| **app** | `app/` | App-only pieces: the sidebar nav, including the tile rail (`.ed-nav--tiles`), the floating panel (`.ed-nav-panel`) and the flyout (`.ed-nav-flyout`) | The apps only |
+
+**The website takes core + web. The apps take core + app.** Neither imports
+the other's layer, and `npm test` fails if a layer reaches into one it may not
+use (`build/layer-lint.mjs`): core imports nothing from web or app, and web and
+app never import each other.
+
+## Who consumes which layer
+
+| Consumer | Claude project | Imports |
+|---|---|---|
+| The public website | **New Website** | `core` + `web` |
+| The product apps (seller dashboard 5180, picker app 5181, support docs 5173, support admin 5175) | **EdgeWMS** | `core` + `app` |
+
+When a new piece is built for one side, it goes in that side's layer. When the
+other side needs it too, move it to `core` (and say so in the CHANGELOG).
+When it is unclear, it starts in `core`.
 
 ## Install
 
@@ -9,7 +30,7 @@ The package is installed straight from this repo at a **tag**, so an app
 upgrades when someone decides to, not whenever `main` moves:
 
 ```json
-"@edgistify/design-system": "github:Sweta1597/edgistify-design-system#v0.1.0"
+"@edgistify/design-system": "github:Sweta1597/edgistify-design-system#v0.13.0"
 ```
 
 ```bash
@@ -21,21 +42,70 @@ npm clones it the same way `git clone` would. To take a new version, bump the
 tag in `package.json`, run `npm install`, and read [CHANGELOG.md](CHANGELOG.md)
 for what changed.
 
-Import the stylesheets **before** Tailwind's own layers, so utility classes can
-still win where an app needs them to:
+It is one package, so both sides install the same thing; the layers are kept
+apart by **which entry points you import**. Import the stylesheets **before**
+Tailwind's own layers, so utility classes can still win where an app needs them to.
+
+**The website** (New Website):
 
 ```css
-@import "@edgistify/design-system/primitives.css";
-@import "@edgistify/design-system/semantic.css";
-@import "@edgistify/design-system/type.css";
-@import "@edgistify/design-system/space.css";
-/* then the components you use */
-@import "@edgistify/design-system/button.css";
+@import "@edgistify/design-system/core.css";
+@import "@edgistify/design-system/web.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 ```
+
+```jsx
+import { Button } from '@edgistify/design-system/core/react/Button';
+import { Section, SectionHead, Tile } from '@edgistify/design-system/web/react';
+import { SiteHeader } from '@edgistify/design-system/web/react/Header';
+import { KraftIcon } from '@edgistify/design-system/web/react/KraftArt';
+```
+
+**The apps** (EdgeWMS):
+
+```css
+@import "@edgistify/design-system/core.css";
+@import "@edgistify/design-system/app.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+```jsx
+import { Button } from '@edgistify/design-system/core/react/Button';
+import { Table } from '@edgistify/design-system/core/react/Table';
+```
+
+`core.css`, `web.css` and `app.css` each bundle their whole layer. To take only
+some of it, import single files instead, by layer:
+
+```css
+@import "@edgistify/design-system/core/primitives.css";
+@import "@edgistify/design-system/core/semantic.css";
+@import "@edgistify/design-system/core/type.css";
+@import "@edgistify/design-system/core/space.css";
+@import "@edgistify/design-system/core/button.css";   /* then the components you use */
+@import "@edgistify/design-system/app/nav.css";       /* apps only */
+```
+
+### Paths by layer
+
+| | core | web | app |
+|---|---|---|---|
+| Stylesheets | `core/<name>.css` | `web/marketing.css`, `web/kraft.css` | `app/nav.css` |
+| React | `core/react/<Name>` | `web/react`, `web/react/<Name>` | (none yet) |
+| Other | `core/tokens`, `core/tokens/color`, `core/icons`, `core/icons/svg/*`, `core/brand/*` | `web/illustrations/kraft`, `web/illustrations/kraft/svg/*` | |
+| Briefs | `core/docs/icon-brief.md`, `core/docs/motion-brief.md` | `web/docs/illustration-brief.md` | `app/docs/nav-implementation-brief.md` |
+
+The old flat paths from 0.12 (`button.css`, `nav.css`, `marketing.css`,
+`react/Button`, `react/marketing/...`, `icons`, `tokens`, `illustrations/...`,
+`brand/...`) still resolve to the same files in 0.13 so nothing breaks on
+upgrade. They are **deprecated and will be removed in 0.14**; move to the
+layered paths above when you bump.
 
 Self-host the fonts — warehouse wifi is not a good place to discover a CDN
 dependency:
@@ -52,29 +122,30 @@ import '@fontsource-variable/jetbrains-mono';
 ### Icons
 
 ```js
-import { Icon } from '@edgistify/design-system/react/Icon';
-import { Package, ChevronDown } from '@edgistify/design-system/icons';
+import { Icon } from '@edgistify/design-system/core/react/Icon';
+import { Package, ChevronDown } from '@edgistify/design-system/core/icons';
 
 <Icon icon={Package} />                     // outline, 16px
 <Icon icon={Package} filled size="lg" />    // selected: filled, teal accent, 24px
 ```
 
-Import `icon.css` after `button.css`. Every icon the apps use is in
-`icons/`, in two fill states; `icons/manifest.json` says which are drawn to
-`docs/icon-brief.md` and which are still Material Symbols seeds (Apache-2.0,
-see `icons/THIRD_PARTY.md`). To replace one, drop the SVGs into `icons/svg`
-and run `npm run build`; `npm test` checks them against the brief.
+Import `core/icon.css` after `core/button.css` (`core.css` already does). Every
+icon is in `core/icons/`, in two fill states; `core/icons/manifest.json` says
+which are drawn to `core/docs/icon-brief.md` and which are still Material
+Symbols seeds (Apache-2.0, see `core/icons/THIRD_PARTY.md`). To replace one,
+drop the SVGs into `core/icons/svg` and run `npm run build`; `npm test` checks
+them against the brief.
 
 ## Working on the design system
 
 ```bash
-npm test          # 296 contrast pairings + grid + scale lints
-npm run build     # regenerate dist/dark-auto.css from semantic.css
+npm test          # 296 contrast pairings + grid, scale, token, icon and layer lints
+npm run build     # regenerate core/css/dark-auto.css, core/tokens and core/icons
 ```
 
 `npm test` is what CI runs on every pull request. All three checks exit
 non-zero on failure, which is the point: the rules live in code rather than in
-somebody's memory. If you change `dist/semantic.css`, run `npm run build` and
+somebody's memory. If you change `core/css/semantic.css`, run `npm run build` and
 commit the result — CI fails if the generated file is stale.
 
 To develop against an app without publishing a tag, point the app at your
@@ -87,7 +158,7 @@ npm install
 
 Just don't commit that — it only resolves on your machine.
 
-## The two layers
+## The two kinds of colour token
 
 **Primitives** (`--ed-teal-500`) are the raw ramps. Six hues, twelve steps,
 generated in OKLCH so every step is perceptually even. Never use these in a component.
@@ -142,7 +213,7 @@ Add a pairing to `build/contrast-check.mjs` whenever you introduce a new combina
 Two families. `Inter` for interface, `JetBrains Mono` for every identifier.
 
 ```css
-@import "@edgistify/design-system/type.css";
+@import "@edgistify/design-system/core/type.css";
 ```
 
 ```
@@ -202,7 +273,7 @@ weight also steps 400 → 500, because thin strokes disappear under glare.
 Grid, control sizing, radius, elevation and layers.
 
 ```css
-@import "@edgistify/design-system/space.css";
+@import "@edgistify/design-system/core/space.css";
 ```
 
 ## The grid bends to the product
@@ -251,8 +322,8 @@ npm run lint:grid -- ../edge_oms_wms/seller-dashboard/src
 # Button
 
 ```js
-import { Button, ButtonGroup } from '@edgistify/design-system/react/Button';
-import '@edgistify/design-system/button.css';
+import { Button, ButtonGroup } from '@edgistify/design-system/core/react/Button';
+import '@edgistify/design-system/core/button.css';
 ```
 
 Seven variants: `primary` `brand` `secondary` `ghost` `danger` `danger-quiet` `link`.
@@ -386,8 +457,8 @@ edit; the config is the migration.
 # Table
 
 ```js
-import { Table, TableWrap, THead, TBody, Tr, Th, Td } from '@edgistify/design-system/react/Table';
-import '@edgistify/design-system/table.css';
+import { Table, TableWrap, THead, TBody, Tr, Th, Td } from '@edgistify/design-system/core/react/Table';
+import '@edgistify/design-system/core/table.css';
 ```
 
 ## Sticky head is the default
@@ -459,8 +530,8 @@ the wrong default, which is its own kind of bug.
 
 ```js
 import { Field, Input, Textarea, Select, Checkbox, Radio, InputGroup, InputAddon }
-  from '@edgistify/design-system/react/Input';
-import '@edgistify/design-system/input.css';
+  from '@edgistify/design-system/core/react/Input';
+import '@edgistify/design-system/core/input.css';
 ```
 
 154 inputs, 57 checkboxes, 44 selects and 22 radios across the dashboard — and three
@@ -507,8 +578,8 @@ the sunken fill, the softened border and the cursor.
 # Modal, drawer, sheet
 
 ```js
-import { Modal, ModalBody, ModalFooter } from '@edgistify/design-system/react/Modal';
-import '@edgistify/design-system/modal.css';
+import { Modal, ModalBody, ModalFooter } from '@edgistify/design-system/core/react/Modal';
+import '@edgistify/design-system/core/modal.css';
 ```
 
 The dashboard has nine modals built from `fixed inset-0`. Between them: **zero
@@ -552,8 +623,8 @@ that sits on a raised surface.
 
 ```js
 import { Menu, Select, MultiSelect, CascadeSelect, TreeSelect }
-  from '@edgistify/design-system/react/Menu';
-import '@edgistify/design-system/menu.css';
+  from '@edgistify/design-system/core/react/Menu';
+import '@edgistify/design-system/core/menu.css';
 ```
 
 Five components, one floating panel. They differ in what an item *means*:
@@ -605,7 +676,7 @@ rewritten — the screen keeps the `open` flag it already had, and puts inside w
 already rendered.
 
 ```jsx
-import { Popover, useDropdown } from '@edgistify/design-system/react/Popover';
+import { Popover, useDropdown } from '@edgistify/design-system/core/react/Popover';
 
 const nav = useDropdown();                       // owns its own flag
 <button {...nav.triggerProps}>Warehouse</button>
@@ -680,13 +751,15 @@ The brand and marketing layer: the public website, landing pages, campaign
 pages — everything the marketing team ships to people who are not logged in.
 Same tokens, same fonts, same rule about teal.
 
+This is the **web** layer: the website imports it, the apps never do.
+
 ```css
-@import "@edgistify/design-system/marketing.css";   /* after the foundations */
+@import "@edgistify/design-system/web/marketing.css";   /* after core */
 ```
 
 ```jsx
-import { Section, SectionHead, Tile } from '@edgistify/design-system/react/marketing';
-import { SiteHeader } from '@edgistify/design-system/react/marketing/Header';
+import { Section, SectionHead, Tile } from '@edgistify/design-system/web/react';
+import { SiteHeader } from '@edgistify/design-system/web/react/Header';
 
 <div className="ed-mk">…</div>
 ```

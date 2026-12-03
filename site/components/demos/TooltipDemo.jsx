@@ -1,6 +1,6 @@
 'use client';
 
-import { Tooltip } from '@edgistify/design-system/react/Tooltip';
+import { Tooltip } from '@edgistify/design-system/core/react/Tooltip';
 import { Icon } from '@/components/demos/ArtifactIcon';
 
 /* A row of icon-only buttons — the case that produced 34 aria-labels and
