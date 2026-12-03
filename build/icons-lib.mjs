@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-export const ICONS_DIR = join(ROOT, 'icons');
+export const ICONS_DIR = join(ROOT, 'core', 'icons');
 export const SVG_DIR = join(ICONS_DIR, 'svg');
 export const MANIFEST = join(ICONS_DIR, 'manifest.json');
 

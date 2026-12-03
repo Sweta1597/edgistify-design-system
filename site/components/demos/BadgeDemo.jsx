@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Badge, BadgeGroup } from '@edgistify/design-system/react/Badge';
+import { Badge, BadgeGroup } from '@edgistify/design-system/core/react/Badge';
 
 /* The four maps the dashboard actually ships today, side by side with what
    each row becomes. Read from the source, not retyped: see

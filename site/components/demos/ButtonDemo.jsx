@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, ButtonGroup } from '@edgistify/design-system/react/Button';
+import { Button, ButtonGroup } from '@edgistify/design-system/core/react/Button';
 import { Example } from '@/components/Example';
 
 /* A server-rendered MDX page cannot hand component functions to a client

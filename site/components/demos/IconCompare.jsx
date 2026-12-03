@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Badge, BadgeGroup } from '@edgistify/design-system/react/Badge';
+import { Badge, BadgeGroup } from '@edgistify/design-system/core/react/Badge';
 import data from './iconData.json';
 
 /* Real artwork, fetched from both libraries rather than redrawn:

@@ -2,9 +2,9 @@
 import { useState } from 'react';
 import {
   Menu, Select, MultiSelect, CascadeSelect, TreeSelect,
-} from '@edgistify/design-system/react/Menu';
-import { Popover, useDropdown } from '@edgistify/design-system/react/Popover';
-import { Button, ButtonGroup } from '@edgistify/design-system/react/Button';
+} from '@edgistify/design-system/core/react/Menu';
+import { Popover, useDropdown } from '@edgistify/design-system/core/react/Popover';
+import { Button, ButtonGroup } from '@edgistify/design-system/core/react/Button';
 import { Example } from '@/components/Example';
 
 /* `Select` here is the listbox from the menu family, not the native <select>

@@ -27,10 +27,11 @@ function walk(dir, out = []) {
 
 // Everything the system defines, across every shipped stylesheet.
 const defined = new Set();
-for (const f of readdirSync(join(root, 'dist')))
-  if (f.endsWith('.css'))
-    for (const m of readFileSync(join(root, 'dist', f), 'utf8').matchAll(/(--ed-[\w-]+)\s*:/g))
-      defined.add(m[1]);
+for (const layer of ['core', 'web', 'app'])
+  for (const f of readdirSync(join(root, layer, 'css')))
+    if (f.endsWith('.css'))
+      for (const m of readFileSync(join(root, layer, 'css', f), 'utf8').matchAll(/(--ed-[\w-]+)\s*:/g))
+        defined.add(m[1]);
 
 const targets = process.argv.slice(2).map((d) => join(process.cwd(), d));
 if (!targets.length) targets.push(join(root, 'site'));

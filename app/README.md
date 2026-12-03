@@ -1,0 +1,11 @@
+# app
+
+App-only. Consumed by the product apps (the **EdgeWMS** project: seller dashboard, picker app, support docs, support admin), together with `core`. The website never imports this.
+
+- `css/nav.css` the sidebar nav: soft and light variants, the labelled rail, the tile rail (`.ed-nav--tiles`), the floating panel (`.ed-nav-panel`) and the flyout (`.ed-nav-flyout`)
+- `react/` app-only React components go here as they are built
+- `docs/` nav implementation brief
+
+Import it with `@edgistify/design-system/app.css` after `core.css`.
+
+**Rule:** `app/` may import from `core/`, never from `web/`.

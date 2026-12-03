@@ -220,7 +220,7 @@ export default function ColourPage() {
         </section>
 
         <footer>
-          <p>Read from <code>dist/primitives.css</code>, so a colour added there appears here. Verify with <code>npm test</code> in
+          <p>Read from <code>core/css/primitives.css</code>, so a colour added there appears here. Verify with <code>npm test</code> in
           <code>edgistify-design-system/</code>. Next foundation: <strong>Type</strong> — including the
           identifier face these SKU and order numbers are set in.</p>
         </footer>

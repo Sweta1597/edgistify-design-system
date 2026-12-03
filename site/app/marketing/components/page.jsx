@@ -20,7 +20,7 @@ export default function MarketingComponentsPage() {
       <p className="lede">
         Every block the website is built from, rendered inside the <code>.ed-mk</code> scope
         exactly as a page renders it. Edit the code; the preview follows. All of it imports
-        from <code>@edgistify/design-system/react/marketing</code>.
+        from <code>@edgistify/design-system/web/react</code>.
       </p>
 
       <H id="announcement" title="Announcement bar">

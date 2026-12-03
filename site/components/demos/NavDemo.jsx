@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Icon } from '@edgistify/design-system/react/Icon';
+import { Icon } from '@edgistify/design-system/core/react/Icon';
 import {
   Home, ShoppingCart, Truck, Store, Package, Blocks, Inventory, BookOpen, BarChart,
-} from '@edgistify/design-system/icons';
+} from '@edgistify/design-system/core/icons';
 
 /* The nine nav items, from the icon library. Every one is a filled path in
    both states: the outline is a ring with the counter punched, not a

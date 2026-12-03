@@ -1,5 +1,5 @@
 import '@/styles/doc-shell.css';
-import { Badge, BadgeGroup } from '@edgistify/design-system/react/Badge';
+import { Badge, BadgeGroup } from '@edgistify/design-system/core/react/Badge';
 import { MigrationTable, FilterTags, BadgeExample } from '@/components/demos/BadgeDemo';
 
 export const metadata = {

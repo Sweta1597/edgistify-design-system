@@ -8,6 +8,6 @@ const ORDER = ['primitives','semantic','type','space','button','card','table','i
 const out = process.argv[2];
 if (!out) { console.error('usage: node build/bundle-specimen-css.mjs <out-path>'); process.exit(1); }
 
-const css = ORDER.map(n => readFileSync(new URL(`../dist/${n}.css`, import.meta.url), 'utf8')).join('\n');
+const css = ORDER.map(n => readFileSync(new URL(`../${n === 'nav' ? 'app' : 'core'}/css/${n}.css`, import.meta.url), 'utf8')).join('\n');
 writeFileSync(out, css);
 console.log(`wrote ${out} — ${ORDER.length} stylesheets, ${css.length} bytes`);

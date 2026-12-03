@@ -7,12 +7,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { render } from '../illustrations/kraft/src/drawings.mjs';
-import { FULL, LABELS, LIGHT } from '../illustrations/kraft/src/scenes.mjs';
+import { render } from '../web/illustrations/kraft/src/drawings.mjs';
+import { FULL, LABELS, LIGHT } from '../web/illustrations/kraft/src/scenes.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'illustrations', 'kraft');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'illustrations', 'kraft');
 const out = { light: {}, full: {} };
-const manifest = { style: 'kraft cut-paper isometric, scenes', brief: 'docs/illustration-brief.md', light: [], full: [] };
+const manifest = { style: 'kraft cut-paper isometric, scenes', brief: 'web/docs/illustration-brief.md', light: [], full: [] };
 const LIMIT = { light: 15 * 1024, full: 24 * 1024 };
 
 for (const [size, set] of [['light', LIGHT], ['full', FULL]]) {

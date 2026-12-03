@@ -9,6 +9,31 @@ versions follow [semver](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-12-03
+
+### Changed — the repo is split into three layers
+- **`core/`** (tokens, colour, type, space, motion, shared icons, brand, shared components),
+  **`web/`** (website only: marketing kit, kraft art, AI chat icon) and **`app/`** (apps only:
+  the nav, including the tile rail, panel and flyout). The website takes core + web; the apps
+  take core + app. See the README for the consumer mapping.
+- New entry points by layer: `core.css`, `web.css`, `app.css` bundle a whole layer;
+  `core/<name>.css`, `core/react/<Name>`, `core/icons`, `core/tokens`, `core/brand/*`,
+  `web/marketing.css`, `web/kraft.css`, `web/react`, `web/react/<Name>`,
+  `web/illustrations/kraft`, `app/nav.css` for single pieces.
+- Files moved: `dist/*.css` → `core/css`, `web/css` or `app/css`; `react/*` → `core/react`;
+  `react/marketing/*` → `web/react`; `icons/`, `brand/`, `tokens/` (+ `dist/tokens.js`) → `core/`;
+  `illustrations/kraft` → `web/illustrations/kraft`; briefs from `docs/` into each layer's `docs/`.
+
+### Added
+- `npm run lint:layers` (`build/layer-lint.mjs`, part of `npm test`): fails if core imports
+  web or app, if web and app import each other, or if a layered export points outside its layer.
+
+### Deprecated
+- The flat 0.12 paths (`button.css`, `nav.css`, `marketing.css`, `react/...`, `react/marketing/...`,
+  `icons`, `tokens`, `illustrations/...`, `brand/...`) still resolve to the same files. They will be
+  removed in 0.14; move to the layered paths when you upgrade.
+
+
 ### Added
 - **Tile rail** (`.ed-nav--tiles`, with `ed-nav ed-nav--soft ed-nav--collapsed`): the labelled rail as a 72px
   column of tiles, icon over a small sentence-case word; hover and the current page are a white tile, the

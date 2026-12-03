@@ -1,4 +1,4 @@
-/* Four icons drawn to docs/icon-brief.md, to test that the brief is
+/* Four icons drawn to core/docs/icon-brief.md, to test that the brief is
    actually drawable and to preview the two-colour treatment.
    960 grid, y −960..0, 800 live area, 80 stroke, 80 radii.
    Two paths each: body (currentColor) then accent (--ed-icon-accent). */

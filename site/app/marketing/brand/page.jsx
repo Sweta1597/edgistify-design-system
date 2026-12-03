@@ -1,7 +1,7 @@
 import '@/styles/marketing.css';
 import Link from 'next/link';
 import { MarketingDemo } from '@/components/demos/MarketingDemo';
-import { Logo } from '@edgistify/design-system/react/Logo';
+import { Logo } from '@edgistify/design-system/core/react/Logo';
 
 export const metadata = {
   title: 'Brand',

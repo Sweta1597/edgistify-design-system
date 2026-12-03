@@ -45,7 +45,7 @@ export default function IconsPage() {
 
         <section>
           <div className="sec-head"><h2>Usage</h2></div>
-          <pre><code>{`import { Icon } from '@edgistify/design-system/react/Icon';
+          <pre><code>{`import { Icon } from '@edgistify/design-system/core/react/Icon';
 import { Package } from 'lucide-react';
 
 // decorative — the label beside it carries the name
@@ -92,7 +92,7 @@ import { Package } from 'lucide-react';
         <footer>
           <p>The set is <strong>lucide</strong>, 98 icons in use across 33 files — a decision already made in
           practice, written down here so a second library does not arrive beside it. Custom icons follow
-          <code className="mono"> docs/icon-brief.md</code>: a 960 grid, an 800 live area, an 80-unit stroke,
+          <code className="mono"> core/docs/icon-brief.md</code>: a 960 grid, an 800 live area, an 80-unit stroke,
           and two fill states sharing one silhouette.</p>
         </footer>
       </div>

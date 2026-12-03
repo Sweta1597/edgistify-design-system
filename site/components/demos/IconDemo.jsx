@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import * as LIB from '@edgistify/design-system/icons';
-import manifest from '@edgistify/design-system/icons/manifest';
-import { Icon } from '@edgistify/design-system/react/Icon';
-import { Badge } from '@edgistify/design-system/react/Badge';
+import * as LIB from '@edgistify/design-system/core/icons';
+import manifest from '@edgistify/design-system/core/icons/manifest';
+import { Icon } from '@edgistify/design-system/core/react/Icon';
+import { Badge } from '@edgistify/design-system/core/react/Badge';
 
 /* The five sizes the products render at. 48 is the empty-state size and
    gets its own drawing; it is in the optical proof rather than here. */

@@ -76,10 +76,10 @@ export default function MarketingOverviewPage() {
 
       <h2>Start here</h2>
       <pre className="example__code" style={{ borderRadius: 'var(--ed-radius-card)', border: '1px solid var(--ed-border)' }}>
-        <code>{`@import "@edgistify/design-system/marketing.css";   /* after the four foundations */
+        <code>{`@import "@edgistify/design-system/web/marketing.css";   /* after the four foundations */
 
-import { Section, SectionHead, Tile } from '@edgistify/design-system/react/marketing';
-import { SiteHeader } from '@edgistify/design-system/react/marketing/Header';
+import { Section, SectionHead, Tile } from '@edgistify/design-system/web/react';
+import { SiteHeader } from '@edgistify/design-system/web/react/Header';
 
 <div className="ed-mk">…</div>`}</code>
       </pre>

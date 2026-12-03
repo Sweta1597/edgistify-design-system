@@ -18,18 +18,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Contrast, grid, scale and tokens
+      - name: Contrast, grid, scale, tokens and layers
         run: npm test
 
-      # dist/dark-auto.css is generated from semantic.css, and icons/index.js
-      # and the computed half of icons/manifest.json from icons/svg. If someone
+      # core/css/dark-auto.css is generated from semantic.css, and core/icons/index.js
+      # and the computed half of icons/manifest.json from core/icons/svg. If someone
       # edits a source and forgets to regenerate, the two drift silently — so
       # regenerate here and fail if the result differs from what was committed.
       - name: Generated CSS is up to date
         run: |
           npm run build
-          if ! git diff --quiet -- dist/ icons/; then
-            echo "::error::dist/ or icons/ is stale — run 'npm run build' and commit the result."
-            git diff --stat -- dist/ icons/
+          if ! git diff --quiet -- core/ web/ app/; then
+            echo "::error::core/, web/ or app/ is stale — run 'npm run build' and commit the result."
+            git diff --stat -- core/ web/ app/
             exit 1
           fi

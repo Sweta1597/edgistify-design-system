@@ -1,0 +1,20 @@
+/* Edgistify Design System — CORE layer, everything in one import.
+   Foundations first (tokens, type, space, motion), then the shared components.
+   Both the website and the apps import this. Import it BEFORE Tailwind's layers.
+   dark-auto.css is deliberately not here: it is opt-in (see its header).
+   You can import single files instead: @edgistify/design-system/core/button.css */
+@import "./css/primitives.css";
+@import "./css/semantic.css";
+@import "./css/type.css";
+@import "./css/space.css";
+@import "./css/motion.css";
+@import "./css/button.css";
+@import "./css/icon.css";
+@import "./css/card.css";
+@import "./css/table.css";
+@import "./css/input.css";
+@import "./css/modal.css";
+@import "./css/menu.css";
+@import "./css/badge.css";
+@import "./css/tooltip.css";
+@import "./css/logo.css";

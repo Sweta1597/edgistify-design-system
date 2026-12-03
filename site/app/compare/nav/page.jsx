@@ -258,7 +258,7 @@ export default function NavComparePage() {
 
         <section>
           <div className="sec-head"><h2>Two-colour icons, and which panel they need</h2>
-          <p className="sub">Four icons drawn to <code className="mono">docs/icon-brief.md</code> — 960 grid,
+          <p className="sub">Four icons drawn to <code className="mono">core/docs/icon-brief.md</code> — 960 grid,
           80-unit stroke, a white body and one teal accent on a separate path. Click through both panels.
           Same icons, same accent role; only the surface underneath changes.</p></div>
 

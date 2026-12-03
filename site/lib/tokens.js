@@ -18,14 +18,14 @@ const PKG = join(process.cwd(), 'node_modules', '@edgistify', 'design-system');
 const read = (rel) => readFileSync(join(PKG, rel), 'utf8');
 const json = (rel) => JSON.parse(read(rel));
 
-const palette = json('tokens/color.json');
-const type_ = json('tokens/type.json');
+const palette = json('core/tokens/color.json');
+const type_ = json('core/tokens/type.json');
 
 /* Parsing the shipped stylesheet beats restating its values: a token added
    or changed shows up here without anyone remembering to update a page. */
 /** Custom properties declared in a stylesheet's bare :root block, in order. */
 export function rootTokens(file) {
-  const css = read(`dist/${file}`);
+  const css = read(`core/css/${file}`);
   const block = css.match(/^:root\s*\{([\s\S]*?)^\}/m);
   if (!block) return [];
   return [...block[1].matchAll(/(--ed-[\w-]+)\s*:\s*([^;]+);(?:\s*\/\*\s*(.*?)\s*\*\/)?/g)]

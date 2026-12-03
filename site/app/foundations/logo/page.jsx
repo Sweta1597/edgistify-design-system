@@ -1,6 +1,6 @@
 import '@/styles/doc-shell.css';
 import '@/styles/compare.css';
-import { Logo } from '@edgistify/design-system/react/Logo';
+import { Logo } from '@edgistify/design-system/core/react/Logo';
 import { LogoSizes, LogoOnGrounds, WordmarkTones, ClearSpace, MinSizes } from '@/components/demos/LogoDemo';
 
 export const metadata = {

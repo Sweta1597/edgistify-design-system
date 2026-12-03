@@ -1,4 +1,4 @@
-import { Logo } from '@edgistify/design-system/react/Logo';
+import { Logo } from '@edgistify/design-system/core/react/Logo';
 
 /* The brand board's three directions, each drawn as the same set of
    pieces so they can be judged side by side: the website's first screen,

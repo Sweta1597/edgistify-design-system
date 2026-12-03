@@ -1,5 +1,5 @@
 import '@/styles/button.css';
-import { Button, ButtonGroup } from '@edgistify/design-system/react/Button';
+import { Button, ButtonGroup } from '@edgistify/design-system/core/react/Button';
 import { Icon } from '@/components/demos/ArtifactIcon';
 import { ButtonStates } from '@/components/demos/ButtonStates';
 import { ButtonDemo } from '@/components/demos/ButtonDemo';
@@ -180,8 +180,8 @@ export default function ButtonPage() {
         </section>
 
         <footer>
-          <p>Component CSS at <code className="mono">dist/button.css</code>, wrapper at
-          <code className="mono">react/Button.jsx</code>. Contrast now covers 296 pairings — the check caught
+          <p>Component CSS at <code className="mono">core/css/button.css</code>, wrapper at
+          <code className="mono">core/react/Button.jsx</code>. Contrast now covers 296 pairings — the check caught
           the ghost button failing against its own hover tint at 4.24:1, which is why its label darkens
           too. Next: <strong>Cards</strong>.</p>
         </footer>

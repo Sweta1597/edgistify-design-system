@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Modal, ModalBody, ModalFooter } from '@edgistify/design-system/react/Modal';
-import { Button } from '@edgistify/design-system/react/Button';
-import { Field, Input, Select, Checkbox, Radio, InputGroup, InputAddon } from '@edgistify/design-system/react/Input';
-import { Table } from '@edgistify/design-system/react/Table';
+import { Modal, ModalBody, ModalFooter } from '@edgistify/design-system/core/react/Modal';
+import { Button } from '@edgistify/design-system/core/react/Button';
+import { Field, Input, Select, Checkbox, Radio, InputGroup, InputAddon } from '@edgistify/design-system/core/react/Input';
+import { Table } from '@edgistify/design-system/core/react/Table';
 
 const SPLIT_ROWS = [
   ['SKU-4417-BLK-M', 'A-12-03', 4], ['SKU-9120-WHT-L', 'C-04-11', 102],

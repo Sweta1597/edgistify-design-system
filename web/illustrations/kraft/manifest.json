@@ -1,0 +1,144 @@
+{
+  "style": "kraft cut-paper isometric",
+  "brief": "web/docs/illustration-brief.md",
+  "icons": [
+    {
+      "name": "warehousing-fulfilment",
+      "label": "Warehousing & Fulfilment",
+      "motion": "roof lifts",
+      "bytes": 2647
+    },
+    {
+      "name": "shipping",
+      "label": "Shipping",
+      "motion": "lid lifts",
+      "bytes": 2211
+    },
+    {
+      "name": "transportation",
+      "label": "Transportation",
+      "motion": "truck rolls forward",
+      "bytes": 1726
+    },
+    {
+      "name": "infrastructure-setup",
+      "label": "Infrastructure Setup",
+      "motion": "top shelf rises",
+      "bytes": 6308
+    },
+    {
+      "name": "appointment-delivery",
+      "label": "Appointment-Based Delivery",
+      "motion": "parcel lands",
+      "bytes": 2409
+    },
+    {
+      "name": "inplant-operations",
+      "label": "In-plant Operations",
+      "motion": "cartons move",
+      "bytes": 7220
+    },
+    {
+      "name": "consultancy",
+      "label": "Consultancy",
+      "motion": "bars grow",
+      "bytes": 3191
+    },
+    {
+      "name": "software",
+      "label": "Software",
+      "motion": "screen lifts",
+      "bytes": 2569
+    },
+    {
+      "name": "returns",
+      "label": "Returns",
+      "motion": "arrow loops back",
+      "bytes": 1446
+    },
+    {
+      "name": "design-supply-chain",
+      "label": "Design My Supply Chain",
+      "motion": "routes flow",
+      "bytes": 3982
+    },
+    {
+      "name": "food-beverages",
+      "label": "Food & Beverages",
+      "motion": "jar lid lifts",
+      "bytes": 2530
+    },
+    {
+      "name": "beauty-personal-care",
+      "label": "Beauty & Personal Care",
+      "motion": "lipstick rises",
+      "bytes": 1904
+    },
+    {
+      "name": "health-pharma",
+      "label": "Health, Wellness & Pharma",
+      "motion": "cap lifts",
+      "bytes": 2269
+    },
+    {
+      "name": "home-living",
+      "label": "Home & Living",
+      "motion": "cushions plump",
+      "bytes": 3310
+    },
+    {
+      "name": "fashion-lifestyle",
+      "label": "Fashion & Lifestyle",
+      "motion": "bag lifts",
+      "bytes": 2067
+    },
+    {
+      "name": "electronics-telecom",
+      "label": "Electronics & Telecom",
+      "motion": "phone lifts",
+      "bytes": 1944
+    }
+  ],
+  "spots": [
+    {
+      "name": "about",
+      "label": "A hub with routes out to the towns it serves",
+      "bytes": 5722
+    },
+    {
+      "name": "careers",
+      "label": "Cartons as steps, a flag at the top",
+      "bytes": 3997
+    },
+    {
+      "name": "partner",
+      "label": "Two hubs, one route between them",
+      "bytes": 4379
+    },
+    {
+      "name": "blog",
+      "label": "Notes stacked, a pencil ready",
+      "bytes": 4675
+    },
+    {
+      "name": "not-found",
+      "label": "A carton waits where the route runs out",
+      "bytes": 3578
+    },
+    {
+      "name": "thank-you",
+      "label": "Sent and sealed",
+      "bytes": 1822
+    },
+    {
+      "name": "empty",
+      "label": "An empty pallet, a carton still to come",
+      "bytes": 4251
+    },
+    {
+      "name": "form-sent",
+      "label": "A carton on its way, the route lit",
+      "bytes": 3549
+    }
+  ]
+}

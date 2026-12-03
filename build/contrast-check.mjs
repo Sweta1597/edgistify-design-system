@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 const here = dirname(fileURLToPath(import.meta.url));
-const css = ['primitives.css','semantic.css'].map(f=>readFileSync(join(here,'..','dist',f),'utf8')).join('\n');
+const css = ['primitives.css','semantic.css'].map(f=>readFileSync(join(here,'..','core','css',f),'utf8')).join('\n');
 
 function blocks(sel){
   // Anchored at line start, and the selector must be followed by its own

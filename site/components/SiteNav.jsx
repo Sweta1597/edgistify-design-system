@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Logo } from '@edgistify/design-system/react/Logo';
+import { Logo } from '@edgistify/design-system/core/react/Logo';
 
 /* One place that knows what exists. `soon` marks a page not written yet —
    saying so beats a nav that quietly omits it. */
