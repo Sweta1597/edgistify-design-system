@@ -1,7 +1,7 @@
 {
   "name": "@edgistify/design-system",
-  "version": "0.13.0",
-  "description": "Edgistify design system — core, web and app layers in one repo: the website takes core + web, the apps take core + app.",
+  "version": "0.13.1",
+  "description": "Edgistify design system \u2014 core, web and app layers in one repo: the website takes core + web, the apps take core + app.",
   "type": "module",
   "exports": {
     "./core.css": "./core/index.css",
@@ -184,6 +184,7 @@
     "./web/illustrations/kraft/manifest": "./web/illustrations/kraft/manifest.json",
     "./web/illustrations/kraft/svg/*": "./web/illustrations/kraft/svg/*",
     "./app/nav.css": "./app/css/nav.css",
+    "./app/shell.css": "./app/css/shell.css",
     "./build/contrast-check": "./build/contrast-check.mjs",
     "./primitives.css": "./core/css/primitives.css",
     "./semantic.css": "./core/css/semantic.css",

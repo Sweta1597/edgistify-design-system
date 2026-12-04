@@ -207,4 +207,4 @@ export const ICONS = {
   'zap': Zap,
 };
 
-export const LIBRARY_VERSION = "0.13.0";
+export const LIBRARY_VERSION = "0.13.1";

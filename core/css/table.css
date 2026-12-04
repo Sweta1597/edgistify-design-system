@@ -10,6 +10,48 @@
    opt-in — sticky head is on unless you turn it off.
    ------------------------------------------------------------------ */
 
+/* ---- table card ---------------------------------------------------------
+   A table and its footer (pagination, totals) as ONE rounded block.
+
+   The card is as tall as its rows, up to a cap: the height of its container
+   (set max-height on it) or, with --viewport, one screen. Past the cap the
+   rows scroll INSIDE the card, under a sticky head, the columns scroll
+   sideways in the same box with the scrollbar in view, and the footer stays
+   on the card's bottom edge. With no cap at all the footer still sticks to
+   the bottom of whatever scrolls the page, until the card's end reaches it.
+
+     <div class="ed-table-card">
+       <div class="ed-table-wrap"><table class="ed-table">…</table></div>
+       <div class="ed-table-card__foot">…pagination…</div>
+     </div>                                                                 */
+.ed-table-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-card);
+  /* clip, not hidden: hidden would make the card a scroll box and stop the
+     footer sticking to the page's scroller. */
+  overflow: clip;
+}
+.ed-table-card--viewport { max-height: calc(100dvh - 9rem); }
+.ed-table-card > .ed-table-wrap { flex: 1 1 auto; min-height: 0; border-radius: 0; }
+/* A plain <table> in the card gets a sticky head too (.ed-table has its own). */
+.ed-table-card > .ed-table-wrap > table > thead {
+  position: sticky;
+  top: 0;
+  z-index: calc(var(--ed-z-sticky) + 2);
+}
+.ed-table-card__foot {
+  flex: none;
+  position: sticky;
+  bottom: 0;
+  z-index: calc(var(--ed-z-sticky) + 2);
+  border-block-start: 1px solid var(--ed-border);
+  background: var(--ed-surface);
+}
+
 /* The scroll container. A table must never widen the page; it scrolls in its
    own box. Sticky head only works if this element is the scroll parent. */
 .ed-table-wrap {

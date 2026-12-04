@@ -20,6 +20,12 @@
     --ed-surface-sunken:  #0b0d0d;
     --ed-surface-hover:   var(--ed-neutral-800);
     --ed-surface-active:  var(--ed-neutral-700);
+    /* The canvas is already neutral-950 here, so the frame steps darker and
+       the block carries a hairline to keep its edge. */
+    --ed-shell-surface:          #0b0d0d;
+    --ed-shell-surface-hover:    var(--ed-neutral-900);
+    --ed-shell-selected-surface: var(--ed-neutral-800);
+    --ed-shell-page-border:      var(--ed-neutral-800);
     --ed-scrim:           rgb(0 0 0 / 0.65);
 
     --ed-text:            var(--ed-neutral-25);
