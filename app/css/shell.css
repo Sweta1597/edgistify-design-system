@@ -52,7 +52,18 @@
   background: transparent;
   border-block-end: 1px solid var(--ed-border);
 }
-.ed-shell__body { flex: 1; min-height: 0; overflow-y: auto; }
+.ed-shell__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* A column, so a title row above the page and the page itself share the
+     height: give the page .ed-shell__fill and it takes what is left, which
+     lets a table card inside it stop at the bottom of the screen. */
+  display: flex;
+  flex-direction: column;
+}
+.ed-shell__body > * { flex-shrink: 0; }
+.ed-shell__body > .ed-shell__fill { flex: 1 1 0; min-height: 0; }
 
 /* Phones: no frame. Every pixel goes to the page, and the nav is a drawer. */
 @media (max-width: 767px) {

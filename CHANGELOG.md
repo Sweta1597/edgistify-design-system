@@ -22,6 +22,11 @@ versions follow [semver](https://semver.org/).
 - Core tokens `--ed-shell-surface`, `-surface-hover`, `-selected-surface`, `-text`, `-text-muted`,
   `-selected-text`, `-focus`, `-accent`, `-border`, `-page`, `-page-border` (light and dark), with contrast checks.
 
+- **Table card** (`.ed-table-card`, `__foot`, `--viewport`) in `core/table.css`: a table and its pagination as one
+  rounded block. It grows with its rows up to its container (or one screen with `--viewport`), then the rows
+  scroll inside under a sticky head, columns scroll sideways in view, and the footer stays on the bottom edge.
+- `.ed-shell__body` is a flex column; `.ed-shell__fill` makes a page take the height left under a title row.
+
 ### Changed
 - `--ed-surface-hover` is neutral-100 (was neutral-50) and `--ed-surface-active` neutral-200 (was neutral-100)
   in light mode: a neutral-50 hover on a white row was close to invisible. Table rows, menu rows and
