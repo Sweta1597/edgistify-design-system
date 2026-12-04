@@ -27,8 +27,8 @@ versions follow [semver](https://semver.org/).
 ### Changed
 - **Site header menus open and close like Shopify's**: the panel slides down from behind the header's lower edge
   (0.3s, ease-out-cubic) and its columns, aside and footer strip drop the last 24px into place one after another;
-  it slides back up a beat after the pointer leaves, and a menu opened next slides down over the one closing.
-  Hover now waits 150ms before opening (a pointer crossing the bar opens nothing) and 250ms before closing; a
+  it slides back up a beat after the pointer leaves, and moving to the next menu, the old panel goes straight back up and the new one comes down .2s later (`data-switch` on the nav).
+  Hover now waits 150ms before opening (a pointer crossing the bar opens nothing) and 200ms before closing; a
   click still opens at once. Reduced motion shows and hides it with no movement.
 
 ### Fixed

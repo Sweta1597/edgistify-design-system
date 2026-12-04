@@ -601,8 +601,8 @@
    own height and clipped at that edge, so it never shows over the bar),
    then its columns drop the last 24px into place one after another. It
    closes by sliding back up, a beat after the pointer leaves. Moving from
-   one menu to the next, the new panel slides down over the old one while
-   the old one goes back up beneath it. */
+   one menu to the next, the old panel goes back up first and the new one
+   comes down after it (data-switch, below). */
 .ed-mk-menu {
   --ed-mk-menu-ease: cubic-bezier(.215, .61, .355, 1);
   visibility: hidden; pointer-events: none;
@@ -625,6 +625,11 @@
   opacity: 1; translate: none;
   transition: opacity .3s var(--ed-mk-menu-ease) var(--ed-mk-menu-in, .1s), translate .3s var(--ed-mk-menu-ease) var(--ed-mk-menu-in, .1s);
 }
+/* switching menus: the old panel goes straight back up (its columns fading), and the new one starts
+   down .2s later, so the old is on its way out before the new covers it */
+.ed-mk-header__nav[data-switch] .ed-mk-menu:not([data-open="true"]) { transition-delay: 0s, 0s, .3s; }
+.ed-mk-header__nav[data-switch] .ed-mk-menu[data-open="true"] { transition-delay: .2s, .2s, 0s; }
+.ed-mk-header__nav[data-switch] .ed-mk-menu[data-open="true"] :is(.ed-mk-menu__group, .ed-mk-menu__aside, .ed-mk-menu__foot-in, .ed-mk-menu__in--panel > *) { transition-delay: calc(var(--ed-mk-menu-in, .1s) + .2s); }
 .ed-mk-menu[data-open="true"] .ed-mk-menu__group:nth-child(2) { --ed-mk-menu-in: .15s; }
 .ed-mk-menu[data-open="true"] .ed-mk-menu__group:nth-child(3) { --ed-mk-menu-in: .2s; }
 .ed-mk-menu[data-open="true"] .ed-mk-menu__group:nth-child(n+4) { --ed-mk-menu-in: .25s; }

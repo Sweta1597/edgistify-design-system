@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom';
 /* hover intent, as on Shopify's menu: a pointer crossing the bar on its way
    down the page doesn't open anything, and one leaving gets a beat to come back */
 const HOVER_OPEN_MS = 150;
-const HOVER_CLOSE_MS = 250;   // long enough to cover the panel sliding down under a pointer on its way to it
+const HOVER_CLOSE_MS = 200;   // covers the panel sliding down under a pointer on its way to it
 import { Container, Wordmark } from './index.jsx';
 import { Logo } from '../Logo.jsx';
 
@@ -160,12 +160,23 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
   const rootRef = useRef(null);
   const closeTimer = useRef(null);
   const openTimer = useRef(null);
+  /* switching: one menu open and another chosen. The new panel then waits for the old one to start
+     back up before it comes down (data-switch on the nav), as on Shopify's; set in the same render
+     as the new menu, so the delay is in place when its transition starts */
+  const [switching, setSwitching] = useState(false);
+  const openRef = useRef(null);
+  openRef.current = open;
+  const openMenu = (i) => {
+    const cur = openRef.current;
+    setSwitching(cur !== null && i !== null && cur !== i);
+    setOpen(i);
+  };
 
   const hoverOpen = (i) => (e) => {
     if (e.pointerType !== 'mouse') return;
     clearTimeout(closeTimer.current);
     clearTimeout(openTimer.current);
-    openTimer.current = setTimeout(() => setOpen(i), HOVER_OPEN_MS);
+    openTimer.current = setTimeout(() => openMenu(i), HOVER_OPEN_MS);
   };
   const hoverClose = (i) => (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -232,13 +243,13 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
           <Logo variant="wordmark" className="ed-mk-header__word" />
           <Logo variant="mark" className="ed-mk-header__mark" />
         </a>
-        <nav className="ed-mk-header__nav" aria-label="Main">
+        <nav className="ed-mk-header__nav" aria-label="Main" data-switch={switching || undefined}>
           {nav.map((item, i) => item.groups ? (
             <div className="ed-mk-navitem" key={item.label}
                  onPointerEnter={hoverOpen(i)} onPointerLeave={hoverClose(i)}>
               <button type="button" className="ed-mk-navitem__trigger"
                       aria-expanded={open === i} aria-controls={`ed-mk-menu-${i}`}
-                      onClick={() => { clearTimeout(openTimer.current); setOpen(open === i ? null : i); }}>
+                      onClick={() => { clearTimeout(openTimer.current); openMenu(open === i ? null : i); }}>
                 {item.label}<Caret />
               </button>
               <div id={`ed-mk-menu-${i}`} data-open={open === i}
