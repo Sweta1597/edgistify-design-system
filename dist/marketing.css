@@ -647,6 +647,36 @@
   align-items: start;
 }
 .ed-mk-menu:not(.ed-mk-menu--aside) .ed-mk-menu__in { grid-template-columns: minmax(0, 1fr); }
+/* A menu in rows (layout: 'rows', Solutions 4 Dec 2026): each group a row across the menu, its heading
+   over its links, ruled off from the row above. A row of up to four links lays them side by side; a
+   longer one (__track--wide) goes in columns of two, three across, and scrolls sideways a column at a
+   time with the back and next beside its heading. */
+.ed-mk-menu--rows .ed-mk-menu__main { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.ed-mk-menu__row { gap: var(--ed-space-3); padding-block: var(--ed-space-5); border-top: 1px solid var(--ed-border-subtle); }
+.ed-mk-menu__row:first-child { padding-top: 0; border-top: 0; }
+.ed-mk-menu__row:last-child { padding-bottom: 0; }
+.ed-mk-menu__row-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ed-space-4); min-height: 32px; }
+.ed-mk-menu__row-head .ed-mk-menu__label { margin: 0; }
+.ed-mk-menu__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px var(--ed-space-6); }
+.ed-mk-menu__track--wide {
+  grid-template-rows: repeat(2, auto); grid-auto-columns: calc((100% - 2 * var(--ed-space-6)) / 3);
+  overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+}
+.ed-mk-menu__track--wide::-webkit-scrollbar { display: none; }
+.ed-mk-menu__track--wide > * { scroll-snap-align: start; }
+.ed-mk-menu__arrows { display: flex; gap: var(--ed-space-2); }
+.ed-mk-menu__arrow {
+  display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: var(--ed-radius-pill);
+  border: 1px solid var(--ed-border); background: none; color: inherit; cursor: pointer;
+  transition: border-color var(--ed-mk-dur) var(--ed-mk-ease), color var(--ed-mk-dur) var(--ed-mk-ease), opacity var(--ed-mk-dur) var(--ed-mk-ease);
+}
+.ed-mk-menu__arrow svg { width: 16px; height: 16px; }
+.ed-mk-menu__arrow:hover:not(:disabled) { border-color: var(--ed-text-link); color: var(--ed-text-link); }
+.ed-mk-menu__arrow:disabled { opacity: .35; cursor: default; }
+.ed-mk-header--ink .ed-mk-menu__row { border-top-color: var(--ed-neutral-700); }
+.ed-mk-header--ink .ed-mk-menu__row:first-child { border-top: 0; }
+.ed-mk-header--ink .ed-mk-menu__arrow { border-color: var(--ed-neutral-600); }
+.ed-mk-header--ink .ed-mk-menu__arrow:hover:not(:disabled) { border-color: var(--ed-teal-300); color: var(--ed-teal-300); }
 /* The lead: the footer strip's link to the page the menu summarises.
    No box — a waving hand, the sentence and an arrowhead, all teal. On
    hover everything turns white, the hand waves, and the arrowhead grows

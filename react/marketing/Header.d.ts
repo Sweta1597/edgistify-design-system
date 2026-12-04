@@ -23,7 +23,10 @@ export type NavItem =
       /** The footer strip's link to the page the menu summarises: a waving hand, the sentence, an arrow. */
       lead?: { label: string; href: string };
       /** Drawn in place of the columns and the aside on a wide screen; the columns still make the phone drawer. */
-      panel?: React.ReactNode };
+      panel?: React.ReactNode;
+      /** 'rows': the groups one under another, each a row across the menu; a row of more than four links goes in
+       *  columns of two, three across, scrolling sideways with back and next when there are more. */
+      layout?: 'columns' | 'rows' };
 
 /** Wordmark (or, compact, the monogram), disclosure mega-menus, one CTA, and a full-screen drawer below 1024px. Client component. */
 export declare function SiteHeader(props: {

@@ -24,6 +24,11 @@ versions follow [semver](https://semver.org/).
   houses, yard) is for bigger places. Drawn in `illustrations/kraft/src/scenes.mjs` by
   `build/kraft-scenes.mjs`, which also writes `svg/scenes/light|full/<name>.svg`.
 
+- **Menus in rows** (`layout: 'rows'` on a `SiteHeader` nav item): the groups one under another, each a row
+  across the menu, its heading over its links. A row of more than four links goes in columns of two, three
+  across, and scrolls sideways a column at a time with back and next beside its heading (shown only when
+  there are more columns than fit). `.ed-mk-menu--rows`, `__row`, `__row-head`, `__track(--wide)`, `__arrows`, `__arrow`.
+
 ### Changed
 - **Site header menus open and close like Shopify's**: the panel slides down from behind the header's lower edge
   (0.3s, ease-out-cubic) and its columns, aside and footer strip drop the last 24px into place one after another;

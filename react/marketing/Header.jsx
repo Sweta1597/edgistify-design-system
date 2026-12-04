@@ -12,6 +12,16 @@ import { Logo } from '../Logo.jsx';
 
 const cx = (...a) => a.filter(Boolean).join(' ');
 
+const menuLink = (it, ii) => (
+  <a className="ed-mk-menu__item" href={it.href} key={ii}>
+    {it.icon && <span className="ed-mk-menu__icon" aria-hidden="true">{it.icon}</span>}
+    <span className="ed-mk-menu__text">
+      <b>{it.title}{it.tag && <span className="ed-badge ed-badge--brand ed-badge--sm">{it.tag}</span>}</b>
+      {it.desc && <span>{it.desc}</span>}
+    </span>
+  </a>
+);
+
 const Caret = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="m6 9 6 6 6-6" />
@@ -110,6 +120,55 @@ function MenuCard({ card, active }) {
   );
 }
 
+/* A menu laid out in rows (`layout: 'rows'`): a row of more than four links goes in columns of two,
+   three columns across, and scrolls sideways one column at a time with back and next beside its heading,
+   which show only when there are more columns than fit. */
+const Chevron = ({ back }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={back ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6'} />
+  </svg>
+);
+function MenuRow({ label, wide, children }) {
+  const track = useRef(null);
+  const [ends, setEnds] = useState({ more: false, back: false, next: false });
+  useEffect(() => {
+    const t = track.current;
+    if (!t || !wide) return undefined;
+    const check = () => {
+      const max = t.scrollWidth - t.clientWidth;
+      setEnds({ more: max > 1, back: t.scrollLeft > 1, next: t.scrollLeft < max - 1 });
+    };
+    check();
+    t.addEventListener('scroll', check, { passive: true });
+    const ro = new ResizeObserver(check);
+    ro.observe(t);
+    return () => { t.removeEventListener('scroll', check); ro.disconnect(); };
+  }, [wide]);
+  const step = (dir) => {
+    const t = track.current, first = t?.firstElementChild;
+    if (!t || !first) return;
+    const gap = parseFloat(getComputedStyle(t).columnGap) || 0;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollBy({ left: dir * (first.getBoundingClientRect().width + gap), behavior: still ? 'auto' : 'smooth' });
+  };
+  return (
+    <>
+      {(label || ends.more) && (
+        <div className="ed-mk-menu__row-head">
+          {label && <p className="ed-mk-menu__label">{label}</p>}
+          {ends.more && (
+            <span className="ed-mk-menu__arrows">
+              <button type="button" className="ed-mk-menu__arrow" aria-label={`Back: ${label || 'earlier links'}`} disabled={!ends.back} onClick={() => step(-1)}><Chevron back /></button>
+              <button type="button" className="ed-mk-menu__arrow" aria-label={`Next: ${label || 'more links'}`} disabled={!ends.next} onClick={() => step(1)}><Chevron /></button>
+            </span>
+          )}
+        </div>
+      )}
+      <div ref={track} className={cx('ed-mk-menu__track', wide && 'ed-mk-menu__track--wide')}>{children}</div>
+    </>
+  );
+}
+
 /**
  * The marketing site header: wordmark, top-level nav with disclosure
  * mega-menus, the one CTA, and a full-screen drawer below 1024px.
@@ -126,6 +185,8 @@ function MenuCard({ card, active }) {
  *                and a click opens it large in a dialog, from the start; `href`
  *                is then not used.
  *     lead?:   { label, href }   — the footer strip's link: a waving hand, a sentence, an arrow
+ *     layout?: 'columns' (default) | 'rows': the groups one under another, each a row across the menu; a
+ *              row of more than four links in columns of two, three across, with back and next when more
  *     panel?:  a node drawn in place of the columns and the aside on a wide screen (a site's own panel,
  *              such as Resources); the columns still make the phone drawer
  *     footer?: { cta?: { label, href }, links?: [{ title, desc?, href }] } },
@@ -253,26 +314,27 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
                 {item.label}<Caret />
               </button>
               <div id={`ed-mk-menu-${i}`} data-open={open === i}
-                   className={cx('ed-mk-menu', item.aside && 'ed-mk-menu--aside', item.panel && 'ed-mk-menu--panel')}>
+                   className={cx('ed-mk-menu', item.aside && 'ed-mk-menu--aside', item.panel && 'ed-mk-menu--panel', item.layout === 'rows' && 'ed-mk-menu--rows')}>
                 {item.panel ? <Container className="ed-mk-menu__in ed-mk-menu__in--panel">{item.panel}</Container> : (
                 <Container className="ed-mk-menu__in">
                   <div>
                   <div className="ed-mk-menu__main" style={{ '--cols': item.groups.length }}>
-                    {item.groups.map((g, gi) => (
+                    {item.layout === 'rows' ? item.groups.map((g, gi) => {
+                      const links = [...(g.items || []), ...(g.sections || []).flatMap((sec) => sec.items)];
+                      return (
+                        <div className="ed-mk-menu__group ed-mk-menu__row" key={gi}>
+                          <MenuRow label={g.label} wide={links.length > 4}>{links.map(menuLink)}</MenuRow>
+                          {g.note && <p className="ed-mk-menu__note">{g.note}</p>}
+                          {g.all && <a className="ed-mk-more ed-mk-menu__all" href={g.all.href}>{g.all.label}</a>}
+                        </div>
+                      );
+                    }) : item.groups.map((g, gi) => (
                       <div className="ed-mk-menu__group" key={gi}>
                         {g.label && <p className="ed-mk-menu__label">{g.label}</p>}
                         {(g.sections || [{ items: g.items }]).map((sec, si) => (
                           <div className={g.sections ? 'ed-mk-menu__sec' : undefined} key={si} style={g.sections ? undefined : { display: 'contents' }}>
                             {sec.label && <p className="ed-mk-menu__sublabel">{sec.label}</p>}
-                            {sec.items.map((it, ii) => (
-                              <a className="ed-mk-menu__item" href={it.href} key={ii}>
-                                {it.icon && <span className="ed-mk-menu__icon" aria-hidden="true">{it.icon}</span>}
-                                <span className="ed-mk-menu__text">
-                                  <b>{it.title}{it.tag && <span className="ed-badge ed-badge--brand ed-badge--sm">{it.tag}</span>}</b>
-                                  {it.desc && <span>{it.desc}</span>}
-                                </span>
-                              </a>
-                            ))}
+                            {sec.items.map(menuLink)}
                           </div>
                         ))}
                         {g.note && <p className="ed-mk-menu__note">{g.note}</p>}
