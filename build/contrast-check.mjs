@@ -96,6 +96,15 @@ const PAIRS = [
   ['--ed-nav-soft-text','--ed-nav-soft-surface-hover',4.5,'SOFT nav: current sub-item, hovered'],
   ['--ed-nav-soft-focus','--ed-nav-soft-accent',2,'SOFT nav: ring vs accent'],
   ['--ed-nav-focus','--ed-nav-selected-surface',3,'focus ring on the selected panel'],
+  ['--ed-shell-text','--ed-shell-surface',4.5,'SHELL: nav item on the frame'],
+  ['--ed-shell-text-muted','--ed-shell-surface',4.5,'SHELL: tile label on the frame'],
+  ['--ed-shell-text','--ed-shell-surface-hover',4.5,'SHELL: nav item hovered'],
+  ['--ed-shell-selected-text','--ed-shell-selected-surface',4.5,'SHELL: selected tile'],
+  ['--ed-shell-accent','--ed-shell-selected-surface',3,'SHELL: icon accent on the selected tile'],
+  ['--ed-shell-focus','--ed-shell-surface',3,'SHELL: focus ring on the frame'],
+  ['--ed-shell-accent','--ed-shell-surface',4.5,'SHELL: current tab label on the frame'],
+  ['--ed-text','--ed-surface-hover',7,'body text on a hovered row'],
+  ['--ed-text-muted','--ed-surface-hover',4.5,'captions on a hovered row'],
   ['--ed-nav-light-focus','--ed-nav-light-selected-surface',3,'LIGHT nav: ring on the panel'],
   /* Not legibility — a separation invariant. The ring must not dissolve
      into the accent it surrounds; both were teal and both collided. */

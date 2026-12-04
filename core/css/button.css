@@ -32,9 +32,14 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   text-decoration: none;
-  transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease, transform .08s ease;
 }
 @media (prefers-reduced-motion: reduce) { .ed-btn { transition: none; } }
+
+/* Every button answers the press, not only the hover: a 1px settle under the
+   pointer, on top of the variant's :active colour. Link buttons stay flat. */
+.ed-btn:active:not(:disabled):not([aria-disabled="true"]):not(.ed-btn--link) { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { .ed-btn:active { transform: none !important; } }
 
 /* Icons inside a button track the button's size, and never eat the click. */
 .ed-btn > svg {

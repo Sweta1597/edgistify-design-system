@@ -1,0 +1,173 @@
+/* Edgistify Design System — shell (the app frame)
+   ------------------------------------------------------------------
+   One dark ground that the nav and the page both sit on, and the page
+   as ONE rounded block inside it.
+
+   Before this, the rail was a grey card, the top bar and the page's
+   title row were white strips, and the content below was the grey
+   canvas: four surfaces meeting at hard edges. Now there are two: the
+   frame (--ed-shell-surface) and the block (--ed-shell-page). The nav
+   is part of the frame, so it has no card of its own; the header and
+   title rows are part of the block, so they have no fill of their own.
+
+     <div class="ed-shell">
+       <aside class="ed-nav-panel ed-nav--soft">…tiles…</aside>
+       <div class="ed-shell__page">
+         <header class="ed-shell__bar">…</header>
+         <main class="ed-shell__body">…</main>
+       </div>
+     </div>
+
+   The block takes the canvas, so cards and tables still lift off it.
+   ------------------------------------------------------------------ */
+
+.ed-shell {
+  --ed-shell-gap: var(--ed-space-2);   /* the frame around the block */
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  background: var(--ed-shell-surface);
+  /* The frame's right edge. The left gap is the nav panel's own margin. */
+  padding-inline-end: var(--ed-shell-gap);
+}
+
+.ed-shell__page {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  /* Same top and bottom inset as the nav panel, so the rail and the block
+     start and end on the same lines. */
+  margin-block: var(--ed-shell-gap);
+  background: var(--ed-shell-page);
+  border: 1px solid var(--ed-shell-page-border);
+  border-radius: var(--ed-radius-panel);
+  /* Clips the header and the scroller to the corners. Popovers portal to
+     the body, so nothing that floats is cut off. */
+  overflow: hidden;
+}
+
+/* The header row inside the block: no fill, a hairline under it. */
+.ed-shell__bar {
+  background: transparent;
+  border-block-end: 1px solid var(--ed-border);
+}
+.ed-shell__body { flex: 1; min-height: 0; overflow-y: auto; }
+
+/* Phones: no frame. Every pixel goes to the page, and the nav is a drawer. */
+@media (max-width: 767px) {
+  .ed-shell { padding: 0; }
+  .ed-shell__page { margin: 0; border: 0; border-radius: 0; }
+}
+
+/* ---- the nav on the frame ------------------------------------------ */
+/* The panel stays (it gives the rail its inset and rounded corners) but
+   loses its own colour and border: it IS the frame now. The soft palette
+   the tiles were drawn in is re-pointed at the shell palette, so every
+   nav rule keeps working and simply draws light-on-dark. */
+.ed-shell .ed-nav-panel {
+  background: transparent;
+  border-color: transparent;
+}
+.ed-shell .ed-nav--soft {
+  --ed-nav-surface:          var(--ed-shell-surface);
+  --ed-nav-surface-hover:    var(--ed-shell-surface-hover);
+  --ed-nav-selected-surface: var(--ed-shell-selected-surface);
+  --ed-nav-text:             var(--ed-shell-text);
+  --ed-nav-text-muted:       var(--ed-shell-text-muted);
+  --ed-nav-selected-text:    var(--ed-shell-selected-text);
+  --ed-nav-focus:            var(--ed-shell-focus);
+  --ed-icon-accent:          var(--ed-shell-accent);
+  color-scheme: dark;
+}
+.ed-shell .ed-nav--soft .ed-nav__group { color: var(--ed-shell-text-muted); }
+
+/* Hover is the hover surface, selected is a step brighter. The soft
+   variant hard-codes its white pill for these two, so restate them. */
+.ed-shell .ed-nav--soft .ed-nav__item:hover { background: var(--ed-shell-surface-hover); }
+.ed-shell .ed-nav--soft .ed-nav__item[aria-current],
+.ed-shell .ed-nav--soft .ed-nav__item[data-within="true"],
+.ed-shell .ed-nav--soft .ed-nav__sub .ed-nav__item[aria-current] {
+  background: var(--ed-shell-selected-surface);
+  color: var(--ed-shell-selected-text);
+  box-shadow: none;
+}
+.ed-shell .ed-nav--soft .ed-nav__item[aria-current]:hover,
+.ed-shell .ed-nav--soft .ed-nav__item[data-within="true"]:hover {
+  background: var(--ed-shell-selected-surface);
+  box-shadow: inset 0 0 0 1px var(--ed-shell-text-muted);
+}
+
+/* Tiles: a teal bar on the current tile's leading edge. On a dark frame a
+   lighter tile is the panel; the bar is what reads at a glance, the same
+   job the shadow did on the light rail. */
+.ed-shell .ed-nav--tiles .ed-nav__item { position: relative; }
+.ed-shell .ed-nav--tiles .ed-nav__item[aria-current]::after,
+.ed-shell .ed-nav--tiles .ed-nav__item[data-within="true"]::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--ed-space-3);
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: var(--ed-radius-pill);
+  background: var(--ed-shell-accent);
+}
+/* The tile's icon nudges up on hover: a small motion that says "this one"
+   before the click. */
+.ed-shell .ed-nav--tiles .ed-nav__icon { transition: transform .12s ease; }
+.ed-shell .ed-nav--tiles .ed-nav__item:hover .ed-nav__icon { transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) {
+  .ed-shell .ed-nav--tiles .ed-nav__icon { transition: none; }
+  .ed-shell .ed-nav--tiles .ed-nav__item:hover .ed-nav__icon { transform: none; }
+}
+
+/* ---- stacked: the phone app ----------------------------------------- */
+/* The same idea turned on its side. The header and the tab bar are the
+   frame (the phone's nav), and the screen between them is the one rounded
+   block. `ed-shell ed-shell--stack`, with `.ed-shell__chrome` on the header
+   and the tab bar. */
+.ed-shell.ed-shell--stack { flex-direction: column; padding: 0; }
+.ed-shell.ed-shell--stack .ed-shell__page {
+  margin: 0;
+  border-radius: var(--ed-radius-panel);
+}
+
+.ed-shell__chrome {
+  flex: none;
+  background: var(--ed-shell-surface);
+  color: var(--ed-shell-text);
+  color-scheme: dark;
+}
+.ed-shell__chrome-muted { color: var(--ed-shell-text-muted); }
+
+/* A round icon button on the frame. --filled sits on a disc at rest. */
+.ed-shell__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ed-radius-pill);
+  background: transparent;
+  color: var(--ed-shell-text);
+  transition: background-color .12s ease, transform .08s ease;
+}
+.ed-shell__btn--filled { background: var(--ed-shell-surface-hover); }
+.ed-shell__btn:hover { background: var(--ed-shell-surface-hover); }
+.ed-shell__btn--filled:hover,
+.ed-shell__btn:active { background: var(--ed-shell-selected-surface); }
+.ed-shell__btn:active { transform: scale(.96); }
+.ed-shell__btn:focus-visible { outline: 2px solid var(--ed-shell-focus); outline-offset: 2px; }
+
+/* A tab in the bottom bar: muted until current, current in the accent. */
+.ed-shell__tab {
+  color: var(--ed-shell-text-muted);
+  transition: background-color .12s ease, color .12s ease;
+}
+.ed-shell__tab:hover { color: var(--ed-shell-text); background: var(--ed-shell-surface-hover); }
+.ed-shell__tab:active { background: var(--ed-shell-selected-surface); }
+.ed-shell__tab[aria-current] { color: var(--ed-shell-accent); }
+.ed-shell__tab:focus-visible { outline: 2px solid var(--ed-shell-focus); outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-shell__btn, .ed-shell__tab { transition: none; }
+  .ed-shell__btn:active { transform: none; }
+}

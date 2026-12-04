@@ -35,8 +35,10 @@
   --ed-surface:         var(--ed-white);        /* cards, tables, rows */
   --ed-surface-raised:  var(--ed-white);        /* popovers, modals    */
   --ed-surface-sunken:  var(--ed-neutral-100);  /* wells, code, inset  */
-  --ed-surface-hover:   var(--ed-neutral-50);
-  --ed-surface-active:  var(--ed-neutral-100);
+  /* Hover is neutral-100, not -50: on a white card -50 is a hover nobody
+     sees. -100 is a visible step, and pressed goes one further. */
+  --ed-surface-hover:   var(--ed-neutral-100);
+  --ed-surface-active:  var(--ed-neutral-200);
   --ed-scrim:           rgb(15 20 23 / 0.45);   /* behind modals       */
 
   /* ---- content ------------------------------------------------- */
@@ -135,6 +137,32 @@
   --ed-nav-soft-selected-text:    var(--ed-neutral-950); /* 15.02:1 */
   --ed-nav-soft-focus:            var(--ed-ink);         /* 14.76:1 */
   --ed-nav-soft-accent:           var(--ed-teal-600);    /*  4.71:1 on the pill */
+
+  /* ---- app shell ------------------------------------------------
+     The ground the nav AND the page block sit on. One backdrop for
+     both, so the nav is no longer a grey strip beside a white page
+     header: the chrome is one dark frame and the page is one rounded
+     block inside it. Dark in every mode, like the nav chrome above,
+     and for the same reason: the teal selection needs a neutral
+     ground to read against.
+     Hover and selected are both real steps, not hairlines, so moving
+     the pointer down the rail visibly previews the selection and the
+     selection still outranks it.                                     */
+  --ed-shell-surface:          var(--ed-neutral-950);
+  --ed-shell-surface-hover:    var(--ed-neutral-800);
+  --ed-shell-selected-surface: var(--ed-neutral-700);
+  --ed-shell-text:             var(--ed-white);
+  --ed-shell-text-muted:       var(--ed-neutral-300);
+  --ed-shell-selected-text:    var(--ed-white);
+  --ed-shell-focus:            var(--ed-white);
+  --ed-shell-accent:           var(--ed-teal-300);
+  --ed-shell-border:           var(--ed-neutral-800);
+  /* The page block: one rounded surface holding the header, the page
+     title row and the content. It takes the canvas so cards and tables
+     still lift off it. In light mode the dark frame is the edge, so it
+     needs no border; in dark mode it gets one (see the dark block). */
+  --ed-shell-page:             var(--ed-canvas);
+  --ed-shell-page-border:      transparent;
 
   /* ---- borders ------------------------------------------------- */
   --ed-border-subtle:   var(--ed-neutral-100);  /* table row dividers  */
@@ -239,6 +267,12 @@
   --ed-surface-sunken:  #0b0d0d;
   --ed-surface-hover:   var(--ed-neutral-800);
   --ed-surface-active:  var(--ed-neutral-700);
+  /* The canvas is already neutral-950 here, so the frame steps darker and
+     the block carries a hairline to keep its edge. */
+  --ed-shell-surface:          #0b0d0d;
+  --ed-shell-surface-hover:    var(--ed-neutral-900);
+  --ed-shell-selected-surface: var(--ed-neutral-800);
+  --ed-shell-page-border:      var(--ed-neutral-800);
   --ed-scrim:           rgb(0 0 0 / 0.65);
 
   --ed-text:            var(--ed-neutral-25);

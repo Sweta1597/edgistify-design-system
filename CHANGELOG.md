@@ -9,6 +9,25 @@ versions follow [semver](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.13.1] — 2026-12-04
+
+### Added
+- **App shell** (`app/css/shell.css`, also in `app.css`; single entry `app/shell.css`). `.ed-shell` is one dark
+  ground shared by the nav and the page; `.ed-shell__page` is the page as one rounded block, with
+  `.ed-shell__bar` (header row, no fill of its own) and `.ed-shell__body` (the scroller). Inside a shell the
+  `.ed-nav-panel` loses its own card and the soft/tile nav draws light-on-dark: hover is a visible step,
+  the current tile is a lighter tile with a teal bar on its leading edge. Phones drop the frame.
+  `.ed-shell--stack` turns it on its side for the phone app: header and tab bar are the frame
+  (`.ed-shell__chrome`, `.ed-shell__btn`, `.ed-shell__tab`) and the screen is the rounded block.
+- Core tokens `--ed-shell-surface`, `-surface-hover`, `-selected-surface`, `-text`, `-text-muted`,
+  `-selected-text`, `-focus`, `-accent`, `-border`, `-page`, `-page-border` (light and dark), with contrast checks.
+
+### Changed
+- `--ed-surface-hover` is neutral-100 (was neutral-50) and `--ed-surface-active` neutral-200 (was neutral-100)
+  in light mode: a neutral-50 hover on a white row was close to invisible. Table rows, menu rows and
+  anything else on these tokens now show a clear hover.
+- `.ed-btn` settles 1px on press (`:active`), on top of each variant's pressed colour. Link buttons stay flat.
+
 ## [0.13.0] — 2026-12-03
 
 ### Changed — the repo is split into three layers
