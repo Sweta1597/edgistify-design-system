@@ -47,6 +47,48 @@
   overflow: hidden;
 }
 
+/* The right-hand column: the shared top bar on the frame, the page block
+   under it. The top bar belongs to the app, not the page (only its title
+   changes), so it sits on the frame with the nav rather than in the block. */
+.ed-shell__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ed-shell__main > .ed-shell__page { margin-block: 0 var(--ed-shell-gap); }
+
+/* ---- the top bar on the frame ---------------------------------------- */
+.ed-shell__top {
+  flex: none;
+  background: transparent;
+  color: var(--ed-shell-text);
+  color-scheme: dark;
+}
+.ed-shell__top-title { color: var(--ed-shell-text); }
+/* A field on the frame: a recessed well, edge brightens on hover, teal on focus. */
+.ed-shell__field {
+  background: var(--ed-neutral-900);
+  border: 1px solid var(--ed-shell-border);
+  color: var(--ed-shell-text);
+  transition: border-color .12s ease, background-color .12s ease;
+}
+.ed-shell__field:hover { border-color: var(--ed-neutral-600); }
+.ed-shell__field:focus-within { border-color: var(--ed-teal-400); }
+.ed-shell__field input::placeholder { color: var(--ed-shell-text-muted); }
+.ed-shell__field svg { color: var(--ed-shell-text-muted); }
+/* A bordered control on the frame (location picker, EdgeAI). */
+.ed-shell__control {
+  background: transparent;
+  border: 1px solid var(--ed-shell-border);
+  color: var(--ed-shell-text);
+  transition: background-color .12s ease, border-color .12s ease;
+}
+.ed-shell__control:hover { background: var(--ed-shell-surface-hover); border-color: var(--ed-neutral-600); }
+.ed-shell__control:active { background: var(--ed-shell-selected-surface); }
+.ed-shell__control:focus-visible { outline: 2px solid var(--ed-shell-focus); outline-offset: 2px; }
+.ed-shell__control-sub { color: var(--ed-shell-text-muted); }
+
 /* The header row inside the block: no fill, a hairline under it. */
 .ed-shell__bar {
   background: transparent;
@@ -69,6 +111,7 @@
 @media (max-width: 767px) {
   .ed-shell { padding: 0; }
   .ed-shell__page { margin: 0; border: 0; border-radius: 0; }
+  .ed-shell__main > .ed-shell__page { margin: 0; }
 }
 
 /* ---- the nav on the frame ------------------------------------------ */

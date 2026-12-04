@@ -25,6 +25,8 @@ versions follow [semver](https://semver.org/).
 - **Table card** (`.ed-table-card`, `__foot`, `--viewport`) in `core/table.css`: a table and its pagination as one
   rounded block. It grows with its rows up to its container (or one screen with `--viewport`), then the rows
   scroll inside under a sticky head, columns scroll sideways in view, and the footer stays on the bottom edge.
+- `.ed-shell__main` and `.ed-shell__top`: the top bar is shared app chrome on the frame, above the page block, with
+  frame-styled `.ed-shell__field` (search) and `.ed-shell__control` (pickers, buttons).
 - `.ed-shell__body` is a flex column; `.ed-shell__fill` makes a page take the height left under a title row.
 
 ### Changed
