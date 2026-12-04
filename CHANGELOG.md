@@ -24,6 +24,13 @@ versions follow [semver](https://semver.org/).
   houses, yard) is for bigger places. Drawn in `illustrations/kraft/src/scenes.mjs` by
   `build/kraft-scenes.mjs`, which also writes `svg/scenes/light|full/<name>.svg`.
 
+### Changed
+- **Site header menus open and close like Shopify's**: the panel slides down from behind the header's lower edge
+  (0.3s, ease-out-cubic) and its columns, aside and footer strip drop the last 24px into place one after another;
+  it slides back up a beat after the pointer leaves, and a menu opened next slides down over the one closing.
+  Hover now waits 150ms before opening (a pointer crossing the bar opens nothing) and 250ms before closing; a
+  click still opens at once. Reduced motion shows and hides it with no movement.
+
 ### Fixed
 - `AiChatIcon`: the thinking trace showed nothing (a non-scaling stroke ignores `pathLength`); only the
   outline keeps a non-scaling stroke now, the trace is longer and the replying dots hop higher.

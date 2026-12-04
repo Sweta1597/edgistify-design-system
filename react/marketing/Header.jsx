@@ -3,7 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-const HOVER_CLOSE_MS = 160;
+/* hover intent, as on Shopify's menu: a pointer crossing the bar on its way
+   down the page doesn't open anything, and one leaving gets a beat to come back */
+const HOVER_OPEN_MS = 150;
+const HOVER_CLOSE_MS = 250;   // long enough to cover the panel sliding down under a pointer on its way to it
 import { Container, Wordmark } from './index.jsx';
 import { Logo } from '../Logo.jsx';
 
@@ -156,18 +159,21 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
   const [compact, setCompact] = useState(false);
   const rootRef = useRef(null);
   const closeTimer = useRef(null);
+  const openTimer = useRef(null);
 
   const hoverOpen = (i) => (e) => {
     if (e.pointerType !== 'mouse') return;
     clearTimeout(closeTimer.current);
-    setOpen(i);
+    clearTimeout(openTimer.current);
+    openTimer.current = setTimeout(() => setOpen(i), HOVER_OPEN_MS);
   };
   const hoverClose = (i) => (e) => {
     if (e.pointerType !== 'mouse') return;
+    clearTimeout(openTimer.current);
     clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setOpen((cur) => (cur === i ? null : cur)), HOVER_CLOSE_MS);
   };
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  useEffect(() => () => { clearTimeout(closeTimer.current); clearTimeout(openTimer.current); }, []);
 
   useEffect(() => {
     if (open === null) return;
@@ -232,7 +238,7 @@ export function SiteHeader({ nav = [], cta, secondary, brandHref = '/', tone = '
                  onPointerEnter={hoverOpen(i)} onPointerLeave={hoverClose(i)}>
               <button type="button" className="ed-mk-navitem__trigger"
                       aria-expanded={open === i} aria-controls={`ed-mk-menu-${i}`}
-                      onClick={() => setOpen(open === i ? null : i)}>
+                      onClick={() => { clearTimeout(openTimer.current); setOpen(open === i ? null : i); }}>
                 {item.label}<Caret />
               </button>
               <div id={`ed-mk-menu-${i}`} data-open={open === i}
