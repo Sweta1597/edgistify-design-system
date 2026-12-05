@@ -157,6 +157,14 @@
   --ed-shell-focus:            var(--ed-white);
   --ed-shell-accent:           var(--ed-teal-300);
   --ed-shell-border:           var(--ed-neutral-800);
+  /* Popups that open from the frame (nav flyouts, the profile menu, the
+     top bar's menus) stay dark too, one step lighter than the frame so
+     they read as lifted off it. Same in both themes. */
+  --ed-shell-pop-surface:      var(--ed-neutral-900);
+  --ed-shell-pop-hover:        var(--ed-neutral-800);
+  --ed-shell-pop-active:       var(--ed-neutral-700);
+  --ed-shell-pop-border:       var(--ed-neutral-800);
+  --ed-shell-pop-text-muted:   var(--ed-neutral-300);
   /* The page block: one rounded surface holding the header, the page
      title row and the content. It takes the canvas so cards and tables
      still lift off it. In light mode the dark frame is the edge, so it

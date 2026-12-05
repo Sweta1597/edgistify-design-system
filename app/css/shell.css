@@ -225,3 +225,38 @@
   .ed-shell__btn, .ed-shell__tab { transition: none; }
   .ed-shell__btn:active { transform: none; }
 }
+
+/* ---- popups on the frame ------------------------------------------- */
+/* Menus that open from the dark frame (the nav's sub-menu flyouts, the
+   profile menu, the top bar's dropdowns) are dark as well, one step
+   lighter than the frame (--ed-shell-pop-*). Both re-point the tokens
+   their parts are drawn with, so every row, hover and divider inside
+   follows without per-item rules. */
+.ed-shell .ed-nav-flyout {
+  --ed-nav-soft-selected-surface: var(--ed-shell-pop-surface);
+  --ed-nav-soft-surface:          var(--ed-shell-pop-hover);
+  --ed-nav-soft-surface-hover:    var(--ed-shell-pop-border);
+  --ed-nav-soft-text:             var(--ed-shell-text);
+  --ed-nav-soft-text-muted:       var(--ed-shell-pop-text-muted);
+  --ed-nav-soft-accent:           var(--ed-shell-accent);
+  --ed-nav-soft-focus:            var(--ed-shell-focus);
+  color-scheme: dark;
+}
+.ed-shell .ed-nav-flyout__item[aria-current] { background: var(--ed-shell-pop-active); }
+
+/* A Popover opened from the frame: add .ed-pop--shell. */
+.ed-pop.ed-pop--shell {
+  --ed-surface-raised:  var(--ed-shell-pop-surface);
+  --ed-surface-sunken:  var(--ed-shell-surface);
+  --ed-surface-hover:   var(--ed-shell-pop-hover);
+  --ed-surface-active:  var(--ed-shell-pop-active);
+  --ed-border:          var(--ed-shell-pop-border);
+  --ed-border-subtle:   var(--ed-shell-pop-border);
+  --ed-text:            var(--ed-shell-text);
+  --ed-text-secondary:  var(--ed-neutral-200);
+  --ed-text-muted:      var(--ed-shell-pop-text-muted);
+  --ed-focus:           var(--ed-shell-focus);
+  --ed-brand-subtle:    var(--ed-shell-pop-active);
+  --ed-brand-muted:     var(--ed-shell-pop-active);
+  color-scheme: dark;
+}
