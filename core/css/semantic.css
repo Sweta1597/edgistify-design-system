@@ -157,6 +157,12 @@
   --ed-shell-focus:            var(--ed-white);
   --ed-shell-accent:           var(--ed-teal-300);
   --ed-shell-border:           var(--ed-neutral-800);
+  /* One highlighted action on the frame (Quick Check in the top bar):
+     amber, so it reads apart from the teal selection and the help
+     buttons. Same in both themes.                                    */
+  --ed-shell-highlight:         var(--ed-amber-300);
+  --ed-shell-highlight-surface: var(--ed-amber-950);
+  --ed-shell-highlight-hover:   var(--ed-amber-900);
   /* Popups that open from the frame (nav flyouts, the profile menu, the
      top bar's menus) stay dark too, one step lighter than the frame so
      they read as lifted off it. Same in both themes. */
