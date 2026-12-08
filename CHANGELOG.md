@@ -9,6 +9,10 @@ versions follow [semver](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- core: `--ed-shell-highlight`, `--ed-shell-highlight-surface` and `--ed-shell-highlight-hover`, the amber for the one highlighted action on the app frame (the Quick Check button in the top bar).
+
 ## [0.13.1] — 2026-12-04
 
 ### Added
