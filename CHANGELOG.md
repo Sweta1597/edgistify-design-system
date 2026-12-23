@@ -11,6 +11,7 @@ versions follow [semver](https://semver.org/).
 
 ### Added
 
+- **List page** (`app/css/list.css`, also in `app.css`; single entry `app/list.css`): the quiet white list layout that sits in the dark shell. Title and actions, outlined figures that can act as filters, tabs with counts, dashed filter chips, `.ed-table--list` (sentence-case head, taller rows), `.ed-tag`, `.ed-meter`, `.ed-badge--soft` and a floating `.ed-selbar`. Buttons are unchanged: the primary stays dark neutral. Additive; nothing changes until a page uses `.ed-list`.
 - core: `--ed-shell-highlight`, `--ed-shell-highlight-surface` and `--ed-shell-highlight-hover`, the amber for the one highlighted action on the app frame (the Quick Check button in the top bar).
 
 ## [0.13.1] — 2026-12-04

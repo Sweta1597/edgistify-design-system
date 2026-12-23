@@ -185,6 +185,7 @@
     "./web/illustrations/kraft/svg/*": "./web/illustrations/kraft/svg/*",
     "./app/nav.css": "./app/css/nav.css",
     "./app/shell.css": "./app/css/shell.css",
+    "./app/list.css": "./app/css/list.css",
     "./build/contrast-check": "./build/contrast-check.mjs",
     "./primitives.css": "./core/css/primitives.css",
     "./semantic.css": "./core/css/semantic.css",

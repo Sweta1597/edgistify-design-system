@@ -1,0 +1,325 @@
+/* Edgistify Design System — list page
+   ------------------------------------------------------------------
+   The page every section of the apps opens on: a title, a few figures,
+   tabs with counts, filters and one table. Quiet on purpose, because the
+   dark frame around it is already the strong element: white ground, thin
+   outlines, and teal only for state (a filter that is on, progress).
+   Buttons are the core .ed-btn; the primary stays dark neutral.
+
+     <div class="ed-shell__page">
+       …breadcrumb…
+       <main class="ed-shell__body">
+         <div class="ed-list">
+           <header class="ed-list__head">
+             <div><h1 class="ed-list__title">…</h1><p class="ed-list__sub">…</p></div>
+             <div class="ed-list__actions">…buttons…</div>
+           </header>
+           <div class="ed-stats">…<div class="ed-stat">…</div></div>
+           <div class="ed-list__tools">
+             <div class="ed-segs" role="tablist">…<button class="ed-seg">…</div>
+             <div class="ed-list__filters">…<button class="ed-filter">…</div>
+           </div>
+           <div class="ed-table-card">…<table class="ed-table ed-table--list">…</div>
+           <div class="ed-selbar">…</div>
+         </div>
+       </main>
+     </div>
+   ------------------------------------------------------------------ */
+
+/* The page block turns white under a list, breadcrumb row included. */
+.ed-shell__page:has(.ed-list) { background: var(--ed-surface); }
+
+/* The page scrolls as one, so the title and figures give their height back
+   to the rows. .ed-table-card--viewport then caps the card at one screen. */
+.ed-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ed-space-4);
+  margin-block-start: var(--ed-space-2-5);
+  padding: var(--ed-space-5) var(--ed-space-6) var(--ed-space-6);
+  border-block-start: 1px solid var(--ed-border-subtle);
+  background: var(--ed-surface);
+  overflow-y: auto;
+  font-family: var(--ed-font-ui);
+}
+.ed-list > * { flex-shrink: 0; }
+
+/* ---- head ---------------------------------------------------------- */
+.ed-list__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ed-space-3);
+}
+.ed-list__title {
+  margin: 0;
+  font-size: var(--ed-text-3xl);
+  font-weight: var(--ed-weight-semibold);
+  line-height: var(--ed-leading-tight);
+  letter-spacing: var(--ed-tracking-tight);
+  color: var(--ed-text);
+}
+.ed-list__sub {
+  margin: var(--ed-space-1) 0 0;
+  font-size: var(--ed-text-md);
+  color: var(--ed-text-muted);
+}
+.ed-list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ed-gap-inline);
+}
+
+/* ---- figures -------------------------------------------------------- */
+/* Outlined, never filled. A figure that also filters the table is a
+   <button>: it answers the pointer and carries aria-pressed. */
+.ed-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--ed-space-3);
+}
+.ed-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ed-space-1-5);
+  min-width: 0;
+  padding: var(--ed-pad-card-sm) var(--ed-space-4);
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-panel);
+  background: var(--ed-surface);
+  font: inherit;
+  text-align: start;
+  color: var(--ed-text);
+}
+.ed-stat__label { font-size: var(--ed-text-md); color: var(--ed-text-muted); }
+.ed-stat__row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--ed-space-2); }
+.ed-stat__value {
+  font-size: var(--ed-text-3xl);
+  font-weight: var(--ed-weight-semibold);
+  line-height: var(--ed-leading-tight);
+  letter-spacing: var(--ed-tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+.ed-stat__note { font-size: var(--ed-text-sm); color: var(--ed-text-muted); }
+.ed-stat__note--danger { color: var(--ed-danger-text); }
+button.ed-stat {
+  cursor: pointer;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+button.ed-stat:hover { border-color: var(--ed-border-strong); box-shadow: var(--ed-elevation-1); }
+button.ed-stat:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+button.ed-stat[aria-pressed="true"] {
+  border-color: var(--ed-action);
+  box-shadow: inset 0 0 0 1px var(--ed-action);
+}
+
+/* ---- tabs and filters ------------------------------------------------ */
+/* The filter group wraps under the tabs as a whole, so a laptop gets two
+   tidy rows rather than a stray search box. */
+.ed-list__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ed-space-2-5) var(--ed-space-3);
+}
+.ed-list__filters {
+  flex: 1 1 580px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ed-gap-inline);
+}
+.ed-list__search { flex: 1 1 180px; max-width: 280px; margin-inline-start: auto; }
+
+.ed-segs {
+  display: flex;
+  max-width: 100%;
+  padding: var(--ed-space-0-5);
+  border-radius: var(--ed-radius-card);
+  background: var(--ed-canvas);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ed-segs::-webkit-scrollbar { display: none; }
+.ed-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ed-space-1-5);
+  height: var(--ed-control-sm);
+  padding-inline: var(--ed-space-3);
+  border: 0;
+  border-radius: var(--ed-radius-control);
+  background: transparent;
+  font: var(--ed-weight-medium) var(--ed-text-md)/1 var(--ed-font-ui);
+  color: var(--ed-text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .12s ease, color .12s ease;
+}
+.ed-seg:hover { color: var(--ed-text); background: var(--ed-surface-active); }
+.ed-seg[aria-selected="true"] {
+  background: var(--ed-surface);
+  color: var(--ed-text);
+  font-weight: var(--ed-weight-semibold);
+  box-shadow: var(--ed-elevation-1);
+}
+.ed-seg:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: -2px; }
+.ed-seg__count {
+  font-size: var(--ed-text-xs);
+  font-weight: var(--ed-weight-regular);
+  font-variant-numeric: tabular-nums;
+  color: var(--ed-text-muted);
+}
+
+/* Dashed = "you could add this". Solid and tinted = it is on. */
+.ed-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ed-space-1-5);
+  height: var(--ed-control-md);
+  padding-inline: var(--ed-space-2-5);
+  border: 1px dashed var(--ed-border-strong);
+  border-radius: var(--ed-radius-card);
+  background: transparent;
+  font: var(--ed-weight-medium) var(--ed-text-md)/1 var(--ed-font-ui);
+  color: var(--ed-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+.ed-filter > svg { width: var(--ed-icon-xs); height: var(--ed-icon-xs); flex: none; }
+.ed-filter:hover,
+.ed-filter[aria-expanded="true"] { background: var(--ed-surface-hover); color: var(--ed-text); }
+.ed-filter:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+.ed-filter[data-on="true"] {
+  border: 1px solid var(--ed-action);
+  background: var(--ed-brand-subtle);
+  color: var(--ed-on-brand-subtle);
+}
+.ed-filter[data-on="true"]:hover { background: var(--ed-brand-muted); }
+
+/* ---- table ------------------------------------------------------------ */
+/* The core table with a sentence-case head, taller rows and body-size text. */
+.ed-table--list { --ed-pad-cell-y: 10px; font-size: var(--ed-text-md); }
+.ed-table--list thead th {
+  background: var(--ed-list-head, var(--ed-neutral-25));
+  font-size: var(--ed-text-sm);
+  letter-spacing: var(--ed-tracking-normal);
+  text-transform: none;
+}
+.ed-table--list.ed-table--managed thead [data-pinned] { background: var(--ed-list-head, var(--ed-neutral-25)); }
+/* The pin and grip float over the head instead of holding 45px open in every
+   column, so a laptop fits the default columns without scrolling sideways. */
+.ed-table--list .ed-table__colctl {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--ed-space-1);
+  margin: 0;
+}
+.ed-table--list .ed-th--num .ed-table__colctl { inset-inline: var(--ed-space-1) auto; }
+.ed-table--list th:hover .ed-table__colctl,
+.ed-table--list th:focus-within .ed-table__colctl { background: var(--ed-list-head, var(--ed-neutral-25)); }
+/* The checkbox column is always pinned; that is not news, so it draws no edge. */
+.ed-table--list .ed-th--select[data-pinned="last"]::after,
+.ed-table--list .ed-td--select[data-pinned="last"]::after { display: none; }
+
+[data-theme="dark"] .ed-table--list { --ed-list-head: var(--ed-surface-sunken); }
+
+/* Row actions stay in reach when the columns scroll sideways. */
+.ed-table--list :is(.ed-th--actions, .ed-td--actions) { position: sticky; inset-inline-end: 0; }
+.ed-table--list .ed-td--actions { background: var(--ed-surface); }
+.ed-table--list tbody tr:hover .ed-td--actions { background: var(--ed-surface-hover); }
+.ed-table--list tbody tr.ed-tr--selected .ed-td--actions { background: var(--ed-brand-subtle); }
+
+/* A sticky foot stops at the scroller's padding; cancel it, or rows show
+   through the gap underneath. */
+.ed-list > .ed-table-card > .ed-table-card__foot { bottom: calc(-1 * var(--ed-space-6)); }
+
+/* Two lines in one cell: the name, then what qualifies it. */
+.ed-cell-title { font-weight: var(--ed-weight-semibold); color: var(--ed-text); }
+.ed-cell-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ed-space-1) var(--ed-space-2);
+  margin-block-start: var(--ed-space-0-5);
+  font-size: var(--ed-text-sm);
+  color: var(--ed-text-muted);
+}
+
+/* A soft status pill: a dot and a word, no outline. Built on .ed-badge. */
+.ed-badge--soft { gap: var(--ed-space-1); border-color: transparent; font-weight: var(--ed-weight-medium); }
+
+/* A named thing with its own colour (a sales channel, a courier): the colour
+   is a small square, so the label keeps full contrast. Set --ed-tag-color. */
+.ed-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ed-space-1-5);
+  padding: var(--ed-space-1) var(--ed-space-2);
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-control);
+  background: var(--ed-surface);
+  font-size: var(--ed-text-sm);
+  font-weight: var(--ed-weight-medium);
+  line-height: 1;
+  color: var(--ed-text);
+  white-space: nowrap;
+}
+.ed-tag::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--ed-tag-color, var(--ed-text-muted));
+}
+
+/* Progress in a cell: a short bar and the figure it stands for. */
+.ed-meter { display: inline-flex; align-items: center; gap: var(--ed-space-2); white-space: nowrap; }
+.ed-meter__track {
+  width: 44px;
+  height: 4px;
+  border-radius: var(--ed-radius-pill);
+  background: var(--ed-surface-active);
+  overflow: hidden;
+}
+.ed-meter__fill { display: block; height: 100%; border-radius: inherit; background: var(--ed-action); }
+
+/* ---- selection bar ------------------------------------------------------ */
+/* Floats over the foot of the list while rows are ticked. */
+.ed-selbar {
+  position: sticky;
+  bottom: var(--ed-space-10);   /* clear of the table's footer */
+  z-index: calc(var(--ed-z-sticky) + 3);
+  align-self: center;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ed-gap-inline);
+  padding: var(--ed-space-2) var(--ed-space-2) var(--ed-space-2) var(--ed-space-4);
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-panel);
+  background: var(--ed-surface-raised);
+  box-shadow: var(--ed-elevation-3);
+}
+.ed-selbar__count { margin-inline-end: var(--ed-space-2); font-size: var(--ed-text-md); font-weight: var(--ed-weight-semibold); color: var(--ed-text); }
+
+@media (max-width: 767px) {
+  .ed-list { padding: var(--ed-space-4) var(--ed-space-4) var(--ed-space-6); }
+  .ed-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ed-list__filters { flex-basis: 100%; }
+  .ed-list__search { flex-basis: 200px; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.ed-stat, .ed-seg, .ed-filter { transition: none; }
+}
+
+/* Laptops: tighter columns, so the default set fits without a sideways scroll. */
+@media (max-width: 1339px) {
+  .ed-table--list { --ed-pad-cell-x: 8px; }
+}
