@@ -4,6 +4,7 @@ App-only. Consumed by the product apps (the **EdgeWMS** project: seller dashboar
 
 - `css/nav.css` the sidebar nav: soft and light variants, the labelled rail, the tile rail (`.ed-nav--tiles`), the floating panel (`.ed-nav-panel`) and the flyout (`.ed-nav-flyout`)
 - `css/shell.css` the app frame: one dark ground (`.ed-shell`) that the nav and the page share, the page as one rounded block (`.ed-shell__page`, `__bar`, `__body`), and a stacked form for the phone app (`.ed-shell--stack`, `__chrome`, `__btn`, `__tab`)
+- `css/list.css` the list page: title and actions (`.ed-list`), outlined figures (`.ed-stats`), tabs with counts (`.ed-segs`), filter chips (`.ed-filter`), the list table (`.ed-table--list`) and the floating selection bar (`.ed-selbar`)
 - `react/` app-only React components go here as they are built
 - `docs/` nav implementation brief
 
