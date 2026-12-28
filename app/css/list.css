@@ -135,6 +135,8 @@ button.ed-stat[aria-pressed="true"] {
 .ed-list__search { flex: 1 1 180px; max-width: 280px; margin-inline-start: auto; }
 
 .ed-segs {
+  /* Holds visually hidden text in a tab, which would otherwise widen the page. */
+  position: relative;
   display: flex;
   max-width: 100%;
   padding: var(--ed-space-0-5);
