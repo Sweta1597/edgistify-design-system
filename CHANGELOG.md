@@ -15,6 +15,10 @@ versions follow [semver](https://semver.org/).
 - core: `Modal` `size="wide"` (`.ed-modal--wide`), a centred dialog about two thirds of the window, and `steady` (`.ed-modal--steady`), which keeps one height for a dialog with several steps.
 - core: `--ed-shell-highlight`, `--ed-shell-highlight-surface` and `--ed-shell-highlight-hover`, the amber for the one highlighted action on the app frame (the Quick Check button in the top bar).
 
+### Fixed
+
+- core: `.ed-th--num` headings line up with their numbers. The base `thead th` rule was stronger and kept them on the left.
+
 ## [0.13.1] — 2026-12-04
 
 ### Added
