@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'wide';
 export type ModalVariant = 'drawer' | 'sheet';
 
 export interface ModalProps extends Omit<React.DialogHTMLAttributes<HTMLDialogElement>, 'title' | 'onClose'> {
@@ -18,6 +18,8 @@ export interface ModalProps extends Omit<React.DialogHTMLAttributes<HTMLDialogEl
   alert?: boolean;
   /** Rule under the header, for a body that scrolls past it. */
   ruled?: boolean;
+  /** One height for every step, so the buttons don't move between steps. */
+  steady?: boolean;
   closeOnBackdrop?: boolean;
   showClose?: boolean;
 }
