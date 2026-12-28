@@ -62,6 +62,13 @@
   max-height: calc(100vh - var(--ed-space-8));
 }
 
+/* Work that takes over from the page for a moment (add, import, filter):
+   about two thirds of the window, never narrower than lg or wider than xl. */
+.ed-modal--wide { max-width: min(calc(100vw - var(--ed-space-8)), clamp(42rem, 66vw, 60rem)); }
+/* Steps of different lengths in one dialog: the frame keeps its height, so
+   the buttons stay under the pointer from one step to the next. */
+.ed-modal--steady { height: min(85vh, 40rem); }
+
 /* ---- drawer --------------------------------------------------------- */
 /* Filter panels and detail views that keep the table visible behind them. */
 .ed-modal--drawer {

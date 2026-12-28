@@ -45,6 +45,7 @@ export const Modal = React.forwardRef(function Modal(
     variant,                 // 'drawer' | 'sheet'
     alert = false,           // destructive confirmation
     ruled = false,
+    steady = false,          // one height for every step of a multi-step dialog
     closeOnBackdrop = true,
     showClose = true,
     className = '',
@@ -98,6 +99,7 @@ export const Modal = React.forwardRef(function Modal(
         size !== 'md' && `ed-modal--${size}`,
         variant && `ed-modal--${variant}`,
         alert && 'ed-modal--alert',
+        steady && 'ed-modal--steady',
         className)}
       role={alert ? 'alertdialog' : undefined}
       aria-labelledby={title ? titleId : undefined}
