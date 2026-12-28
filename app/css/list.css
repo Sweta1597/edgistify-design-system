@@ -233,10 +233,13 @@ button.ed-stat[aria-pressed="true"] {
 .ed-table--list .ed-td--actions { background: var(--ed-surface); }
 .ed-table--list tbody tr:hover .ed-td--actions { background: var(--ed-surface-hover); }
 .ed-table--list tbody tr.ed-tr--selected .ed-td--actions { background: var(--ed-brand-subtle); }
+/* A selected row keeps its soft teal under the pointer, edge to edge. */
+.ed-table--list tbody tr.ed-tr--selected:hover,
+.ed-table--list tbody tr.ed-tr--selected:hover :is(.ed-td--actions, [data-pinned]) { background: var(--ed-brand-subtle); }
 
 /* A sticky foot stops at the scroller's padding; cancel it, or rows show
    through the gap underneath. */
-.ed-list > .ed-table-card > .ed-table-card__foot { bottom: calc(-1 * var(--ed-space-6)); }
+:is(.ed-list, .ed-split__main) > .ed-table-card > .ed-table-card__foot { bottom: calc(-1 * var(--ed-space-6)); }
 
 /* Two lines in one cell: the name, then what qualifies it. */
 .ed-cell-title { font-weight: var(--ed-weight-semibold); color: var(--ed-text); }
@@ -289,6 +292,62 @@ button.ed-stat[aria-pressed="true"] {
 }
 .ed-meter__fill { display: block; height: 100%; border-radius: inherit; background: var(--ed-action); }
 
+/* ---- split: a record beside the list ------------------------------------- */
+/* The list keeps two thirds, the open record takes one third. No scrim: the
+   rows stay live, so clicking another one swaps the record. The panel sticks
+   while the page scrolls; its height is set by the screen (what is visible
+   from its top edge down), and only its body scrolls.
+
+     <div class="ed-split" data-open="true">
+       <div class="ed-split__main">…table card, selection bar…</div>
+       <aside class="ed-split__panel">
+         <div class="ed-split__head">…</div>
+         <div class="ed-split__body">…</div>
+         <div class="ed-split__foot">…</div>
+       </aside>
+     </div>                                                                 */
+.ed-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ed-space-4); }
+.ed-split[data-open="true"] { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); }
+.ed-split__main { display: flex; flex-direction: column; gap: var(--ed-space-4); min-width: 0; }
+.ed-split__main > * { flex-shrink: 0; }
+.ed-split__panel {
+  position: sticky;
+  top: calc(-1 * var(--ed-space-3));   /* level with the table once scrolled */
+  align-self: start;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-card);
+  background: var(--ed-surface);
+  overflow: hidden;
+  animation: ed-split-in .16s ease-out;
+}
+@keyframes ed-split-in { from { opacity: 0; transform: translateX(12px); } }
+.ed-split__head,
+.ed-split__foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ed-gap-inline);
+  padding: var(--ed-space-2) var(--ed-space-3);
+}
+.ed-split__head { border-block-end: 1px solid var(--ed-border); background: var(--ed-list-head, var(--ed-neutral-25)); }
+.ed-split__foot { flex-wrap: nowrap; justify-content: space-between; border-block-start: 1px solid var(--ed-border); }
+.ed-split__foot > .ed-btn { flex: none; }
+.ed-split__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ed-space-4);
+  padding: var(--ed-space-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+[data-theme="dark"] .ed-split { --ed-list-head: var(--ed-surface-sunken); }
+
 /* ---- selection bar ------------------------------------------------------ */
 /* Floats over the foot of the list while rows are ticked. */
 .ed-selbar {
@@ -317,6 +376,7 @@ button.ed-stat[aria-pressed="true"] {
 }
 @media (prefers-reduced-motion: reduce) {
   button.ed-stat, .ed-seg, .ed-filter { transition: none; }
+  .ed-split__panel { animation: none; }
 }
 
 /* Laptops: tighter columns, so the default set fits without a sideways scroll. */
