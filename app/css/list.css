@@ -96,6 +96,7 @@
 .ed-stat__label { font-size: var(--ed-text-md); color: var(--ed-text-muted); }
 .ed-stat__row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--ed-space-2); }
 .ed-stat__value {
+  overflow-wrap: anywhere;
   font-size: var(--ed-text-3xl);
   font-weight: var(--ed-weight-semibold);
   line-height: var(--ed-leading-tight);
