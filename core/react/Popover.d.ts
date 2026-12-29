@@ -15,6 +15,8 @@ export interface PopoverProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   roving?: boolean;
   /** Distance from the anchor in px. Default 4. */
   gap?: number;
+  /** Set by useDropdown({ hover: true }); not passed by hand. */
+  hover?: boolean;
   children?: React.ReactNode;
 }
 
@@ -30,11 +32,11 @@ export interface DropdownState {
   close: () => void;
   triggerProps: {
     ref: React.RefObject<any>;
-    onClick: () => void;
+    onClick: (e?: any) => void;
     'aria-expanded': boolean;
     'aria-haspopup': boolean;
   };
-  popoverProps: Pick<PopoverProps, 'open' | 'anchorRef' | 'onOpenChange'> & {
+  popoverProps: Pick<PopoverProps, 'open' | 'anchorRef' | 'onOpenChange' | 'hover'> & {
     ref: React.RefObject<HTMLDivElement>;
   };
 }
@@ -44,4 +46,6 @@ export function useDropdown(opts?: {
   open?: boolean;
   setOpen?: (open: boolean) => void;
   onOpenChange?: (open: boolean) => void;
+  /** Open when a pointer rests on the trigger. For read-only panels. Default false. */
+  hover?: boolean;
 }): DropdownState;

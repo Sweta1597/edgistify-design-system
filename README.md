@@ -686,6 +686,7 @@ const nav = useDropdown();                       // owns its own flag
 ```jsx
 // or adopt the flag the screen already has, so nothing else has to move
 const d = useDropdown({ open: isOpen, setOpen: setIsOpen });
+const h = useDropdown({ hover: true });            // read-only panel: opens on hover, tap or Enter
 ```
 
 ## The trigger's click has to come from the hook
