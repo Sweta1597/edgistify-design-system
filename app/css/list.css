@@ -125,8 +125,9 @@ button.ed-stat[aria-pressed="true"] {
   align-items: flex-start;
   gap: var(--ed-space-2-5) var(--ed-space-3);
 }
+/* Filters and search take the row under the tabs, however wide the page is. */
 .ed-list__filters {
-  flex: 1 1 580px;
+  flex: 1 1 100%;
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
@@ -374,7 +375,6 @@ button.ed-stat[aria-pressed="true"] {
 @media (max-width: 767px) {
   .ed-list { padding: var(--ed-space-4) var(--ed-space-4) var(--ed-space-6); }
   .ed-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ed-list__filters { flex-basis: 100%; }
   .ed-list__search { flex-basis: 200px; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
