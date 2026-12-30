@@ -14,7 +14,7 @@
              <div><h1 class="ed-list__title">…</h1><p class="ed-list__sub">…</p></div>
              <div class="ed-list__actions">…buttons…</div>
            </header>
-           <div class="ed-stats">…<div class="ed-stat">…</div></div>
+           <div class="ed-stats ed-stats--line">…<div class="ed-stat">…</div></div>
            <div class="ed-list__tools">
              <div class="ed-segs" role="tablist">…<button class="ed-seg">…</div>
              <div class="ed-list__filters">…<button class="ed-filter">…</div>
@@ -115,6 +115,63 @@ button.ed-stat[aria-pressed="true"] {
   border-color: var(--ed-action);
   box-shadow: inset 0 0 0 1px var(--ed-action);
 }
+
+/* One slim line, for a page whose table matters more than its figures: label,
+   value and note run on like text and wrap. A dot trails each figure but the
+   last; on a phone, where nearly every figure ends a line, there are none. */
+.ed-stats--line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ed-space-1) var(--ed-space-2);
+}
+.ed-stats--line > .ed-stat {
+  position: relative;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--ed-space-1-5);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ed-radius-control);
+  background: none;
+}
+.ed-stats--line > .ed-stat:not(:last-child) { margin-inline-end: var(--ed-space-4); }
+.ed-stats--line > .ed-stat:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: calc(-1 * var(--ed-space-3) - 1.5px);
+  inset-block-start: calc(50% - 1.5px);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ed-border-strong);
+}
+.ed-stats--line .ed-stat__label { display: inline-flex; align-items: center; }
+.ed-stats--line .ed-stat__row { column-gap: var(--ed-space-1); }
+.ed-stats--line .ed-stat__value { font-size: var(--ed-text-md); line-height: inherit; letter-spacing: 0; }
+.ed-stats--line .ed-stat__note { font-size: var(--ed-text-md); }
+.ed-stats--line .ed-stat__note:empty { display: none; }
+.ed-stats--line .ed-stat__note[data-aside]::before { content: "("; }
+.ed-stats--line .ed-stat__note[data-aside]::after { content: ")"; }
+.ed-stats--line .ed-stat--danger .ed-stat__value { color: var(--ed-danger-text); }
+/* A figure that filters: underlined at rest, a soft pill when hovered or on.
+   The pill is painted outside the text, so nothing shifts. */
+.ed-stats--line > button.ed-stat { transition: background-color .12s ease, box-shadow .12s ease; }
+.ed-stats--line > button.ed-stat .ed-stat__label {
+  text-decoration: underline;
+  text-decoration-color: var(--ed-border-strong);
+  text-underline-offset: 3px;
+}
+.ed-stats--line > button.ed-stat:hover {
+  background: var(--ed-surface-hover);
+  box-shadow: 0 0 0 var(--ed-space-1) var(--ed-surface-hover);
+}
+.ed-stats--line > button.ed-stat[aria-pressed="true"] {
+  background: var(--ed-surface-active);
+  box-shadow: 0 0 0 var(--ed-space-1) var(--ed-surface-active);
+}
+.ed-stats--line > button.ed-stat[aria-pressed="true"] .ed-stat__label { color: var(--ed-text); }
 
 /* ---- tabs and filters ------------------------------------------------ */
 /* The filter group wraps under the tabs as a whole, so a laptop gets two
@@ -375,6 +432,7 @@ button.ed-stat[aria-pressed="true"] {
 @media (max-width: 767px) {
   .ed-list { padding: var(--ed-space-4) var(--ed-space-4) var(--ed-space-6); }
   .ed-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ed-stats--line > .ed-stat:not(:last-child)::after { content: none; }
   .ed-list__search { flex-basis: 200px; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
