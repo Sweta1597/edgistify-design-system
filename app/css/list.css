@@ -195,7 +195,6 @@ button.ed-stat[aria-pressed="true"] {
   padding: var(--ed-space-2) var(--ed-list-pad, var(--ed-space-6));
   background: var(--ed-surface);
 }
-.ed-list__bar[data-stuck] { box-shadow: 0 1px 0 var(--ed-border-subtle); }
 .ed-list .ed-list__bar > .ed-segs { flex: 1 1 0; width: auto; min-width: 0; }
 .ed-list__bar + .ed-list__filters { flex: none; margin-block-start: calc(-1 * var(--ed-space-1-5)); }
 
@@ -467,6 +466,9 @@ button.ed-stat[aria-pressed="true"] {
      </div>                                                                 */
 .ed-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ed-space-4); }
 .ed-split[data-open="true"] { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); }
+/* A note under the table waits while a record is open: scrolling down to it would
+   push the record's head, with its close button, under the tabs. */
+.ed-split[data-open="true"] ~ p { display: none; }
 .ed-split__main { display: flex; flex-direction: column; gap: var(--ed-space-4); min-width: 0; }
 .ed-split__main > * { flex-shrink: 0; }
 .ed-split__panel {

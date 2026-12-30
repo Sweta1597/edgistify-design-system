@@ -20,6 +20,13 @@
    ------------------------------------------------------------------ */
 
 .ed-modal {
+  /* Where a dialog may sit: the window, unless the app says its page block is
+     smaller (a nav and a docked side panel take the rest). The app sets
+     --ed-page-top/right/bottom/left, the page's distance from each window
+     edge, on :root. Every size below is measured from this room. */
+  --ed-modal-room-w: calc(100vw - var(--ed-page-left, 0px) - var(--ed-page-right, 0px));
+  --ed-modal-room-h: calc(100vh - var(--ed-page-top, 0px) - var(--ed-page-bottom, 0px));
+  inset: var(--ed-page-top, 0px) var(--ed-page-right, 0px) var(--ed-page-bottom, 0px) var(--ed-page-left, 0px);
   /* reset the UA dialog box */
   padding: 0;
   border: 1px solid var(--ed-border);
@@ -27,8 +34,8 @@
   background: var(--ed-surface-raised);
   color: var(--ed-text);
   box-shadow: var(--ed-elevation-4);
-  max-width: min(calc(100vw - var(--ed-space-8)), 32rem);
-  max-height: min(85vh, 48rem);
+  max-width: min(calc(var(--ed-modal-room-w) - var(--ed-space-8)), 32rem);
+  max-height: min(85vh, 48rem, calc(var(--ed-modal-room-h) - var(--ed-space-4)));
   width: 100%;
   overflow: hidden;              /* the body scrolls, not the dialog */
   display: flex;
@@ -54,33 +61,33 @@
 
 /* ---- sizes ---------------------------------------------------------- */
 /* The dashboard uses max-w-lg, xl, 3xl and 4xl with no rule about which. */
-.ed-modal--sm { max-width: min(calc(100vw - var(--ed-space-8)), 24rem); }
-.ed-modal--lg { max-width: min(calc(100vw - var(--ed-space-8)), 42rem); }
-.ed-modal--xl { max-width: min(calc(100vw - var(--ed-space-8)), 60rem); }
+.ed-modal--sm { max-width: min(calc(var(--ed-modal-room-w) - var(--ed-space-8)), 24rem); }
+.ed-modal--lg { max-width: min(calc(var(--ed-modal-room-w) - var(--ed-space-8)), 42rem); }
+.ed-modal--xl { max-width: min(calc(var(--ed-modal-room-w) - var(--ed-space-8)), 60rem); }
 .ed-modal--full {
-  max-width: calc(100vw - var(--ed-space-8));
-  max-height: calc(100vh - var(--ed-space-8));
+  max-width: calc(var(--ed-modal-room-w) - var(--ed-space-8));
+  max-height: calc(var(--ed-modal-room-h) - var(--ed-space-8));
 }
 
 /* Work that takes over from the page for a moment (add, import, filter):
    about two thirds of the window, never narrower than lg or wider than xl. */
-.ed-modal--wide { max-width: min(calc(100vw - var(--ed-space-8)), clamp(42rem, 66vw, 60rem)); }
+.ed-modal--wide { max-width: min(calc(var(--ed-modal-room-w) - var(--ed-space-8)), clamp(42rem, 66vw, 60rem)); }
 /* Steps of different lengths in one dialog: the frame keeps its height, so
    the buttons stay under the pointer from one step to the next. */
-.ed-modal--steady { height: min(85vh, 40rem); }
+.ed-modal--steady { height: min(85vh, 40rem, calc(var(--ed-modal-room-h) - var(--ed-space-4))); }
 
 /* ---- drawer --------------------------------------------------------- */
 /* Filter panels and detail views that keep the table visible behind them. */
 .ed-modal--drawer {
   margin: 0 0 0 auto;
-  height: 100vh;
-  max-height: 100vh;
-  max-width: min(100vw, 30rem);
-  border-radius: 0;
+  height: var(--ed-modal-room-h);
+  max-height: var(--ed-modal-room-h);
+  max-width: min(var(--ed-modal-room-w), 30rem);
+  border-radius: 0 var(--ed-page-radius, 0px) var(--ed-page-radius, 0px) 0;
   border-inline-end: 0;
   border-block: 0;
 }
-.ed-modal--drawer.ed-modal--lg { max-width: min(100vw, 42rem); }
+.ed-modal--drawer.ed-modal--lg { max-width: min(var(--ed-modal-room-w), 42rem); }
 @media (prefers-reduced-motion: no-preference) {
   .ed-modal--drawer[open] { animation: ed-drawer-in .18s ease-out; }
 }
@@ -89,8 +96,8 @@
 /* ---- bottom sheet ---------------------------------------------------- */
 .ed-modal--sheet {
   margin: auto auto 0;
-  max-width: 100vw;
-  width: 100vw;
+  max-width: var(--ed-modal-room-w);
+  width: var(--ed-modal-room-w);
   max-height: 85vh;
   border-radius: var(--ed-radius-panel) var(--ed-radius-panel) 0 0;
   border-bottom: 0;
@@ -104,8 +111,8 @@
    bottom, within thumb reach, with the actions nearest the thumb. */
 [data-mode="warehouse"] .ed-modal:not(.ed-modal--drawer) {
   margin: auto auto 0;
-  max-width: 100vw;
-  width: 100vw;
+  max-width: var(--ed-modal-room-w);
+  width: var(--ed-modal-room-w);
   max-height: 88vh;
   border-radius: var(--ed-radius-panel) var(--ed-radius-panel) 0 0;
   border-bottom: 0;
