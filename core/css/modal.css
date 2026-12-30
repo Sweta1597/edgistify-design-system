@@ -20,13 +20,9 @@
    ------------------------------------------------------------------ */
 
 .ed-modal {
-  /* Where a dialog may sit: the window, unless the app says its page block is
-     smaller (a nav and a docked side panel take the rest). The app sets
-     --ed-page-top/right/bottom/left, the page's distance from each window
-     edge, on :root. Every size below is measured from this room. */
-  --ed-modal-room-w: calc(100vw - var(--ed-page-left, 0px) - var(--ed-page-right, 0px));
-  --ed-modal-room-h: calc(100vh - var(--ed-page-top, 0px) - var(--ed-page-bottom, 0px));
-  inset: var(--ed-page-top, 0px) var(--ed-page-right, 0px) var(--ed-page-bottom, 0px) var(--ed-page-left, 0px);
+  /* The room a dialog may take: the window, or the page block (see below). */
+  --ed-modal-room-w: 100vw;
+  --ed-modal-room-h: 100vh;
   /* reset the UA dialog box */
   padding: 0;
   border: 1px solid var(--ed-border);
@@ -59,6 +55,34 @@
 @keyframes ed-modal-in { from { opacity: 0; transform: translateY(8px) scale(.99); } }
 @keyframes ed-backdrop-in { from { opacity: 0; } }
 
+/* ---- inside the page block ------------------------------------------- */
+/* An app whose nav and side panel stay in use beside a dialog marks a layer as
+   the last child of its page block:
+
+     <div class="ed-shell__page"> …page… <div data-ed-dialogs></div> </div>
+
+   Modal then opens there instead of over the window: its scrim covers the page
+   and only the page is inert. The page block needs position and overflow. */
+[data-ed-dialogs] { display: contents; }
+.ed-modal-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: var(--ed-z-overlay);
+  container-type: size;
+  background: rgb(15 20 23 / 0.45);
+  background: var(--ed-scrim, rgb(15 20 23 / 0.45));
+}
+.ed-modal-scrim:not(:has(> .ed-modal[open])) { display: none; }
+.ed-modal-scrim > .ed-modal {
+  --ed-modal-room-w: 100cqw;
+  --ed-modal-room-h: 100cqh;
+  position: absolute;
+  inset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ed-modal-scrim { animation: ed-backdrop-in .16s ease-out; }
+}
+
 /* ---- sizes ---------------------------------------------------------- */
 /* The dashboard uses max-w-lg, xl, 3xl and 4xl with no rule about which. */
 .ed-modal--sm { max-width: min(calc(var(--ed-modal-room-w) - var(--ed-space-8)), 24rem); }
@@ -83,7 +107,7 @@
   height: var(--ed-modal-room-h);
   max-height: var(--ed-modal-room-h);
   max-width: min(var(--ed-modal-room-w), 30rem);
-  border-radius: 0 var(--ed-page-radius, 0px) var(--ed-page-radius, 0px) 0;
+  border-radius: 0;
   border-inline-end: 0;
   border-block: 0;
 }
