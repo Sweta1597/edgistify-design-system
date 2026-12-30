@@ -9,6 +9,11 @@
 .ed-stockhand-look { animation: ed-ch-look 2.2s ease-in-out infinite; }
 /* While thinking, the pencil fidgets in the bun. */
 .ed-stockhand:has(.ed-stockhand-look) .ed-stockhand-pencil { transform-origin: 112px 22px; animation: ed-ch-pencil .5s ease-in-out infinite alternate; }
+/* The pencil taken out to draw with: the bun sinks and springs back up. */
+.ed-stockhand-bun { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.3, 1.9, .5, 1); }
+.ed-stockhand--out .ed-stockhand-bun { transform: rotate(9deg) scale(1.1, .84); }
+.ed-stockhand--out .ed-stockhand-pencil { visibility: hidden; }
+.ed-stockhand-tool { display: block; overflow: visible; }
 .ed-stockhand--still * { animation: none; }
 
 .ed-sheru { display: block; flex: none; max-width: 100%; height: auto; }
@@ -52,4 +57,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ed-stockhand *, .ed-sheru * { animation: none; }
+  .ed-stockhand-bun { transition: none; }
 }
