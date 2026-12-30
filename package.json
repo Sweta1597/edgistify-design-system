@@ -186,6 +186,16 @@
     "./app/nav.css": "./app/css/nav.css",
     "./app/shell.css": "./app/css/shell.css",
     "./app/list.css": "./app/css/list.css",
+    "./app/characters.css": "./app/css/characters.css",
+    "./app/react/Stockhand": {
+      "types": "./app/react/Stockhand.d.ts",
+      "default": "./app/react/Stockhand.jsx"
+    },
+    "./app/react/Sheru": {
+      "types": "./app/react/Sheru.d.ts",
+      "default": "./app/react/Sheru.jsx"
+    },
+    "./app/art/*": "./app/art/*",
     "./build/contrast-check": "./build/contrast-check.mjs",
     "./primitives.css": "./core/css/primitives.css",
     "./semantic.css": "./core/css/semantic.css",

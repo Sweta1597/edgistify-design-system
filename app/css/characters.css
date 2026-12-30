@@ -1,0 +1,57 @@
+/* Edgistify Design System — characters (app layer)
+   ------------------------------------------------------------------
+   Stockhand is the AI assistant's face. Sheru is the mascot for waiting,
+   empty, error and all-safe moments. They never stand in for each other:
+   Stockhand talks, Sheru does not.
+   ------------------------------------------------------------------ */
+.ed-stockhand { display: block; flex: none; }
+.ed-stockhand__ground { fill: #0f6b62; }
+.ed-stockhand-blink { transform-box: fill-box; transform-origin: center; animation: ed-ch-blink 4.6s infinite; }
+.ed-stockhand-look { animation: ed-ch-look 2.2s ease-in-out infinite; }
+.ed-stockhand-glow { animation: ed-ch-glow 2.4s ease-in-out infinite; }
+.ed-stockhand-write { stroke-dasharray: 100; animation: ed-ch-write 2.2s ease-in-out infinite; }
+.ed-stockhand--still * { animation: none; }
+
+.ed-sheru { display: block; flex: none; max-width: 100%; height: auto; }
+.ed-sheru-wag { animation: ed-ch-wag .7s ease-in-out infinite alternate; }
+.ed-sheru-legA { animation: ed-ch-leg .56s ease-in-out infinite alternate; }
+.ed-sheru-legB { animation: ed-ch-leg .56s ease-in-out infinite alternate-reverse; }
+.ed-sheru-sniff { animation: ed-ch-sniff .8s ease-in-out infinite alternate; }
+.ed-sheru-drift { animation: ed-ch-drift 3s linear infinite; }
+.ed-sheru-puff { animation: ed-ch-puff 2s ease-in-out infinite; }
+.ed-sheru-breathe { animation: ed-ch-breathe 3.2s ease-in-out infinite; }
+.ed-sheru-pop { transform-box: fill-box; transform-origin: center; animation: ed-ch-pop 1.2s ease-in-out infinite; }
+.ed-sheru-look { animation: ed-ch-look 2.2s ease-in-out infinite; }
+.ed-sheru-blink { transform-box: fill-box; transform-origin: center; animation: ed-ch-blink 4.6s infinite; }
+
+.ed-sheru-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ed-space-1);
+  padding: var(--ed-space-6) var(--ed-space-4);
+  text-align: center;
+  color: var(--ed-text-muted);
+  font-size: var(--ed-text-md);
+}
+/* Fills the page block, when it is the whole page. */
+.ed-sheru-state--page { min-height: 100%; justify-content: center; background: var(--ed-surface); }
+.ed-sheru-state__title { margin-top: var(--ed-space-2); color: var(--ed-text); font-size: var(--ed-text-lg); font-weight: var(--ed-weight-semibold); }
+.ed-sheru-state__text { margin: 0; max-width: 44ch; text-wrap: balance; }
+.ed-sheru-state__action { margin-top: var(--ed-space-3); }
+
+@keyframes ed-ch-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes ed-ch-look { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+@keyframes ed-ch-glow { 50% { opacity: .5; } }
+@keyframes ed-ch-write { 0% { stroke-dashoffset: 100; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes ed-ch-wag { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes ed-ch-leg { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes ed-ch-sniff { to { transform: rotate(4deg); } }
+@keyframes ed-ch-drift { to { transform: translateX(-480px); } }
+@keyframes ed-ch-puff { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes ed-ch-breathe { 50% { transform: translateY(2px); } }
+@keyframes ed-ch-pop { 50% { transform: scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-stockhand *, .ed-sheru * { animation: none; }
+}

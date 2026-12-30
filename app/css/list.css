@@ -27,7 +27,7 @@
    ------------------------------------------------------------------ */
 
 /* The page block turns white under a list, breadcrumb row included. */
-.ed-shell__page:has(.ed-list) { background: var(--ed-surface); }
+.ed-shell__page:has(.ed-list, .ed-sheru-state--page) { background: var(--ed-surface); }
 
 /* The page scrolls as one, so the title and figures give their height back
    to the rows. .ed-table-card--viewport then caps the card at one screen. */
