@@ -184,7 +184,8 @@ button.ed-stat[aria-pressed="true"] {
 .ed-list__tools:has(> .ed-list__bar) { display: contents; }
 .ed-list__bar {
   position: sticky;
-  top: calc(-1 * var(--ed-list-pad-top, var(--ed-space-5)));
+  /* 1px further up, or the row scrolling under it shows as a sliver above. */
+  top: calc(-1 * var(--ed-list-pad-top, var(--ed-space-5)) - 1px);
   z-index: calc(var(--ed-z-sticky) + 4);
   flex-shrink: 0;
   display: flex;
@@ -309,7 +310,7 @@ button.ed-stat[aria-pressed="true"] {
   inset-inline-start: 0;
   inset-block: 25%;
   width: 1px;
-  background: var(--ed-border-strong);
+  background: color-mix(in srgb, var(--ed-border-strong) 35%, transparent);
 }
 .ed-seg[aria-selected="true"]::before,
 .ed-seg[aria-selected="true"] + .ed-seg::before { content: none; }
