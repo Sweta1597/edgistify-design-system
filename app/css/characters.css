@@ -5,11 +5,10 @@
    Stockhand talks, Sheru does not.
    ------------------------------------------------------------------ */
 .ed-stockhand { display: block; flex: none; }
-.ed-stockhand__ground { fill: #0f6b62; }
 .ed-stockhand-blink { transform-box: fill-box; transform-origin: center; animation: ed-ch-blink 4.6s infinite; }
 .ed-stockhand-look { animation: ed-ch-look 2.2s ease-in-out infinite; }
-.ed-stockhand-glow { animation: ed-ch-glow 2.4s ease-in-out infinite; }
-.ed-stockhand-write { stroke-dasharray: 100; animation: ed-ch-write 2.2s ease-in-out infinite; }
+/* While thinking, the pencil fidgets in the bun. */
+.ed-stockhand:has(.ed-stockhand-look) .ed-stockhand-pencil { transform-origin: 112px 22px; animation: ed-ch-pencil .5s ease-in-out infinite alternate; }
 .ed-stockhand--still * { animation: none; }
 
 .ed-sheru { display: block; flex: none; max-width: 100%; height: auto; }
@@ -42,8 +41,7 @@
 
 @keyframes ed-ch-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
 @keyframes ed-ch-look { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
-@keyframes ed-ch-glow { 50% { opacity: .5; } }
-@keyframes ed-ch-write { 0% { stroke-dashoffset: 100; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes ed-ch-pencil { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
 @keyframes ed-ch-wag { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
 @keyframes ed-ch-leg { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
 @keyframes ed-ch-sniff { to { transform: rotate(4deg); } }
