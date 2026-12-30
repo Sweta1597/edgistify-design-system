@@ -116,8 +116,8 @@ button.ed-stat[aria-pressed="true"] {
   box-shadow: inset 0 0 0 1px var(--ed-action);
 }
 
-/* One slim line right above the table, under the tabs and filters, for a page whose table matters more than its figures: label,
-   value and note run on like text and wrap. A dot trails each figure but the
+/* One slim line right above the table, for a page whose table matters more
+   than its figures: label, value and note run on like text and wrap. A dot trails each figure but the
    last; on a phone, where nearly every figure ends a line, there are none. */
 .ed-stats--line {
   display: flex;
@@ -173,6 +173,87 @@ button.ed-stat[aria-pressed="true"] {
 }
 .ed-stats--line > button.ed-stat[aria-pressed="true"] .ed-stat__label { color: var(--ed-text); }
 
+/* ---- tabs that stay ---------------------------------------------------- */
+/* The tabs row holds at the top while the filters scroll away. The tools
+   wrapper steps aside so the row can travel the whole page, not just its box.
+     <div class="ed-list__tools">
+       <div class="ed-list__bar" data-stuck>…ed-segs…
+         <div class="ed-list__barsearch" data-state="off | icon | open">…</div></div>
+       <div class="ed-list__filters">…</div>
+     </div>                                                                 */
+.ed-list__tools:has(> .ed-list__bar) { display: contents; }
+.ed-list__bar {
+  position: sticky;
+  top: calc(-1 * var(--ed-list-pad-top, var(--ed-space-5)));
+  z-index: calc(var(--ed-z-sticky) + 4);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: calc(-1 * var(--ed-space-2)) calc(-1 * var(--ed-list-pad, var(--ed-space-6)));
+  padding: var(--ed-space-2) var(--ed-list-pad, var(--ed-space-6));
+  background: var(--ed-surface);
+}
+.ed-list__bar[data-stuck] { box-shadow: 0 1px 0 var(--ed-border-subtle); }
+.ed-list .ed-list__bar > .ed-segs { flex: 1 1 0; width: auto; min-width: 0; }
+.ed-list__bar + .ed-list__filters { flex: none; margin-block-start: calc(-1 * var(--ed-space-1-5)); }
+
+.ed-list__barsearch {
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: 0;
+  height: var(--ed-control-md, 32px);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-width: 0;
+  border-radius: var(--ed-radius-control);
+  color: var(--ed-text-muted);
+  transition: width .18s ease, margin .18s ease;
+}
+.ed-list__barsearch:not([data-state="off"]) { margin-inline-start: var(--ed-space-2); border-width: 1px; }
+.ed-list__barsearch[data-state="icon"] { width: 34px; }
+.ed-list__barsearch[data-state="open"] {
+  width: min(320px, 58%);
+  padding-inline-start: var(--ed-space-2-5);
+  border-color: var(--ed-border);
+  background: var(--ed-surface);
+}
+.ed-list__barsearch[data-state="open"]:focus-within { border-color: var(--ed-action); }
+.ed-list__barsearch svg { flex: none; width: 16px; height: 16px; }
+.ed-list__barsearch input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--ed-space-2);
+  border: 0;
+  outline: 0;
+  background: none;
+  font: var(--ed-weight-normal, 400) var(--ed-text-md)/1 var(--ed-font-ui);
+  color: var(--ed-text);
+}
+.ed-list__barsearch button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 100%;
+  border: 0;
+  border-radius: var(--ed-radius-control);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.ed-list__barsearch button:hover { background: var(--ed-surface-hover); color: var(--ed-text); }
+.ed-list__barsearch button:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: -2px; }
+
+/* The table and the record beside it stop under the row, not behind it. */
+.ed-list:has(.ed-list__bar) .ed-table-card--viewport { max-height: calc(100dvh - 11.5rem); }
+.ed-list:has(.ed-list__bar) .ed-split__panel { top: var(--ed-space-8); }
+/* Few results would make the page too short to stay scrolled, and it would jump
+   to the top while someone types. */
+.ed-list:has(.ed-list__barsearch[data-state="open"]) > :is(.ed-split, .ed-table-card) { min-height: calc(100dvh - 11.5rem); }
+
 /* ---- tabs and filters ------------------------------------------------ */
 /* The filter group wraps under the tabs as a whole, so a laptop gets two
    tidy rows rather than a stray search box. */
@@ -206,6 +287,7 @@ button.ed-stat[aria-pressed="true"] {
 }
 .ed-segs::-webkit-scrollbar { display: none; }
 .ed-seg {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--ed-space-1-5);
@@ -220,6 +302,17 @@ button.ed-stat[aria-pressed="true"] {
   cursor: pointer;
   transition: background-color .12s ease, color .12s ease;
 }
+/* A hairline between two tabs, but not beside the chosen one: it has its own edge. */
+.ed-seg + .ed-seg::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 25%;
+  width: 1px;
+  background: var(--ed-border-strong);
+}
+.ed-seg[aria-selected="true"]::before,
+.ed-seg[aria-selected="true"] + .ed-seg::before { content: none; }
 /* On a list page the tabs run the full width and share it. When they don't all
    fit they keep their size and scroll. */
 .ed-list .ed-segs { width: 100%; }
@@ -434,13 +527,13 @@ button.ed-stat[aria-pressed="true"] {
 .ed-selbar__count { margin-inline-end: var(--ed-space-2); font-size: var(--ed-text-md); font-weight: var(--ed-weight-semibold); color: var(--ed-text); }
 
 @media (max-width: 767px) {
-  .ed-list { padding: var(--ed-space-4) var(--ed-space-4) var(--ed-space-6); }
+  .ed-list { --ed-list-pad: var(--ed-space-4); --ed-list-pad-top: var(--ed-space-4); padding: var(--ed-space-4) var(--ed-space-4) var(--ed-space-6); }
   .ed-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ed-stats--line > .ed-stat:not(:last-child)::after { content: none; }
   .ed-list__search { flex-basis: 200px; max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  button.ed-stat, .ed-seg, .ed-filter { transition: none; }
+  button.ed-stat, .ed-seg, .ed-filter, .ed-list__barsearch { transition: none; }
   .ed-split__panel { animation: none; }
 }
 
