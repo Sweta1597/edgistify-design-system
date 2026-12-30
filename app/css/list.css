@@ -14,11 +14,11 @@
              <div><h1 class="ed-list__title">…</h1><p class="ed-list__sub">…</p></div>
              <div class="ed-list__actions">…buttons…</div>
            </header>
-           <div class="ed-stats ed-stats--line">…<div class="ed-stat">…</div></div>
            <div class="ed-list__tools">
              <div class="ed-segs" role="tablist">…<button class="ed-seg">…</div>
              <div class="ed-list__filters">…<button class="ed-filter">…</div>
            </div>
+           <div class="ed-stats ed-stats--line">…<div class="ed-stat">…</div></div>
            <div class="ed-table-card">…<table class="ed-table ed-table--list">…</div>
            <div class="ed-selbar">…</div>
          </div>
@@ -116,7 +116,7 @@ button.ed-stat[aria-pressed="true"] {
   box-shadow: inset 0 0 0 1px var(--ed-action);
 }
 
-/* One slim line, for a page whose table matters more than its figures: label,
+/* One slim line right above the table, under the tabs and filters, for a page whose table matters more than its figures: label,
    value and note run on like text and wrap. A dot trails each figure but the
    last; on a phone, where nearly every figure ends a line, there are none. */
 .ed-stats--line {
@@ -220,6 +220,10 @@ button.ed-stat[aria-pressed="true"] {
   cursor: pointer;
   transition: background-color .12s ease, color .12s ease;
 }
+/* On a list page the tabs run the full width and share it. When they don't all
+   fit they keep their size and scroll. */
+.ed-list .ed-segs { width: 100%; }
+.ed-list .ed-seg { flex: 1 0 auto; justify-content: center; }
 .ed-seg:hover { color: var(--ed-text); background: var(--ed-surface-active); }
 .ed-seg[aria-selected="true"] {
   background: var(--ed-surface);
