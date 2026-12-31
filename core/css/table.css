@@ -129,7 +129,7 @@
 
 /* Numbers. Right-aligned and tabular, always — a column of quantities you
    cannot compare by eye is a column you have to read twice. */
-.ed-th--num, .ed-td--num {
+.ed-table thead .ed-th--num, .ed-th--num, .ed-td--num {
   text-align: right;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;

@@ -29,9 +29,19 @@ const cx = (...a) => a.filter(Boolean).join(' ');
    Light dismiss fires on pointerdown and a click fires after it, so a
    second click on the trigger would otherwise close the panel and then
    immediately reopen it. useDropdown swallows that second edge.
+
+   A read-only panel can open on hover instead: useDropdown({ hover: true }).
+   Same props, same markup. A pointer resting on the trigger opens it, and it
+   stays while the pointer is on the trigger or the panel. Touch and keyboard
+   still open it by tap and Enter. Never use it for a panel holding actions.
    ================================================================== */
 
-export function useDropdown({ open: openProp, setOpen: setOpenProp, onOpenChange } = {}) {
+// Long enough that sweeping down a table opens nothing; the close delay lets
+// the pointer cross the gap into the panel (WCAG 1.4.13).
+const HOVER_OPEN = 150;
+const HOVER_CLOSE = 160;
+
+export function useDropdown({ open: openProp, setOpen: setOpenProp, onOpenChange, hover = false } = {}) {
   const triggerRef = React.useRef(null);
   const panelRef = React.useRef(null);
   const closedAt = React.useRef(0);
@@ -73,6 +83,35 @@ export function useDropdown({ open: openProp, setOpen: setOpenProp, onOpenChange
     onOpenChange?.(isOpen);
   }, [commit, onOpenChange]);
 
+  const timer = React.useRef(0);
+  // Only what the pointer opened closes when it leaves; a tap or Enter stays.
+  const byHover = React.useRef(false);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const later = (want, ms) => (e) => {
+    if (e.pointerType === 'touch') return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      // Something the user opened on purpose is up — don't cover it.
+      if (want && document.querySelector('.ed-pop[popover="auto"]:popover-open')) return;
+      if (want ? latest.current : !byHover.current) return;
+      byHover.current = want;
+      commit(want);
+    }, ms);
+  };
+  const enter = later(true, HOVER_OPEN), leave = later(false, HOVER_CLOSE);
+  // A mouse is already hovering when it clicks, so its click only ever opens.
+  const lastPointer = React.useRef('');
+  const hoverTrigger = {
+    onPointerEnter: enter, onPointerLeave: leave,
+    onPointerDown: (e) => { lastPointer.current = e.pointerType; },
+    onClick: (e) => {
+      clearTimeout(timer.current);
+      const mouse = e.detail > 0 && lastPointer.current === 'mouse';
+      byHover.current = mouse;
+      commit(mouse || !latest.current);
+    },
+  };
+
   return {
     open,
     setOpen,
@@ -80,8 +119,12 @@ export function useDropdown({ open: openProp, setOpen: setOpenProp, onOpenChange
     triggerProps: {
       ref: triggerRef, onClick: toggle, onKeyDown: onTriggerKeyDown,
       'aria-expanded': open, 'aria-haspopup': true,
+      ...(hover && hoverTrigger),
     },
-    popoverProps: { open, anchorRef: triggerRef, ref: panelRef, onOpenChange: handleOpenChange },
+    popoverProps: {
+      open, anchorRef: triggerRef, ref: panelRef, onOpenChange: handleOpenChange,
+      ...(hover && { hover: true, onPointerEnter: enter, onPointerLeave: leave }),
+    },
   };
 }
 
@@ -95,6 +138,7 @@ export const Popover = React.forwardRef(function Popover(
     roving = true,          // Arrow keys walk the panel's focusable items
     autoFocus = false,      // land on the first item rather than the panel
     gap = 4,
+    hover = false,          // set by useDropdown({ hover: true })
     className = '',
     children,
     ...rest
@@ -133,15 +177,38 @@ export const Popover = React.forwardRef(function Popover(
     if (!p) return;
     const isOpen = p.matches(':popover-open');
     if (open && !isOpen) {
+      // "manual" panels don't replace each other the way "auto" ones do.
+      if (hover) document.querySelectorAll('.ed-pop[popover="manual"]:popover-open').forEach((o) => o.hidePopover());
       p.showPopover?.();
       // Focus has to cross into the panel or the arrow keys below never see
       // a keydown — and a screen reader would stay outside too. Do it now,
       // not in the rAF: a key pressed in the frame between would be lost.
-      if (autoFocus) p.querySelector('button:not([disabled]), [href], input:not([disabled])')?.focus({ preventScroll: true });
+      // A hover panel leaves focus alone, unless its trigger is what holds it:
+      // someone typing in a search box must not lose their place to a pointer.
+      if (hover && document.activeElement !== anchorRef?.current) { /* stay */ }
+      else if (autoFocus) p.querySelector('button:not([disabled]), [href], input:not([disabled])')?.focus({ preventScroll: true });
       else if (!p.contains(document.activeElement)) p.focus({ preventScroll: true });
       requestAnimationFrame(place);   // placement needs a measurable box
     } else if (!open && isOpen) { p.hidePopover?.(); }
-  }, [open, place, autoFocus]);
+  }, [open, place, autoFocus, hover, anchorRef]);
+
+  // A hover panel is popover="manual" (light dismiss would close it on the
+  // trigger's own click), so Escape and leaving it are handled here.
+  React.useEffect(() => {
+    if (!open || !hover) return;
+    const outside = (e) => {
+      if (!panel.current?.contains(e.target) && !anchorRef?.current?.contains(e.target)) panel.current?.hidePopover?.();
+    };
+    const esc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); panel.current?.hidePopover?.(); } };
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', esc, true);
+    return () => {
+      document.removeEventListener('pointerdown', outside, true);
+      document.removeEventListener('focusin', outside);
+      document.removeEventListener('keydown', esc, true);
+    };
+  }, [open, hover, anchorRef]);
 
   // The browser closes on outside click and Escape without telling React.
   React.useEffect(() => {
@@ -186,7 +253,7 @@ export const Popover = React.forwardRef(function Popover(
   return (
     <div
       ref={panel}
-      popover="auto"
+      popover={hover ? 'manual' : 'auto'}
       tabIndex={-1}
       className={cx('ed-pop', className)}
       onKeyDown={onKeyDown}

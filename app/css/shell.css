@@ -32,6 +32,10 @@
 }
 
 .ed-shell__page {
+  /* Holds its own dialogs (core modal.css), above everything on the page and
+     below the nav's flyout. */
+  position: relative;
+  isolation: isolate;
   flex: 1;
   min-width: 0;
   display: flex;

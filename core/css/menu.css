@@ -101,7 +101,7 @@
    — otherwise a keyboard user walking that panel sees nothing at all. */
 .ed-pop__item--active,
 .ed-pop__item:focus-visible,
-.ed-pop__item:hover:not([aria-disabled="true"]) {
+.ed-pop__item:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--ed-surface-hover);
   color: var(--ed-text);
 }
@@ -120,7 +120,7 @@
 .ed-pop__item[aria-selected="true"] { background: var(--ed-brand-subtle); }
 .ed-pop__item[aria-selected="true"].ed-pop__item--active { background: var(--ed-brand-muted); }
 
-.ed-pop__item[aria-disabled="true"] { color: var(--ed-text-disabled); cursor: not-allowed; }
+.ed-pop__item:is(:disabled, [aria-disabled="true"]) { color: var(--ed-text-disabled); cursor: not-allowed; }
 .ed-pop__item--danger { color: var(--ed-danger-text); }
 .ed-pop__item--danger:hover, .ed-pop__item--danger.ed-pop__item--active {
   background: var(--ed-danger-subtle); color: var(--ed-danger-text);
