@@ -15,8 +15,8 @@ export interface StockhandProps extends Omit<React.SVGProps<SVGSVGElement>, "tit
   still?: boolean;
 }
 export declare function Stockhand(props: StockhandProps): React.ReactElement;
-/** The pencil on its own; its point is the element's 0,0. */
-export declare const StockhandPencil: React.ForwardRefExoticComponent<React.SVGProps<SVGSVGElement> & React.RefAttributes<SVGSVGElement>>;
+/** The pencil on its own; its point is the element's 0,0. `short` is a stub to hold and draw with. */
+export declare const StockhandPencil: React.ForwardRefExoticComponent<React.SVGProps<SVGSVGElement> & { short?: boolean } & React.RefAttributes<SVGSVGElement>>;
 /** Where the pencil rests in a drawn Stockhand, in page px. */
 export declare function pencilRest(svg: Element): { x: number; y: number; angle: number; scale: number };
 export default Stockhand;
