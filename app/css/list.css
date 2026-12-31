@@ -331,6 +331,8 @@ button.ed-stat[aria-pressed="true"] {
   font-variant-numeric: tabular-nums;
   color: var(--ed-text-muted);
 }
+/* Something to see in that tab: dark and bold. A zero stays light. */
+.ed-seg__count[data-some] { font-weight: var(--ed-weight-bold); color: var(--ed-text); }
 
 /* Dashed = "you could add this". Solid and tinted = it is on. */
 .ed-filter {
