@@ -191,6 +191,10 @@
       "types": "./app/react/Stockhand.d.ts",
       "default": "./app/react/Stockhand.jsx"
     },
+    "./app/react/EdgeProofMark": {
+      "types": "./app/react/EdgeProofMark.d.ts",
+      "default": "./app/react/EdgeProofMark.jsx"
+    },
     "./app/react/Sheru": {
       "types": "./app/react/Sheru.d.ts",
       "default": "./app/react/Sheru.jsx"
