@@ -29,6 +29,7 @@ export type IconName =
   | 'boxes'
   | 'building'
   | 'calendar-clock'
+  | 'camera'
   | 'check'
   | 'check-circle'
   | 'chevron-down'
@@ -52,6 +53,7 @@ export type IconName =
   | 'inventory'
   | 'keyboard'
   | 'layers'
+  | 'link'
   | 'list-checks'
   | 'list-ordered'
   | 'loader'
@@ -106,6 +108,7 @@ export type IconName =
   | 'upload'
   | 'user'
   | 'users'
+  | 'video'
   | 'wand'
   | 'warehouse'
   | 'wifi'
@@ -130,6 +133,7 @@ export declare const Box: IconDef;
 export declare const Boxes: IconDef;
 export declare const Building: IconDef;
 export declare const CalendarClock: IconDef;
+export declare const Camera: IconDef;
 export declare const Check: IconDef;
 export declare const CheckCircle: IconDef;
 export declare const ChevronDown: IconDef;
@@ -153,6 +157,7 @@ export declare const Info: IconDef;
 export declare const Inventory: IconDef;
 export declare const Keyboard: IconDef;
 export declare const Layers: IconDef;
+export declare const Link: IconDef;
 export declare const ListChecks: IconDef;
 export declare const ListOrdered: IconDef;
 export declare const Loader: IconDef;
@@ -207,6 +212,7 @@ export declare const Undo: IconDef;
 export declare const Upload: IconDef;
 export declare const User: IconDef;
 export declare const Users: IconDef;
+export declare const Video: IconDef;
 export declare const Wand: IconDef;
 export declare const Warehouse: IconDef;
 export declare const Wifi: IconDef;

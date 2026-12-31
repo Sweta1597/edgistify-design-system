@@ -454,6 +454,30 @@
       "seedHash": "dbf6cd2ec949"
     },
     {
+      "name": "camera",
+      "category": "devices",
+      "material": "photo_camera",
+      "status": "seed",
+      "hasAccent": true,
+      "nearPairs": [],
+      "version": 1,
+      "since": "0.13.1",
+      "updated": "0.13.1",
+      "sizes": [
+        20,
+        24,
+        48
+      ],
+      "fillIdentical": {
+        "20": false,
+        "24": false,
+        "48": false
+      },
+      "accentFirst": false,
+      "hash": "9558eb9a0bf4",
+      "seedHash": "9558eb9a0bf4"
+    },
+    {
       "name": "check",
       "category": "actions",
       "lucide": "Check",
@@ -1026,6 +1050,30 @@
       "accentFirst": false,
       "hash": "194046628040",
       "seedHash": "194046628040"
+    },
+    {
+      "name": "link",
+      "category": "actions",
+      "material": "link",
+      "status": "seed",
+      "hasAccent": true,
+      "nearPairs": [],
+      "version": 1,
+      "since": "0.13.1",
+      "updated": "0.13.1",
+      "sizes": [
+        20,
+        24,
+        48
+      ],
+      "fillIdentical": {
+        "20": true,
+        "24": true,
+        "48": true
+      },
+      "accentFirst": false,
+      "hash": "bdaae3c2835c",
+      "seedHash": "bdaae3c2835c"
     },
     {
       "name": "list-checks",
@@ -2388,6 +2436,30 @@
       "accentFirst": false,
       "hash": "32a4e1b5a096",
       "seedHash": "32a4e1b5a096"
+    },
+    {
+      "name": "video",
+      "category": "devices",
+      "material": "videocam",
+      "status": "seed",
+      "hasAccent": true,
+      "nearPairs": [],
+      "version": 1,
+      "since": "0.13.1",
+      "updated": "0.13.1",
+      "sizes": [
+        20,
+        24,
+        48
+      ],
+      "fillIdentical": {
+        "20": false,
+        "24": false,
+        "48": false
+      },
+      "accentFirst": false,
+      "hash": "149e147957b6",
+      "seedHash": "149e147957b6"
     },
     {
       "name": "wand",

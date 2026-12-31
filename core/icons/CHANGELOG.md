@@ -13,6 +13,11 @@ selection and on the names for imports.
 
 Line format: `name v1 → v2 — what changed, why`.
 
+## Unreleased
+
+### Added (seed)
+- video (videocam), camera (photo_camera), link (link): Material Symbols Rounded seeds at 20/24/48, for the EdgeProof video add-on. To be redrawn to the brief.
+
 ## 0.12.0
 
 ### Added
