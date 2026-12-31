@@ -22,7 +22,7 @@ export const StockhandPencil = React.forwardRef(function StockhandPencil({ short
     <svg ref={ref} width="1" height="1" aria-hidden className={`ed-stockhand-tool ${className}`} {...rest}>
       <path d={`M11 -4.25H${end + 1}v8.5H11L0 0z`} fill="#fff" stroke="#fff" strokeWidth={short ? 3 : 5} strokeLinejoin="round" />
       <path d={`M10-4.25H${end - 9}v8.5H10z`} fill="#f7c948" /><path d="M11-4.25L0 0l11 4.25z" fill="#e3b27a" />
-      <path d="M5-1.9L0 0l5 1.9z" fill="#1f2524" /><rect x={end - 9} y="-4.25" width="9" height="8.5" rx="2" fill="#e58c86" />
+      <path d="M5-1.9L0 0l5 1.9z" fill="#1f2524" /><rect x={end - 9} y="-4.25" width="9" height="8.5" rx="2" fill="#00a699" />
     </svg>
   );
 });
